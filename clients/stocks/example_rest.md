@@ -12,13 +12,17 @@
 
 ## Tokenized
 
+[GET /sapi/v1/bstocks/corp-action/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records) - bstocksCorporateActionRecords - [BstocksCorporateActionRecordsExample.java:40](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/BstocksCorporateActionRecordsExample.java#L40)
+
+[GET /sapi/v1/equity/corp-action/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#corporate-action-records) - corporateActionRecords - [CorporateActionRecordsExample.java:40](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/CorporateActionRecordsExample.java#L40)
+
 [GET /sapi/v1/equity/tokenized/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-convert-history) - tokenizedConvertHistory - [TokenizedConvertHistoryExample.java:37](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedConvertHistoryExample.java#L37)
 
 [GET /sapi/v1/equity/tokenized/convert-status](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-convert-status) - tokenizedConvertStatus - [TokenizedConvertStatusExample.java:38](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedConvertStatusExample.java#L38)
 
-[POST /sapi/v1/equity/tokenized/mint](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-mint) - tokenizedMint - [TokenizedMintExample.java:42](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedMintExample.java#L42)
+[POST /sapi/v1/equity/tokenized/mint](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-mint) - tokenizedMint - [TokenizedMintExample.java:43](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedMintExample.java#L43)
 
-[POST /sapi/v1/equity/tokenized/redeem](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-redeem) - tokenizedRedeem - [TokenizedRedeemExample.java:42](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedRedeemExample.java#L42)
+[POST /sapi/v1/equity/tokenized/redeem](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-redeem) - tokenizedRedeem - [TokenizedRedeemExample.java:43](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/tokenized/TokenizedRedeemExample.java#L43)
 
 ## Trade
 
@@ -34,7 +38,7 @@
 
 [GET /sapi/v1/equity/trade/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#equity-trade-history) - equityTradeHistory - [EquityTradeHistoryExample.java:38](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/trade/EquityTradeHistoryExample.java#L38)
 
-[POST /sapi/v1/equity/order/place](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#place-equity-order) - placeEquityOrder - [PlaceEquityOrderExample.java:54](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/trade/PlaceEquityOrderExample.java#L54)
+[POST /sapi/v1/equity/order/place](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#place-equity-order) - placeEquityOrder - [PlaceEquityOrderExample.java:55](/examples/stocks/src/main/java/com/binance/connector/client/stocks/rest/trade/PlaceEquityOrderExample.java#L55)
 
 ## UserDataStreams
 

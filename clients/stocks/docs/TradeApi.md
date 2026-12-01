@@ -423,7 +423,7 @@ No authorization required
 
 <a id="placeEquityOrder"></a>
 # **placeEquityOrder**
-> PlaceEquityOrderResponse placeEquityOrder(symbol, side, orderType, quoteAsset, price, quantity, notional, timeInForce, tradingSession, walletType, clientOrderId, tokenize, recvWindow)
+> PlaceEquityOrderResponse placeEquityOrder(symbol, side, orderType, quoteAsset, price, quantity, notional, timeInForce, tradingSession, walletType, clientOrderId, tokenize, tokenizedAssetSettleWalletType, recvWindow)
 
 Place Equity Order (TRADE)
 
@@ -456,9 +456,10 @@ public class Example {
     WalletType walletType = WalletType.fromValue("CARD"); // WalletType | Payment wallet for `BUY` orders: `CARD` (default) / `MAIN`. `SELL` orders always settle to `CARD`.
     String clientOrderId = "web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a"; // String | Client-supplied order id. Format `^[a-zA-Z0-9-_]{32,36}$`. Auto-generated when omitted.
     Boolean tokenize = true; // Boolean | Whether to tokenize the purchased stock asset upon settlement. Default `true`. Only takes effect when the symbol is tokenization-enabled (check via `/market/tokenized-assets`); silently ignored for non-tokenized symbols, which always settle as traditional underlying-equity trades.
+    TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType.fromValue("MAIN"); // TokenizedAssetSettleWalletType | Wallet that receives the tokenized asset minted after the order fills. `MAIN` = Spot wallet, `CARD` = Funding wallet. Default `CARD`. Only applies when `side` = `BUY` and `tokenize` = `true`; ignored for `SELL` or `tokenize` = `false`. If `MAIN` is sent while Spot wallet settlement is not enabled, the request is rejected as an illegal parameter.
     Long recvWindow = 5000L; // Long | The value cannot be greater than `60000`.
     try {
-      PlaceEquityOrderResponse result = apiInstance.placeEquityOrder(symbol, side, orderType, quoteAsset, price, quantity, notional, timeInForce, tradingSession, walletType, clientOrderId, tokenize, recvWindow);
+      PlaceEquityOrderResponse result = apiInstance.placeEquityOrder(symbol, side, orderType, quoteAsset, price, quantity, notional, timeInForce, tradingSession, walletType, clientOrderId, tokenize, tokenizedAssetSettleWalletType, recvWindow);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TradeApi#placeEquityOrder");
@@ -487,6 +488,7 @@ public class Example {
 | **walletType** | [**WalletType**](.md)| Payment wallet for &#x60;BUY&#x60; orders: &#x60;CARD&#x60; (default) / &#x60;MAIN&#x60;. &#x60;SELL&#x60; orders always settle to &#x60;CARD&#x60;. | [optional] [enum: CARD, MAIN] |
 | **clientOrderId** | **String**| Client-supplied order id. Format &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. | [optional] |
 | **tokenize** | **Boolean**| Whether to tokenize the purchased stock asset upon settlement. Default &#x60;true&#x60;. Only takes effect when the symbol is tokenization-enabled (check via &#x60;/market/tokenized-assets&#x60;); silently ignored for non-tokenized symbols, which always settle as traditional underlying-equity trades. | [optional] |
+| **tokenizedAssetSettleWalletType** | [**TokenizedAssetSettleWalletType**](.md)| Wallet that receives the tokenized asset minted after the order fills. &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default &#x60;CARD&#x60;. Only applies when &#x60;side&#x60; &#x3D; &#x60;BUY&#x60; and &#x60;tokenize&#x60; &#x3D; &#x60;true&#x60;; ignored for &#x60;SELL&#x60; or &#x60;tokenize&#x60; &#x3D; &#x60;false&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not enabled, the request is rejected as an illegal parameter. | [optional] [default to CARD] [enum: MAIN, CARD] |
 | **recvWindow** | **Long**| The value cannot be greater than &#x60;60000&#x60;. | [optional] |
 
 ### Return type

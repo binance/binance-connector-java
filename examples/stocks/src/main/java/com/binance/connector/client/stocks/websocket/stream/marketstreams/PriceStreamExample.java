@@ -5,6 +5,7 @@ import com.binance.connector.client.common.websocket.configuration.WebSocketClie
 import com.binance.connector.client.common.websocket.service.StreamBlockingQueueWrapper;
 import com.binance.connector.client.stocks.websocket.stream.StocksWebSocketStreamsUtil;
 import com.binance.connector.client.stocks.websocket.stream.api.StocksWebSocketStreams;
+import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamResponse;
 
 /** API examples for MarketStreamsApi */
@@ -30,7 +31,9 @@ public class PriceStreamExample {
      * @throws ApiException if the Api call fails
      */
     public void priceStreamExample() throws ApiException, InterruptedException {
-        StreamBlockingQueueWrapper<PriceStreamResponse> response = getApi().priceStream();
+        PriceStreamRequest priceStreamRequest = new PriceStreamRequest();
+        StreamBlockingQueueWrapper<PriceStreamResponse> response =
+                getApi().priceStream(priceStreamRequest);
         while (true) {
             System.out.println(response.take());
         }

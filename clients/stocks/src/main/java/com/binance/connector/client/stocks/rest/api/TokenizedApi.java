@@ -19,7 +19,10 @@ import com.binance.connector.client.common.Pair;
 import com.binance.connector.client.common.SystemUtil;
 import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.exception.ConstraintViolationException;
+import com.binance.connector.client.stocks.rest.model.BstocksCorporateActionRecordsResponse;
 import com.binance.connector.client.stocks.rest.model.ConvertType;
+import com.binance.connector.client.stocks.rest.model.CorporateActionRecordsResponse;
+import com.binance.connector.client.stocks.rest.model.TokenizedAssetSettleWalletType;
 import com.binance.connector.client.stocks.rest.model.TokenizedConvertHistoryResponse;
 import com.binance.connector.client.stocks.rest.model.TokenizedConvertStatusResponse;
 import com.binance.connector.client.stocks.rest.model.TokenizedMintResponse;
@@ -46,7 +49,7 @@ public class TokenizedApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-stocks/1.0.1 (Java/%s; %s; %s)",
+                    "binance-stocks/1.1.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -81,6 +84,359 @@ public class TokenizedApi {
 
     public void setCustomBaseUrl(String customBaseUrl) {
         this.localCustomBaseUrl = customBaseUrl;
+    }
+
+    /**
+     * Build call for bstocksCorporateActionRecords
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records">Bstocks
+     *     Corporate Action Records (USER_DATA) Documentation</a>
+     */
+    private okhttp3.Call bstocksCorporateActionRecordsCall(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sapi/v1/bstocks/corp-action/history";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (lastTime != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lastTime", lastTime));
+        }
+
+        if (lastId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lastId", lastId));
+        }
+
+        if (recvWindow != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("recvWindow", recvWindow));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/x-www-form-urlencoded"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (!localVarFormParams.isEmpty() && localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+        Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceSignature");
+        if (HAS_TIME_UNIT) {
+            localVarAuthNames.add("timeUnit");
+        }
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call bstocksCorporateActionRecordsValidateBeforeCall(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+            ExecutableValidator executableValidator = validator.forExecutables();
+
+            Object[] parameterValues = {limit, lastTime, lastId, recvWindow};
+            Method method =
+                    this.getClass()
+                            .getMethod(
+                                    "bstocksCorporateActionRecords",
+                                    Integer.class,
+                                    Long.class,
+                                    Long.class,
+                                    Long.class);
+            Set<ConstraintViolation<TokenizedApi>> violations =
+                    executableValidator.validateParameters(this, method, parameterValues);
+
+            if (violations.size() == 0) {
+                return bstocksCorporateActionRecordsCall(limit, lastTime, lastId, recvWindow);
+            } else {
+                throw new ConstraintViolationException((Set) violations);
+            }
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
+
+    /**
+     * Bstocks Corporate Action Records (USER_DATA) Query the asset balance changes caused by
+     * corporate actions (for example stock splits and cash dividends) on the caller&#39;s account.
+     * Cursor-style pagination — supply the &#x60;nextTime&#x60; and &#x60;nextId&#x60; from the
+     * previous page&#39;s response as &#x60;lastTime&#x60; and &#x60;lastId&#x60; to fetch the next
+     * page. Records are returned in descending order of modification time. This endpoint is
+     * equivalent to &#x60;/sapi/v1/equity/corp-action/history&#x60;. Weight: 1 Security Type:
+     * USER_DATA
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return ApiResponse&lt;BstocksCorporateActionRecordsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records">Bstocks
+     *     Corporate Action Records (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<BstocksCorporateActionRecordsResponse> bstocksCorporateActionRecords(
+            @NotNull @Min(1) @Max(100) Integer limit,
+            @Min(0L) Long lastTime,
+            @Min(1L) Long lastId,
+            Long recvWindow)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                bstocksCorporateActionRecordsValidateBeforeCall(
+                        limit, lastTime, lastId, recvWindow);
+        java.lang.reflect.Type localVarReturnType =
+                new TypeToken<BstocksCorporateActionRecordsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Build call for corporateActionRecords
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#corporate-action-records">Corporate
+     *     Action Records (USER_DATA) Documentation</a>
+     */
+    private okhttp3.Call corporateActionRecordsCall(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sapi/v1/equity/corp-action/history";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (lastTime != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lastTime", lastTime));
+        }
+
+        if (lastId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lastId", lastId));
+        }
+
+        if (recvWindow != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("recvWindow", recvWindow));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/x-www-form-urlencoded"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (!localVarFormParams.isEmpty() && localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+        Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceSignature");
+        if (HAS_TIME_UNIT) {
+            localVarAuthNames.add("timeUnit");
+        }
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call corporateActionRecordsValidateBeforeCall(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+            ExecutableValidator executableValidator = validator.forExecutables();
+
+            Object[] parameterValues = {limit, lastTime, lastId, recvWindow};
+            Method method =
+                    this.getClass()
+                            .getMethod(
+                                    "corporateActionRecords",
+                                    Integer.class,
+                                    Long.class,
+                                    Long.class,
+                                    Long.class);
+            Set<ConstraintViolation<TokenizedApi>> violations =
+                    executableValidator.validateParameters(this, method, parameterValues);
+
+            if (violations.size() == 0) {
+                return corporateActionRecordsCall(limit, lastTime, lastId, recvWindow);
+            } else {
+                throw new ConstraintViolationException((Set) violations);
+            }
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
+
+    /**
+     * Corporate Action Records (USER_DATA) Query the asset balance changes caused by corporate
+     * actions (for example stock splits and cash dividends) on the caller&#39;s account.
+     * Cursor-style pagination — supply the &#x60;nextTime&#x60; and &#x60;nextId&#x60; from the
+     * previous page&#39;s response as &#x60;lastTime&#x60; and &#x60;lastId&#x60; to fetch the next
+     * page. Records are returned in descending order of modification time. This endpoint is
+     * equivalent to &#x60;/sapi/v1/bstocks/corp-action/history&#x60;. Weight: 1 Security Type:
+     * USER_DATA
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return ApiResponse&lt;CorporateActionRecordsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#corporate-action-records">Corporate
+     *     Action Records (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<CorporateActionRecordsResponse> corporateActionRecords(
+            @NotNull @Min(1) @Max(100) Integer limit,
+            @Min(0L) Long lastTime,
+            @Min(1L) Long lastId,
+            Long recvWindow)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                corporateActionRecordsValidateBeforeCall(limit, lastTime, lastId, recvWindow);
+        java.lang.reflect.Type localVarReturnType =
+                new TypeToken<CorporateActionRecordsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
@@ -429,6 +785,10 @@ public class TokenizedApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet that receives the minted tokenized asset.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -447,6 +807,7 @@ public class TokenizedApi {
             String underlyingAsset,
             String underlyingAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         String basePath = null;
@@ -489,6 +850,12 @@ public class TokenizedApi {
                     localVarApiClient.parameterToPair("clientOrderId", clientOrderId));
         }
 
+        if (tokenizedAssetSettleWalletType != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair(
+                            "tokenizedAssetSettleWalletType", tokenizedAssetSettleWalletType));
+        }
+
         if (recvWindow != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("recvWindow", recvWindow));
         }
@@ -528,6 +895,7 @@ public class TokenizedApi {
             String underlyingAsset,
             String underlyingAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         try {
@@ -540,7 +908,11 @@ public class TokenizedApi {
             ExecutableValidator executableValidator = validator.forExecutables();
 
             Object[] parameterValues = {
-                underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow
+                underlyingAsset,
+                underlyingAssetAmount,
+                clientOrderId,
+                tokenizedAssetSettleWalletType,
+                recvWindow
             };
             Method method =
                     this.getClass()
@@ -549,13 +921,18 @@ public class TokenizedApi {
                                     String.class,
                                     String.class,
                                     String.class,
+                                    TokenizedAssetSettleWalletType.class,
                                     Long.class);
             Set<ConstraintViolation<TokenizedApi>> violations =
                     executableValidator.validateParameters(this, method, parameterValues);
 
             if (violations.size() == 0) {
                 return tokenizedMintCall(
-                        underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow);
+                        underlyingAsset,
+                        underlyingAssetAmount,
+                        clientOrderId,
+                        tokenizedAssetSettleWalletType,
+                        recvWindow);
             } else {
                 throw new ConstraintViolationException((Set) violations);
             }
@@ -587,6 +964,10 @@ public class TokenizedApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet that receives the minted tokenized asset.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return ApiResponse&lt;TokenizedMintResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -606,11 +987,16 @@ public class TokenizedApi {
             @NotNull String underlyingAsset,
             @NotNull String underlyingAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         okhttp3.Call localVarCall =
                 tokenizedMintValidateBeforeCall(
-                        underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow);
+                        underlyingAsset,
+                        underlyingAssetAmount,
+                        clientOrderId,
+                        tokenizedAssetSettleWalletType,
+                        recvWindow);
         java.lang.reflect.Type localVarReturnType =
                 new TypeToken<TokenizedMintResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -628,6 +1014,10 @@ public class TokenizedApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet the tokenized asset is deducted from on redeem.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -646,6 +1036,7 @@ public class TokenizedApi {
             String tokenizedAsset,
             String tokenizedAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         String basePath = null;
@@ -688,6 +1079,12 @@ public class TokenizedApi {
                     localVarApiClient.parameterToPair("clientOrderId", clientOrderId));
         }
 
+        if (tokenizedAssetSettleWalletType != null) {
+            localVarQueryParams.addAll(
+                    localVarApiClient.parameterToPair(
+                            "tokenizedAssetSettleWalletType", tokenizedAssetSettleWalletType));
+        }
+
         if (recvWindow != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("recvWindow", recvWindow));
         }
@@ -727,6 +1124,7 @@ public class TokenizedApi {
             String tokenizedAsset,
             String tokenizedAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         try {
@@ -739,7 +1137,11 @@ public class TokenizedApi {
             ExecutableValidator executableValidator = validator.forExecutables();
 
             Object[] parameterValues = {
-                tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow
+                tokenizedAsset,
+                tokenizedAssetAmount,
+                clientOrderId,
+                tokenizedAssetSettleWalletType,
+                recvWindow
             };
             Method method =
                     this.getClass()
@@ -748,13 +1150,18 @@ public class TokenizedApi {
                                     String.class,
                                     String.class,
                                     String.class,
+                                    TokenizedAssetSettleWalletType.class,
                                     Long.class);
             Set<ConstraintViolation<TokenizedApi>> violations =
                     executableValidator.validateParameters(this, method, parameterValues);
 
             if (violations.size() == 0) {
                 return tokenizedRedeemCall(
-                        tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow);
+                        tokenizedAsset,
+                        tokenizedAssetAmount,
+                        clientOrderId,
+                        tokenizedAssetSettleWalletType,
+                        recvWindow);
             } else {
                 throw new ConstraintViolationException((Set) violations);
             }
@@ -786,6 +1193,10 @@ public class TokenizedApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet the tokenized asset is deducted from on redeem.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return ApiResponse&lt;TokenizedRedeemResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -805,11 +1216,16 @@ public class TokenizedApi {
             @NotNull String tokenizedAsset,
             @NotNull String tokenizedAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         okhttp3.Call localVarCall =
                 tokenizedRedeemValidateBeforeCall(
-                        tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow);
+                        tokenizedAsset,
+                        tokenizedAssetAmount,
+                        clientOrderId,
+                        tokenizedAssetSettleWalletType,
+                        recvWindow);
         java.lang.reflect.Type localVarReturnType =
                 new TypeToken<TokenizedRedeemResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);

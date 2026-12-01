@@ -39,7 +39,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** PriceStreamResponseRatesInner */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class PriceStreamResponseRatesInner extends BaseDTO {
     public static final String SERIALIZED_NAME_S_LOWER_CASE = "s";
 
@@ -76,6 +76,18 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_TC)
     @jakarta.annotation.Nullable
     private String tc;
+
+    public static final String SERIALIZED_NAME_LRC = "lrc";
+
+    @SerializedName(SERIALIZED_NAME_LRC)
+    @jakarta.annotation.Nullable
+    private String lrc;
+
+    public static final String SERIALIZED_NAME_PRC = "prc";
+
+    @SerializedName(SERIALIZED_NAME_PRC)
+    @jakarta.annotation.Nullable
+    private String prc;
 
     public static final String SERIALIZED_NAME_MP = "mp";
 
@@ -170,7 +182,7 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
     }
 
     /**
-     * Previous day&#39;s RTH close price (reference); absent when unknown.
+     * Previous trading day&#39;s close price; absent when unknown.
      *
      * @return pc
      */
@@ -189,7 +201,7 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
     }
 
     /**
-     * Today&#39;s RTH close price; absent before After-Hours.
+     * Today&#39;s close price; absent before After-Hours.
      *
      * @return tc
      */
@@ -200,6 +212,48 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
 
     public void setTc(@jakarta.annotation.Nullable String tc) {
         this.tc = tc;
+    }
+
+    public PriceStreamResponseRatesInner lrc(@jakarta.annotation.Nullable String lrc) {
+        this.lrc = lrc;
+        return this;
+    }
+
+    /**
+     * Final close price of the most recent completed RTH trading day. Rolls forward only once the
+     * next trading day enters Post-Market and the 1-minute kline for the minute before that
+     * day&#39;s RTH close is available; while unavailable, the previous
+     * &#x60;lrc&#x60;/&#x60;prc&#x60; pair is retained.
+     *
+     * @return lrc
+     */
+    @jakarta.annotation.Nullable
+    public String getLrc() {
+        return lrc;
+    }
+
+    public void setLrc(@jakarta.annotation.Nullable String lrc) {
+        this.lrc = lrc;
+    }
+
+    public PriceStreamResponseRatesInner prc(@jakarta.annotation.Nullable String prc) {
+        this.prc = prc;
+        return this;
+    }
+
+    /**
+     * Final close price of the trading day before the &#x60;lrc&#x60; trading day. &#x60;null&#x60;
+     * when the symbol has only one completed RTH trading day (e.g. a new IPO).
+     *
+     * @return prc
+     */
+    @jakarta.annotation.Nullable
+    public String getPrc() {
+        return prc;
+    }
+
+    public void setPrc(@jakarta.annotation.Nullable String prc) {
+        this.prc = prc;
     }
 
     public PriceStreamResponseRatesInner mp(@jakarta.annotation.Nullable String mp) {
@@ -238,6 +292,8 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
                 && Objects.equals(this.tLowerCase, priceStreamResponseRatesInner.tLowerCase)
                 && Objects.equals(this.pc, priceStreamResponseRatesInner.pc)
                 && Objects.equals(this.tc, priceStreamResponseRatesInner.tc)
+                && Objects.equals(this.lrc, priceStreamResponseRatesInner.lrc)
+                && Objects.equals(this.prc, priceStreamResponseRatesInner.prc)
                 && Objects.equals(this.mp, priceStreamResponseRatesInner.mp);
     }
 
@@ -252,7 +308,7 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
 
     @Override
     public int hashCode() {
-        return Objects.hash(sLowerCase, ac, pLowerCase, tLowerCase, pc, tc, mp);
+        return Objects.hash(sLowerCase, ac, pLowerCase, tLowerCase, pc, tc, lrc, prc, mp);
     }
 
     private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -272,6 +328,8 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
         sb.append("		tLowerCase: ").append(toIndentedString(tLowerCase)).append("\n");
         sb.append("		pc: ").append(toIndentedString(pc)).append("\n");
         sb.append("		tc: ").append(toIndentedString(tc)).append("\n");
+        sb.append("		lrc: ").append(toIndentedString(lrc)).append("\n");
+        sb.append("		prc: ").append(toIndentedString(prc)).append("\n");
         sb.append("		mp: ").append(toIndentedString(mp)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -310,6 +368,16 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
         if (tcValue != null) {
             String tcValueAsString = tcValue.toString();
             valMap.put("tc", tcValueAsString);
+        }
+        String lrcValue = getLrc();
+        if (lrcValue != null) {
+            String lrcValueAsString = lrcValue.toString();
+            valMap.put("lrc", lrcValueAsString);
+        }
+        String prcValue = getPrc();
+        if (prcValue != null) {
+            String prcValueAsString = prcValue.toString();
+            valMap.put("prc", prcValueAsString);
         }
         String mpValue = getMp();
         if (mpValue != null) {
@@ -351,6 +419,14 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
         if (tcValue != null) {
             valMap.put("tc", tcValue);
         }
+        Object lrcValue = getLrc();
+        if (lrcValue != null) {
+            valMap.put("lrc", lrcValue);
+        }
+        Object prcValue = getPrc();
+        if (prcValue != null) {
+            valMap.put("prc", prcValue);
+        }
         Object mpValue = getMp();
         if (mpValue != null) {
             valMap.put("mp", mpValue);
@@ -387,6 +463,8 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
         openapiFields.add("t");
         openapiFields.add("pc");
         openapiFields.add("tc");
+        openapiFields.add("lrc");
+        openapiFields.add("prc");
         openapiFields.add("mp");
 
         // a set of required properties/fields (JSON key names)
@@ -463,6 +541,22 @@ public class PriceStreamResponseRatesInner extends BaseDTO {
                             "Expected the field `tc` to be a primitive type in the JSON string but"
                                     + " got `%s`",
                             jsonObj.get("tc").toString()));
+        }
+        if ((jsonObj.get("lrc") != null && !jsonObj.get("lrc").isJsonNull())
+                && !jsonObj.get("lrc").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `lrc` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("lrc").toString()));
+        }
+        if ((jsonObj.get("prc") != null && !jsonObj.get("prc").isJsonNull())
+                && !jsonObj.get("prc").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `prc` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("prc").toString()));
         }
         if ((jsonObj.get("mp") != null && !jsonObj.get("mp").isJsonNull())
                 && !jsonObj.get("mp").isJsonPrimitive()) {

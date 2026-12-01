@@ -34,7 +34,7 @@ import org.hibernate.validator.constraints.*;
 /** Array of open order objects. Fields are identical to the order rows in Equity Order History. */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class CurrentOpenOrdersResponse extends ArrayList<CurrentOpenOrdersResponseInner> {
     public CurrentOpenOrdersResponse() {}
 

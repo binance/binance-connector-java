@@ -23,9 +23,11 @@ import com.binance.connector.client.common.websocket.dtos.RequestWrapperDTO;
 import com.binance.connector.client.common.websocket.service.StreamBlockingQueue;
 import com.binance.connector.client.common.websocket.service.StreamBlockingQueueWrapper;
 import com.binance.connector.client.stocks.websocket.stream.JSON;
+import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamResponse;
 import com.binance.connector.client.stocks.websocket.stream.model.KlineStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.KlineStreamResponse;
+import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamResponse;
 import com.binance.connector.client.stocks.websocket.stream.model.QuoteStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.QuoteStreamResponse;
@@ -47,7 +49,7 @@ import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator
 public class MarketStreamsApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-stocks/1.0.1 (Java/%s; %s; %s)",
+                    "binance-stocks/1.1.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private StreamConnectionInterface connection;
@@ -78,6 +80,7 @@ public class MarketStreamsApi {
      * transition; no periodic heartbeat payload. Server polls every 5 seconds. Also reachable via
      * the SUBSCRIBE/UNSUBSCRIBE RPC — see Subscribing via RPC.
      *
+     * @param calendarStreamRequest (required)
      * @return CalendarStreamResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -92,18 +95,31 @@ public class MarketStreamsApi {
      *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#calendar-stream">Calendar
      *     Stream Documentation</a>
      */
-    public StreamBlockingQueueWrapper<CalendarStreamResponse> calendarStream() throws ApiException {
-        StreamBlockingQueue<String> queue = calendarStreamRaw();
+    public StreamBlockingQueueWrapper<CalendarStreamResponse> calendarStream(
+            CalendarStreamRequest calendarStreamRequest) throws ApiException {
+        StreamBlockingQueue<String> queue = calendarStreamRaw(calendarStreamRequest);
 
         TypeToken<CalendarStreamResponse> typeToken = new TypeToken<CalendarStreamResponse>() {};
 
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
-    public StreamBlockingQueue<String> calendarStreamRaw() throws ApiException {
-        calendarStreamValidateBeforeCall();
+    public StreamBlockingQueueWrapper<CalendarStreamResponse> calendarStream() throws ApiException {
+        return calendarStream(new CalendarStreamRequest());
+    }
 
-        String methodName = "/calendar".substring(1);
+    public StreamBlockingQueue<String> calendarStreamRaw(
+            CalendarStreamRequest calendarStreamRequest) throws ApiException {
+        calendarStreamValidateBeforeCall(calendarStreamRequest);
+
+        String methodName =
+                "/calendar"
+                        .substring(1)
+                        .replace(
+                                "<id>",
+                                calendarStreamRequest.getId() != null
+                                        ? calendarStreamRequest.getId().toString()
+                                        : "");
         if ("@".equals(methodName.substring(methodName.length() - 1))) {
             methodName = methodName.substring(0, methodName.length() - 1);
         }
@@ -114,13 +130,38 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
     }
 
+    public StreamBlockingQueue<String> calendarStreamRaw() throws ApiException {
+        return calendarStreamRaw(new CalendarStreamRequest());
+    }
+
     @SuppressWarnings("rawtypes")
-    private void calendarStreamValidateBeforeCall() throws ApiException {}
+    private void calendarStreamValidateBeforeCall(CalendarStreamRequest calendarStreamRequest)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<CalendarStreamRequest>> violations =
+                    validator.validate(calendarStreamRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
 
     /**
      * Kline Stream Per-symbol candlestick updates. One stream per (symbol, interval) combination.
@@ -183,6 +224,7 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -216,6 +258,7 @@ public class MarketStreamsApi {
      * price for every active US-equity symbol. Also reachable via the SUBSCRIBE/UNSUBSCRIBE RPC —
      * see Subscribing via RPC.
      *
+     * @param priceStreamRequest (required)
      * @return PriceStreamResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -230,18 +273,31 @@ public class MarketStreamsApi {
      *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#price-stream">Price
      *     Stream Documentation</a>
      */
-    public StreamBlockingQueueWrapper<PriceStreamResponse> priceStream() throws ApiException {
-        StreamBlockingQueue<String> queue = priceStreamRaw();
+    public StreamBlockingQueueWrapper<PriceStreamResponse> priceStream(
+            PriceStreamRequest priceStreamRequest) throws ApiException {
+        StreamBlockingQueue<String> queue = priceStreamRaw(priceStreamRequest);
 
         TypeToken<PriceStreamResponse> typeToken = new TypeToken<PriceStreamResponse>() {};
 
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
-    public StreamBlockingQueue<String> priceStreamRaw() throws ApiException {
-        priceStreamValidateBeforeCall();
+    public StreamBlockingQueueWrapper<PriceStreamResponse> priceStream() throws ApiException {
+        return priceStream(new PriceStreamRequest());
+    }
 
-        String methodName = "/price".substring(1);
+    public StreamBlockingQueue<String> priceStreamRaw(PriceStreamRequest priceStreamRequest)
+            throws ApiException {
+        priceStreamValidateBeforeCall(priceStreamRequest);
+
+        String methodName =
+                "/price"
+                        .substring(1)
+                        .replace(
+                                "<id>",
+                                priceStreamRequest.getId() != null
+                                        ? priceStreamRequest.getId().toString()
+                                        : "");
         if ("@".equals(methodName.substring(methodName.length() - 1))) {
             methodName = methodName.substring(0, methodName.length() - 1);
         }
@@ -252,13 +308,38 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
     }
 
+    public StreamBlockingQueue<String> priceStreamRaw() throws ApiException {
+        return priceStreamRaw(new PriceStreamRequest());
+    }
+
     @SuppressWarnings("rawtypes")
-    private void priceStreamValidateBeforeCall() throws ApiException {}
+    private void priceStreamValidateBeforeCall(PriceStreamRequest priceStreamRequest)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<PriceStreamRequest>> violations =
+                    validator.validate(priceStreamRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
 
     /**
      * Quote Stream Per-symbol real-time best-bid / best-ask. Each symbol has its own stream.
@@ -316,6 +397,7 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -401,6 +483,7 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -486,6 +569,7 @@ public class MarketStreamsApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);

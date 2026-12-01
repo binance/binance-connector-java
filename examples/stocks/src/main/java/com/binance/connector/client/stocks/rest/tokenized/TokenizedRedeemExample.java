@@ -6,6 +6,7 @@ import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.configuration.SignatureConfiguration;
 import com.binance.connector.client.stocks.rest.StocksRestApiUtil;
 import com.binance.connector.client.stocks.rest.api.StocksRestApi;
+import com.binance.connector.client.stocks.rest.model.TokenizedAssetSettleWalletType;
 import com.binance.connector.client.stocks.rest.model.TokenizedRedeemResponse;
 import java.io.IOException;
 
@@ -43,10 +44,16 @@ public class TokenizedRedeemExample {
         String tokenizedAsset = "AAPLB";
         String tokenizedAssetAmount = "1";
         String clientOrderId = "redeem-client-id-32chars-000000001";
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType =
+                TokenizedAssetSettleWalletType.MAIN;
         Long recvWindow = 5000L;
         ApiResponse<TokenizedRedeemResponse> response =
                 getApi().tokenizedRedeem(
-                                tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow);
+                                tokenizedAsset,
+                                tokenizedAssetAmount,
+                                clientOrderId,
+                                tokenizedAssetSettleWalletType,
+                                recvWindow);
         System.out.println(response.getData());
     }
 }

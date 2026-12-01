@@ -34,7 +34,7 @@ import org.hibernate.validator.constraints.*;
 /** TokenizedMintResponse */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class TokenizedMintResponse {
     public static final String SERIALIZED_NAME_ISSUER_REQUEST_ID = "issuerRequestId";
 
@@ -47,6 +47,13 @@ public class TokenizedMintResponse {
     @SerializedName(SERIALIZED_NAME_STATUS)
     @jakarta.annotation.Nullable
     private String status;
+
+    public static final String SERIALIZED_NAME_TOKENIZED_ASSET_SETTLE_WALLET_TYPE =
+            "tokenizedAssetSettleWalletType";
+
+    @SerializedName(SERIALIZED_NAME_TOKENIZED_ASSET_SETTLE_WALLET_TYPE)
+    @jakarta.annotation.Nullable
+    private String tokenizedAssetSettleWalletType;
 
     public TokenizedMintResponse() {}
 
@@ -90,6 +97,28 @@ public class TokenizedMintResponse {
         this.status = status;
     }
 
+    public TokenizedMintResponse tokenizedAssetSettleWalletType(
+            @jakarta.annotation.Nullable String tokenizedAssetSettleWalletType) {
+        this.tokenizedAssetSettleWalletType = tokenizedAssetSettleWalletType;
+        return this;
+    }
+
+    /**
+     * The wallet the tokenized asset is settled in: &#x60;MAIN&#x60; &#x3D; Spot wallet,
+     * &#x60;CARD&#x60; &#x3D; Funding wallet.
+     *
+     * @return tokenizedAssetSettleWalletType
+     */
+    @jakarta.annotation.Nullable
+    public String getTokenizedAssetSettleWalletType() {
+        return tokenizedAssetSettleWalletType;
+    }
+
+    public void setTokenizedAssetSettleWalletType(
+            @jakarta.annotation.Nullable String tokenizedAssetSettleWalletType) {
+        this.tokenizedAssetSettleWalletType = tokenizedAssetSettleWalletType;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -100,12 +129,15 @@ public class TokenizedMintResponse {
         }
         TokenizedMintResponse tokenizedMintResponse = (TokenizedMintResponse) o;
         return Objects.equals(this.issuerRequestId, tokenizedMintResponse.issuerRequestId)
-                && Objects.equals(this.status, tokenizedMintResponse.status);
+                && Objects.equals(this.status, tokenizedMintResponse.status)
+                && Objects.equals(
+                        this.tokenizedAssetSettleWalletType,
+                        tokenizedMintResponse.tokenizedAssetSettleWalletType);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(issuerRequestId, status);
+        return Objects.hash(issuerRequestId, status, tokenizedAssetSettleWalletType);
     }
 
     @Override
@@ -114,6 +146,9 @@ public class TokenizedMintResponse {
         sb.append("class TokenizedMintResponse {\n");
         sb.append("		issuerRequestId: ").append(toIndentedString(issuerRequestId)).append("\n");
         sb.append("		status: ").append(toIndentedString(status)).append("\n");
+        sb.append("		tokenizedAssetSettleWalletType: ")
+                .append(toIndentedString(tokenizedAssetSettleWalletType))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -129,6 +164,13 @@ public class TokenizedMintResponse {
         String statusValueAsString = "";
         statusValueAsString = statusValue.toString();
         sb.append("status=").append(urlEncode(statusValueAsString)).append("");
+        Object tokenizedAssetSettleWalletTypeValue = getTokenizedAssetSettleWalletType();
+        String tokenizedAssetSettleWalletTypeValueAsString = "";
+        tokenizedAssetSettleWalletTypeValueAsString =
+                tokenizedAssetSettleWalletTypeValue.toString();
+        sb.append("tokenizedAssetSettleWalletType=")
+                .append(urlEncode(tokenizedAssetSettleWalletTypeValueAsString))
+                .append("");
         return sb.toString();
     }
 
@@ -159,6 +201,7 @@ public class TokenizedMintResponse {
         openapiFields = new HashSet<String>();
         openapiFields.add("issuerRequestId");
         openapiFields.add("status");
+        openapiFields.add("tokenizedAssetSettleWalletType");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();
@@ -197,6 +240,15 @@ public class TokenizedMintResponse {
                             "Expected the field `status` to be a primitive type in the JSON string"
                                     + " but got `%s`",
                             jsonObj.get("status").toString()));
+        }
+        if ((jsonObj.get("tokenizedAssetSettleWalletType") != null
+                        && !jsonObj.get("tokenizedAssetSettleWalletType").isJsonNull())
+                && !jsonObj.get("tokenizedAssetSettleWalletType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `tokenizedAssetSettleWalletType` to be a primitive"
+                                    + " type in the JSON string but got `%s`",
+                            jsonObj.get("tokenizedAssetSettleWalletType").toString()));
         }
     }
 

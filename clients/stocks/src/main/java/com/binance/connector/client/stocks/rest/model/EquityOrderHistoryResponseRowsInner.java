@@ -36,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** EquityOrderHistoryResponseRowsInner */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class EquityOrderHistoryResponseRowsInner {
     public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
 
@@ -220,7 +220,9 @@ public class EquityOrderHistoryResponseRowsInner {
     }
 
     /**
-     * &#x60;MARKET&#x60; / &#x60;LIMIT&#x60;.
+     * &#x60;MARKET&#x60; / &#x60;LIMIT&#x60;; stop-limit orders placed in the app are
+     * &#x60;STOP_LOSS_LIMIT&#x60; / &#x60;TAKE_PROFIT_LIMIT&#x60;, and stop-limit orders not placed
+     * through Binance are &#x60;STOP_LIMIT&#x60;.
      *
      * @return orderType
      */
@@ -240,8 +242,8 @@ public class EquityOrderHistoryResponseRowsInner {
     }
 
     /**
-     * Limit price (USD). Non-null for &#x60;LIMIT&#x60; orders, &#x60;null&#x60; for
-     * &#x60;MARKET&#x60;.
+     * Limit price (USD). Returned for &#x60;LIMIT&#x60; and stop-limit orders; &#x60;MARKET&#x60;
+     * orders have no limit price (&#x60;null&#x60;).
      *
      * @return limitPrice
      */
@@ -261,8 +263,8 @@ public class EquityOrderHistoryResponseRowsInner {
     }
 
     /**
-     * Average fill price (USD). &#x60;null&#x60; until the first fill. For &#x60;MARKET&#x60;
-     * orders this is the only meaningful price field.
+     * Average fill price (USD) as reported by the broker, returned for all order types.
+     * &#x60;null&#x60; until the first fill.
      *
      * @return avgFilledPrice
      */

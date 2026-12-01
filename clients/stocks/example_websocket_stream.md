@@ -1,10 +1,10 @@
 ## MarketStreams
 
-[calendar](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#calendar-stream) - calendarStream - [CalendarStreamExample.java:32](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/CalendarStreamExample.java#L32)
+[calendar](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#calendar-stream) - calendarStream - [CalendarStreamExample.java:33](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/CalendarStreamExample.java#L33)
 
 [<symbol>@kline_<interval>](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#kline-stream) - klineStream - [KlineStreamExample.java:33](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/KlineStreamExample.java#L33)
 
-[price](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#price-stream) - priceStream - [PriceStreamExample.java:32](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/PriceStreamExample.java#L32)
+[price](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#price-stream) - priceStream - [PriceStreamExample.java:33](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/PriceStreamExample.java#L33)
 
 [<symbol>@quote](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/ws-streams/market-streams#quote-stream) - quoteStream - [QuoteStreamExample.java:33](/examples/stocks/src/main/java/com/binance/connector/client/stocks/websocket/stream/marketstreams/QuoteStreamExample.java#L33)
 

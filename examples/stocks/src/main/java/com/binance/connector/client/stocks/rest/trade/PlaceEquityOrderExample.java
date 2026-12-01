@@ -10,6 +10,7 @@ import com.binance.connector.client.stocks.rest.model.OrderType;
 import com.binance.connector.client.stocks.rest.model.PlaceEquityOrderResponse;
 import com.binance.connector.client.stocks.rest.model.Side;
 import com.binance.connector.client.stocks.rest.model.TimeInForce;
+import com.binance.connector.client.stocks.rest.model.TokenizedAssetSettleWalletType;
 import com.binance.connector.client.stocks.rest.model.TradingSession;
 import com.binance.connector.client.stocks.rest.model.WalletType;
 import java.io.IOException;
@@ -64,6 +65,8 @@ public class PlaceEquityOrderExample {
         WalletType walletType = WalletType.CARD;
         String clientOrderId = "web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a";
         Boolean tokenize = true;
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType =
+                TokenizedAssetSettleWalletType.MAIN;
         Long recvWindow = 5000L;
         ApiResponse<PlaceEquityOrderResponse> response =
                 getApi().placeEquityOrder(
@@ -79,6 +82,7 @@ public class PlaceEquityOrderExample {
                                 walletType,
                                 clientOrderId,
                                 tokenize,
+                                tokenizedAssetSettleWalletType,
                                 recvWindow);
         System.out.println(response.getData());
     }

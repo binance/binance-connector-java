@@ -47,7 +47,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class EquityOrderDetailResponse {
     public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
 

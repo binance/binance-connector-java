@@ -40,7 +40,7 @@ import org.hibernate.validator.constraints.*;
 /** ExchangeInfoResponse */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class ExchangeInfoResponse {
     public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
 

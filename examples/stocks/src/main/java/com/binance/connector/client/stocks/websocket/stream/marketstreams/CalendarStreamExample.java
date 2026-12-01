@@ -5,6 +5,7 @@ import com.binance.connector.client.common.websocket.configuration.WebSocketClie
 import com.binance.connector.client.common.websocket.service.StreamBlockingQueueWrapper;
 import com.binance.connector.client.stocks.websocket.stream.StocksWebSocketStreamsUtil;
 import com.binance.connector.client.stocks.websocket.stream.api.StocksWebSocketStreams;
+import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamResponse;
 
 /** API examples for MarketStreamsApi */
@@ -30,7 +31,9 @@ public class CalendarStreamExample {
      * @throws ApiException if the Api call fails
      */
     public void calendarStreamExample() throws ApiException, InterruptedException {
-        StreamBlockingQueueWrapper<CalendarStreamResponse> response = getApi().calendarStream();
+        CalendarStreamRequest calendarStreamRequest = new CalendarStreamRequest();
+        StreamBlockingQueueWrapper<CalendarStreamResponse> response =
+                getApi().calendarStream(calendarStreamRequest);
         while (true) {
             System.out.println(response.take());
         }

@@ -34,7 +34,7 @@ import org.hibernate.validator.constraints.*;
 /** Empty object &#x60;{}&#x60; when no record matches. */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class TokenizedConvertStatusResponse {
     public static final String SERIALIZED_NAME_UNDERLYING_ASSET = "underlyingAsset";
 
@@ -89,6 +89,13 @@ public class TokenizedConvertStatusResponse {
     @SerializedName(SERIALIZED_NAME_UPDATED_AT)
     @jakarta.annotation.Nullable
     private Long updatedAt;
+
+    public static final String SERIALIZED_NAME_TOKENIZED_ASSET_SETTLE_WALLET_TYPE =
+            "tokenizedAssetSettleWalletType";
+
+    @SerializedName(SERIALIZED_NAME_TOKENIZED_ASSET_SETTLE_WALLET_TYPE)
+    @jakarta.annotation.Nullable
+    private String tokenizedAssetSettleWalletType;
 
     public TokenizedConvertStatusResponse() {}
 
@@ -271,6 +278,28 @@ public class TokenizedConvertStatusResponse {
         this.updatedAt = updatedAt;
     }
 
+    public TokenizedConvertStatusResponse tokenizedAssetSettleWalletType(
+            @jakarta.annotation.Nullable String tokenizedAssetSettleWalletType) {
+        this.tokenizedAssetSettleWalletType = tokenizedAssetSettleWalletType;
+        return this;
+    }
+
+    /**
+     * The wallet the tokenized asset is settled in: &#x60;MAIN&#x60; &#x3D; Spot wallet,
+     * &#x60;CARD&#x60; &#x3D; Funding wallet.
+     *
+     * @return tokenizedAssetSettleWalletType
+     */
+    @jakarta.annotation.Nullable
+    public String getTokenizedAssetSettleWalletType() {
+        return tokenizedAssetSettleWalletType;
+    }
+
+    public void setTokenizedAssetSettleWalletType(
+            @jakarta.annotation.Nullable String tokenizedAssetSettleWalletType) {
+        this.tokenizedAssetSettleWalletType = tokenizedAssetSettleWalletType;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -295,7 +324,10 @@ public class TokenizedConvertStatusResponse {
                 && Objects.equals(this.convertType, tokenizedConvertStatusResponse.convertType)
                 && Objects.equals(this.status, tokenizedConvertStatusResponse.status)
                 && Objects.equals(this.createdAt, tokenizedConvertStatusResponse.createdAt)
-                && Objects.equals(this.updatedAt, tokenizedConvertStatusResponse.updatedAt);
+                && Objects.equals(this.updatedAt, tokenizedConvertStatusResponse.updatedAt)
+                && Objects.equals(
+                        this.tokenizedAssetSettleWalletType,
+                        tokenizedConvertStatusResponse.tokenizedAssetSettleWalletType);
     }
 
     @Override
@@ -309,7 +341,8 @@ public class TokenizedConvertStatusResponse {
                 convertType,
                 status,
                 createdAt,
-                updatedAt);
+                updatedAt,
+                tokenizedAssetSettleWalletType);
     }
 
     @Override
@@ -329,6 +362,9 @@ public class TokenizedConvertStatusResponse {
         sb.append("		status: ").append(toIndentedString(status)).append("\n");
         sb.append("		createdAt: ").append(toIndentedString(createdAt)).append("\n");
         sb.append("		updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+        sb.append("		tokenizedAssetSettleWalletType: ")
+                .append(toIndentedString(tokenizedAssetSettleWalletType))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -376,6 +412,13 @@ public class TokenizedConvertStatusResponse {
         String updatedAtValueAsString = "";
         updatedAtValueAsString = updatedAtValue.toString();
         sb.append("updatedAt=").append(urlEncode(updatedAtValueAsString)).append("");
+        Object tokenizedAssetSettleWalletTypeValue = getTokenizedAssetSettleWalletType();
+        String tokenizedAssetSettleWalletTypeValueAsString = "";
+        tokenizedAssetSettleWalletTypeValueAsString =
+                tokenizedAssetSettleWalletTypeValue.toString();
+        sb.append("tokenizedAssetSettleWalletType=")
+                .append(urlEncode(tokenizedAssetSettleWalletTypeValueAsString))
+                .append("");
         return sb.toString();
     }
 
@@ -413,6 +456,7 @@ public class TokenizedConvertStatusResponse {
         openapiFields.add("status");
         openapiFields.add("createdAt");
         openapiFields.add("updatedAt");
+        openapiFields.add("tokenizedAssetSettleWalletType");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();
@@ -494,6 +538,15 @@ public class TokenizedConvertStatusResponse {
                             "Expected the field `status` to be a primitive type in the JSON string"
                                     + " but got `%s`",
                             jsonObj.get("status").toString()));
+        }
+        if ((jsonObj.get("tokenizedAssetSettleWalletType") != null
+                        && !jsonObj.get("tokenizedAssetSettleWalletType").isJsonNull())
+                && !jsonObj.get("tokenizedAssetSettleWalletType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `tokenizedAssetSettleWalletType` to be a primitive"
+                                    + " type in the JSON string but got `%s`",
+                            jsonObj.get("tokenizedAssetSettleWalletType").toString()));
         }
     }
 

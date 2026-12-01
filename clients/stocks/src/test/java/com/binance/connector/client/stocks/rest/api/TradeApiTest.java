@@ -23,18 +23,7 @@ import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.configuration.SignatureConfiguration;
 import com.binance.connector.client.common.sign.HmacSignatureGenerator;
 import com.binance.connector.client.common.sign.SignatureGenerator;
-import com.binance.connector.client.stocks.rest.model.CancelAllEquityOrdersResponse;
-import com.binance.connector.client.stocks.rest.model.CancelEquityOrderResponse;
-import com.binance.connector.client.stocks.rest.model.CurrentOpenOrdersResponse;
-import com.binance.connector.client.stocks.rest.model.EquityOrderDetailResponse;
-import com.binance.connector.client.stocks.rest.model.EquityOrderHistoryResponse;
-import com.binance.connector.client.stocks.rest.model.EquityTradeHistoryResponse;
-import com.binance.connector.client.stocks.rest.model.OrderType;
-import com.binance.connector.client.stocks.rest.model.PlaceEquityOrderResponse;
-import com.binance.connector.client.stocks.rest.model.Side;
-import com.binance.connector.client.stocks.rest.model.TimeInForce;
-import com.binance.connector.client.stocks.rest.model.TradingSession;
-import com.binance.connector.client.stocks.rest.model.WalletType;
+import com.binance.connector.client.stocks.rest.model.*;
 import jakarta.validation.constraints.*;
 import java.io.IOException;
 import okhttp3.Call;
@@ -332,6 +321,7 @@ public class TradeApiTest {
         WalletType walletType = WalletType.CARD;
         String clientOrderId = "web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a";
         Boolean tokenize = true;
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType.MAIN;
         Long recvWindow = 5000L;
         ApiResponse<PlaceEquityOrderResponse> response =
                 api.placeEquityOrder(
@@ -347,6 +337,7 @@ public class TradeApiTest {
                         walletType,
                         clientOrderId,
                         tokenize,
+                        tokenizedAssetSettleWalletType,
                         recvWindow);
 
         ArgumentCaptor<Call> callArgumentCaptor = ArgumentCaptor.forClass(Call.class);
@@ -359,9 +350,9 @@ public class TradeApiTest {
         Call captorValue = callArgumentCaptor.getValue();
         Request actualRequest = captorValue.request();
 
-        assertEquals("symbol=AAPL&quoteAsset=USDC&side=BUY&orderType=MARKET&price=180.50&quantity=1&notional=1000.00&timeInForce=DAY&tradingSession=RTH&walletType=CARD&clientOrderId=web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a&tokenize=true&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
+        assertEquals("symbol=AAPL&quoteAsset=USDC&side=BUY&orderType=MARKET&price=180.50&quantity=1&notional=1000.00&timeInForce=DAY&tradingSession=RTH&walletType=CARD&clientOrderId=web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a&tokenize=true&tokenizedAssetSettleWalletType=MAIN&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
         assertEquals(
-                "0e5766dacde7a6822efc3fb17ed74d11ed96b4d15b3a53fb44a641ff0f17a478", actualRequest.url().queryParameter("signature"));
+                "53e66c4ea576e770797984d6faa865c7070a1bc582ad0000a467dc8d3b06f857", actualRequest.url().queryParameter("signature"));
         assertEquals("/sapi/v1/equity/order/place", actualRequest.url().encodedPath());
     }
 }

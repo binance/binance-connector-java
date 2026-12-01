@@ -8,11 +8,13 @@ import com.binance.connector.client.common.websocket.adapter.stream.StreamConnec
 import com.binance.connector.client.common.websocket.configuration.WebSocketClientConfiguration;
 import com.binance.connector.client.common.websocket.service.StreamBlockingQueueWrapper;
 import com.binance.connector.client.stocks.websocket.stream.JSON;
+import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.CalendarStreamResponse;
 import com.binance.connector.client.stocks.websocket.stream.model.KlineStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.KlineStreamResponse;
 import com.binance.connector.client.stocks.websocket.stream.model.OrderReportStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.OrderReportStreamResponse;
+import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.PriceStreamResponse;
 import com.binance.connector.client.stocks.websocket.stream.model.QuoteStreamRequest;
 import com.binance.connector.client.stocks.websocket.stream.model.QuoteStreamResponse;
@@ -25,7 +27,7 @@ import java.util.UUID;
 public class StocksWebSocketStreams {
     private static final String USER_AGENT =
             String.format(
-                    "binance-stocks/1.0.1 (Java/%s; %s; %s)",
+                    "binance-stocks/1.1.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final StreamConnectionInterface connection;
@@ -58,7 +60,12 @@ public class StocksWebSocketStreams {
     }
 
     public StreamBlockingQueueWrapper<CalendarStreamResponse> calendarStream() throws ApiException {
-        return marketStreamsApi.calendarStream();
+        return marketStreamsApi.calendarStream(new CalendarStreamRequest());
+    }
+
+    public StreamBlockingQueueWrapper<CalendarStreamResponse> calendarStream(
+            CalendarStreamRequest calendarStreamRequest) throws ApiException {
+        return marketStreamsApi.calendarStream(calendarStreamRequest);
     }
 
     public StreamBlockingQueueWrapper<KlineStreamResponse> klineStream(
@@ -67,7 +74,12 @@ public class StocksWebSocketStreams {
     }
 
     public StreamBlockingQueueWrapper<PriceStreamResponse> priceStream() throws ApiException {
-        return marketStreamsApi.priceStream();
+        return marketStreamsApi.priceStream(new PriceStreamRequest());
+    }
+
+    public StreamBlockingQueueWrapper<PriceStreamResponse> priceStream(
+            PriceStreamRequest priceStreamRequest) throws ApiException {
+        return marketStreamsApi.priceStream(priceStreamRequest);
     }
 
     public StreamBlockingQueueWrapper<QuoteStreamResponse> quoteStream(

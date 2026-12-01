@@ -5,9 +5,11 @@ import com.binance.connector.client.common.ApiException;
 import com.binance.connector.client.common.ApiResponse;
 import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.stocks.rest.StocksRestApiUtil;
+import com.binance.connector.client.stocks.rest.model.BstocksCorporateActionRecordsResponse;
 import com.binance.connector.client.stocks.rest.model.CancelAllEquityOrdersResponse;
 import com.binance.connector.client.stocks.rest.model.CancelEquityOrderResponse;
 import com.binance.connector.client.stocks.rest.model.ConvertType;
+import com.binance.connector.client.stocks.rest.model.CorporateActionRecordsResponse;
 import com.binance.connector.client.stocks.rest.model.CreateRenewListenKeyResponse;
 import com.binance.connector.client.stocks.rest.model.CurrentOpenOrdersResponse;
 import com.binance.connector.client.stocks.rest.model.EquityOrderDetailResponse;
@@ -20,6 +22,7 @@ import com.binance.connector.client.stocks.rest.model.PlaceEquityOrderResponse;
 import com.binance.connector.client.stocks.rest.model.Side;
 import com.binance.connector.client.stocks.rest.model.SignUsEquityDisclaimerResponse;
 import com.binance.connector.client.stocks.rest.model.TimeInForce;
+import com.binance.connector.client.stocks.rest.model.TokenizedAssetSettleWalletType;
 import com.binance.connector.client.stocks.rest.model.TokenizedAssetsResponse;
 import com.binance.connector.client.stocks.rest.model.TokenizedConvertHistoryResponse;
 import com.binance.connector.client.stocks.rest.model.TokenizedConvertStatusResponse;
@@ -152,6 +155,76 @@ public class StocksRestApi {
     }
 
     /**
+     * Bstocks Corporate Action Records (USER_DATA) Query the asset balance changes caused by
+     * corporate actions (for example stock splits and cash dividends) on the caller&#39;s account.
+     * Cursor-style pagination — supply the &#x60;nextTime&#x60; and &#x60;nextId&#x60; from the
+     * previous page&#39;s response as &#x60;lastTime&#x60; and &#x60;lastId&#x60; to fetch the next
+     * page. Records are returned in descending order of modification time. This endpoint is
+     * equivalent to &#x60;/sapi/v1/equity/corp-action/history&#x60;. Weight: 1 Security Type:
+     * USER_DATA
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return ApiResponse&lt;BstocksCorporateActionRecordsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records">Bstocks
+     *     Corporate Action Records (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<BstocksCorporateActionRecordsResponse> bstocksCorporateActionRecords(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        return tokenizedApi.bstocksCorporateActionRecords(limit, lastTime, lastId, recvWindow);
+    }
+
+    /**
+     * Corporate Action Records (USER_DATA) Query the asset balance changes caused by corporate
+     * actions (for example stock splits and cash dividends) on the caller&#39;s account.
+     * Cursor-style pagination — supply the &#x60;nextTime&#x60; and &#x60;nextId&#x60; from the
+     * previous page&#39;s response as &#x60;lastTime&#x60; and &#x60;lastId&#x60; to fetch the next
+     * page. Records are returned in descending order of modification time. This endpoint is
+     * equivalent to &#x60;/sapi/v1/bstocks/corp-action/history&#x60;. Weight: 1 Security Type:
+     * USER_DATA
+     *
+     * @param limit Number of records to return. Default &#x60;20&#x60;, range &#x60;1&#x60; to
+     *     &#x60;100&#x60;. (required)
+     * @param lastTime The &#x60;nextTime&#x60; returned by the previous page, in milliseconds. Must
+     *     be sent together with &#x60;lastId&#x60;. (optional)
+     * @param lastId The &#x60;nextId&#x60; returned by the previous page. Must be sent together
+     *     with &#x60;lastTime&#x60;. (optional)
+     * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
+     * @return ApiResponse&lt;CorporateActionRecordsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Corporate Action Records </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#corporate-action-records">Corporate
+     *     Action Records (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<CorporateActionRecordsResponse> corporateActionRecords(
+            Integer limit, Long lastTime, Long lastId, Long recvWindow) throws ApiException {
+        return tokenizedApi.corporateActionRecords(limit, lastTime, lastId, recvWindow);
+    }
+
+    /**
      * Tokenized Convert History (USER_DATA) Paged history of mint / redeem conversions for the
      * caller. Cursor-style pagination — supply the &#x60;nextLastId&#x60; from the previous
      * page&#39;s response to fetch the next page. Weight: 1 Security Type: USER_DATA
@@ -229,6 +302,10 @@ public class StocksRestApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet that receives the minted tokenized asset.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return ApiResponse&lt;TokenizedMintResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -248,10 +325,15 @@ public class StocksRestApi {
             String underlyingAsset,
             String underlyingAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         return tokenizedApi.tokenizedMint(
-                underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow);
+                underlyingAsset,
+                underlyingAssetAmount,
+                clientOrderId,
+                tokenizedAssetSettleWalletType,
+                recvWindow);
     }
 
     /**
@@ -273,6 +355,10 @@ public class StocksRestApi {
      *     (required)
      * @param clientOrderId Client order id for idempotency. Format
      *     &#x60;^[a-zA-Z0-9-_]{32,36}$&#x60;. Auto-generated when omitted. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet the tokenized asset is deducted from on redeem.
+     *     &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding wallet. Default
+     *     &#x60;CARD&#x60;. If &#x60;MAIN&#x60; is sent while Spot wallet settlement is not
+     *     enabled, the request is rejected as an illegal parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return ApiResponse&lt;TokenizedRedeemResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -292,10 +378,15 @@ public class StocksRestApi {
             String tokenizedAsset,
             String tokenizedAssetAmount,
             String clientOrderId,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         return tokenizedApi.tokenizedRedeem(
-                tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow);
+                tokenizedAsset,
+                tokenizedAssetAmount,
+                clientOrderId,
+                tokenizedAssetSettleWalletType,
+                recvWindow);
     }
 
     /**
@@ -545,6 +636,13 @@ public class StocksRestApi {
      *     &#x60;true&#x60;. Only takes effect when the symbol is tokenization-enabled (check via
      *     &#x60;/market/tokenized-assets&#x60;); silently ignored for non-tokenized symbols, which
      *     always settle as traditional underlying-equity trades. (optional)
+     * @param tokenizedAssetSettleWalletType Wallet that receives the tokenized asset minted after
+     *     the order fills. &#x60;MAIN&#x60; &#x3D; Spot wallet, &#x60;CARD&#x60; &#x3D; Funding
+     *     wallet. Default &#x60;CARD&#x60;. Only applies when &#x60;side&#x60; &#x3D;
+     *     &#x60;BUY&#x60; and &#x60;tokenize&#x60; &#x3D; &#x60;true&#x60;; ignored for
+     *     &#x60;SELL&#x60; or &#x60;tokenize&#x60; &#x3D; &#x60;false&#x60;. If &#x60;MAIN&#x60; is
+     *     sent while Spot wallet settlement is not enabled, the request is rejected as an illegal
+     *     parameter. (optional, default to CARD)
      * @param recvWindow The value cannot be greater than &#x60;60000&#x60;. (optional)
      * @return ApiResponse&lt;PlaceEquityOrderResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -573,6 +671,7 @@ public class StocksRestApi {
             WalletType walletType,
             String clientOrderId,
             Boolean tokenize,
+            TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType,
             Long recvWindow)
             throws ApiException {
         return tradeApi.placeEquityOrder(
@@ -588,6 +687,7 @@ public class StocksRestApi {
                 walletType,
                 clientOrderId,
                 tokenize,
+                tokenizedAssetSettleWalletType,
                 recvWindow);
     }
 

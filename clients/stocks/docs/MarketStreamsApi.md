@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost*
 
 <a id="calendarStream"></a>
 # **calendarStream**
-> CalendarStreamResponse calendarStream()
+> CalendarStreamResponse calendarStream(calendarStreamRequest)
 
 Calendar Stream
 
@@ -35,8 +35,9 @@ public class Example {
     defaultClient.setBasePath("http://localhost");
 
     MarketStreamsApi apiInstance = new MarketStreamsApi(defaultClient);
+    CalendarStreamRequest calendarStreamRequest = new CalendarStreamRequest(); // CalendarStreamRequest | 
     try {
-      CalendarStreamResponse result = apiInstance.calendarStream();
+      CalendarStreamResponse result = apiInstance.calendarStream(calendarStreamRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MarketStreamsApi#calendarStream");
@@ -50,7 +51,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **calendarStreamRequest** | [**CalendarStreamRequest**](CalendarStreamRequest.md)|  | |
 
 ### Return type
 
@@ -62,7 +66,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -134,7 +138,7 @@ No authorization required
 
 <a id="priceStream"></a>
 # **priceStream**
-> PriceStreamResponse priceStream()
+> PriceStreamResponse priceStream(priceStreamRequest)
 
 Price Stream
 
@@ -155,8 +159,9 @@ public class Example {
     defaultClient.setBasePath("http://localhost");
 
     MarketStreamsApi apiInstance = new MarketStreamsApi(defaultClient);
+    PriceStreamRequest priceStreamRequest = new PriceStreamRequest(); // PriceStreamRequest | 
     try {
-      PriceStreamResponse result = apiInstance.priceStream();
+      PriceStreamResponse result = apiInstance.priceStream(priceStreamRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling MarketStreamsApi#priceStream");
@@ -170,7 +175,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **priceStreamRequest** | [**PriceStreamRequest**](PriceStreamRequest.md)|  | |
 
 ### Return type
 
@@ -182,7 +190,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

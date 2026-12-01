@@ -23,11 +23,7 @@ import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.configuration.SignatureConfiguration;
 import com.binance.connector.client.common.sign.HmacSignatureGenerator;
 import com.binance.connector.client.common.sign.SignatureGenerator;
-import com.binance.connector.client.stocks.rest.model.ConvertType;
-import com.binance.connector.client.stocks.rest.model.TokenizedConvertHistoryResponse;
-import com.binance.connector.client.stocks.rest.model.TokenizedConvertStatusResponse;
-import com.binance.connector.client.stocks.rest.model.TokenizedMintResponse;
-import com.binance.connector.client.stocks.rest.model.TokenizedRedeemResponse;
+import com.binance.connector.client.stocks.rest.model.*;
 import jakarta.validation.constraints.*;
 import java.io.IOException;
 import okhttp3.Call;
@@ -170,9 +166,10 @@ public class TokenizedApiTest {
         String underlyingAssetAmount = "1";
         String clientOrderId = "mint-client-id-32chars-0000000001";
         Long recvWindow = 5000L;
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType.MAIN;
         ApiResponse<TokenizedMintResponse> response =
                 api.tokenizedMint(
-                        underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow);
+                        underlyingAsset, underlyingAssetAmount, clientOrderId, tokenizedAssetSettleWalletType, recvWindow);
 
         ArgumentCaptor<Call> callArgumentCaptor = ArgumentCaptor.forClass(Call.class);
         Mockito.verify(apiClientSpy)
@@ -184,8 +181,8 @@ public class TokenizedApiTest {
         Call captorValue = callArgumentCaptor.getValue();
         Request actualRequest = captorValue.request();
 
-        assertEquals("underlyingAsset=AAPL&underlyingAssetAmount=1&clientOrderId=mint-client-id-32chars-0000000001&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
-        assertEquals("7e80917dfee6898a9225b909987ff0079d5fd0d1c88036c0786f2958b342c614", actualRequest.url().queryParameter("signature"));
+        assertEquals("underlyingAsset=AAPL&underlyingAssetAmount=1&clientOrderId=mint-client-id-32chars-0000000001&tokenizedAssetSettleWalletType=MAIN&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
+        assertEquals("66ea4cd2752494eb115aba68b146b7172db1b437e79860e423def135299e001a", actualRequest.url().queryParameter("signature"));
         assertEquals("/sapi/v1/equity/tokenized/mint", actualRequest.url().encodedPath());
     }
 
@@ -209,9 +206,10 @@ public class TokenizedApiTest {
         String tokenizedAssetAmount = "1";
         String clientOrderId = "redeem-client-id-32chars-000000001";
         Long recvWindow = 5000L;
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType.MAIN;
         ApiResponse<TokenizedRedeemResponse> response =
                 api.tokenizedRedeem(
-                        tokenizedAsset, tokenizedAssetAmount, clientOrderId, recvWindow);
+                        tokenizedAsset, tokenizedAssetAmount, clientOrderId, tokenizedAssetSettleWalletType, recvWindow);
 
         ArgumentCaptor<Call> callArgumentCaptor = ArgumentCaptor.forClass(Call.class);
         Mockito.verify(apiClientSpy)
@@ -223,9 +221,9 @@ public class TokenizedApiTest {
         Call captorValue = callArgumentCaptor.getValue();
         Request actualRequest = captorValue.request();
 
-        assertEquals("tokenizedAsset=AAPLB&tokenizedAssetAmount=1&clientOrderId=redeem-client-id-32chars-000000001&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
+        assertEquals("tokenizedAsset=AAPLB&tokenizedAssetAmount=1&clientOrderId=redeem-client-id-32chars-000000001&tokenizedAssetSettleWalletType=MAIN&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
         assertEquals(
-                "8612da2a219eac0c8a6b00ff1e895126be4c73f5d35d698bf2e1de474d9205e3", actualRequest.url().queryParameter("signature"));
+                "579327a18bc6dadc869b4ccafc24204c99668dbb5963934d95c79a1634a99413", actualRequest.url().queryParameter("signature"));
         assertEquals("/sapi/v1/equity/tokenized/redeem", actualRequest.url().encodedPath());
     }
 }

@@ -36,7 +36,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** ExchangeInfoResponseSymbolsInner */
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+        comments = "Generator version: 7.25.0")
 public class ExchangeInfoResponseSymbolsInner {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 

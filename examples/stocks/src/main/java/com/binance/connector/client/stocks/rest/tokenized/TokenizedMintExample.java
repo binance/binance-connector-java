@@ -6,6 +6,7 @@ import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.configuration.SignatureConfiguration;
 import com.binance.connector.client.stocks.rest.StocksRestApiUtil;
 import com.binance.connector.client.stocks.rest.api.StocksRestApi;
+import com.binance.connector.client.stocks.rest.model.TokenizedAssetSettleWalletType;
 import com.binance.connector.client.stocks.rest.model.TokenizedMintResponse;
 import java.io.IOException;
 
@@ -43,10 +44,16 @@ public class TokenizedMintExample {
         String underlyingAsset = "AAPL";
         String underlyingAssetAmount = "1";
         String clientOrderId = "mint-client-id-32chars-0000000001";
+        TokenizedAssetSettleWalletType tokenizedAssetSettleWalletType =
+                TokenizedAssetSettleWalletType.MAIN;
         Long recvWindow = 5000L;
         ApiResponse<TokenizedMintResponse> response =
                 getApi().tokenizedMint(
-                                underlyingAsset, underlyingAssetAmount, clientOrderId, recvWindow);
+                                underlyingAsset,
+                                underlyingAssetAmount,
+                                clientOrderId,
+                                tokenizedAssetSettleWalletType,
+                                recvWindow);
         System.out.println(response.getData());
     }
 }
