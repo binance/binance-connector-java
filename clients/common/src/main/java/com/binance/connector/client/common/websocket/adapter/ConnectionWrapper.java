@@ -49,7 +49,8 @@ public class ConnectionWrapper implements WebSocketListener, ConnectionInterface
     private final WebSocketClientConfiguration configuration;
     private final SignatureGeneratorFactory signatureGeneratorFactory =
             new SignatureGeneratorFactory();
-    protected Map<String, RequestWrapperDTO> pendingRequest = new HashMap<>();
+    // Written by the threads that send requests, read and cleared by Jetty's reader thread.
+    protected Map<String, RequestWrapperDTO> pendingRequest = new ConcurrentHashMap<>();
     protected Session session;
     protected Session oldSession;
     protected List<String> logonMethods = new ArrayList<>();
@@ -66,7 +67,8 @@ public class ConnectionWrapper implements WebSocketListener, ConnectionInterface
     private SignatureGenerator signatureGenerator;
     private CountDownLatch countDownLatch;
     private boolean pendingReconnect = false;
-    private List<BlockingQueue<String>> streamQueues = new ArrayList<>();
+    // Added to by sendForStream() while Jetty's reader thread iterates it.
+    private List<BlockingQueue<String>> streamQueues = new CopyOnWriteArrayList<>();
 
     public ConnectionWrapper(WebSocketClientConfiguration configuration, Gson gson) {
         this(configuration, null, gson);
@@ -347,22 +349,34 @@ public class ConnectionWrapper implements WebSocketListener, ConnectionInterface
     }
 
     public void send(RequestWrapperDTO request, Session session) {
-        session.getRemote()
-                .sendString(
-                        gson.toJson(request),
-                        new WriteCallback() {
-                            @Override
-                            public void writeFailed(Throwable x) {
-                                throw new ApiException(x);
-                            }
-
-                            @Override
-                            public void writeSuccess() {
-                                if (request.getId() != null) {
-                                    ConnectionWrapper.this.pendingRequest.put(request.getId(), request);
+        // The request is pending before its frame is written: Jetty's reader thread can read the
+        // response before writeSuccess() runs, and the response must find its request.
+        String id = request.getId();
+        if (id != null) {
+            pendingRequest.put(id, request);
+        }
+        try {
+            session.getRemote()
+                    .sendString(
+                            gson.toJson(request),
+                            new WriteCallback() {
+                                @Override
+                                public void writeFailed(Throwable x) {
+                                    if (id != null) {
+                                        pendingRequest.remove(id, request);
+                                    }
+                                    ApiException failure = new ApiException(x);
+                                    request.getResponseCallback().completeExceptionally(failure);
+                                    throw failure;
                                 }
-                            }
-                        });
+                            });
+        } catch (RuntimeException e) {
+            if (id != null) {
+                pendingRequest.remove(id, request);
+            }
+            request.getResponseCallback().completeExceptionally(e);
+            throw e;
+        }
     }
 
     public Long getTimestamp() {
