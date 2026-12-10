@@ -33,9 +33,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** NewAlgoOrderRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class NewAlgoOrderRequest {
     public static final String SERIALIZED_NAME_ALGO_TYPE = "algoType";
 
@@ -478,14 +476,14 @@ public class NewAlgoOrderRequest {
     }
 
     /**
-     * Used with &#x60;TRAILING_STOP_MARKET&#x60; orders minimum: 0.1 maximum: 10
+     * Used with &#x60;TRAILING_STOP_MARKET&#x60; orders minimum: 0.1 maximum: 20
      *
      * @return callbackRate
      */
     @jakarta.annotation.Nullable
     @Valid
     @DecimalMin("0.1")
-    @DecimalMax("10")
+    @DecimalMax("20")
     public Double getCallbackRate() {
         return callbackRate;
     }

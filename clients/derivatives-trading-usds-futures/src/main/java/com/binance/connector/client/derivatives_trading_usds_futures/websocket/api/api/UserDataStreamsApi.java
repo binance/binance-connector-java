@@ -45,8 +45,8 @@ public class UserDataStreamsApi {
     }
 
     /**
-     * Close User Data Stream (USER_STREAM) Close out a user data stream. Weight(IP): 1 Security
-     * Type: USER_STREAM
+     * Close User Data Stream (USER_STREAM) Close out a user data stream. See User Data Streams for
+     * connection details and event payloads. Weight(IP): 1 Security Type: USER_STREAM
      *
      * @param closeUserDataStreamRequest (optional)
      * @return CloseUserDataStreamResponse
@@ -112,7 +112,8 @@ public class UserDataStreamsApi {
     /**
      * Keepalive User Data Stream (USER_STREAM) Keepalive a user data stream to prevent a time out.
      * User data streams will close after 60 minutes. It&#39;s recommended to send a ping about
-     * every 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * every 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @param keepaliveUserDataStreamRequest (optional)
      * @return KeepaliveUserDataStreamResponse
@@ -181,7 +182,8 @@ public class UserDataStreamsApi {
      * Start User Data Stream (USER_STREAM) Start a new user data stream. The stream will close
      * after 60 minutes unless a keepalive is sent. If the account has an active
      * &#x60;listenKey&#x60;, that &#x60;listenKey&#x60; will be returned and its validity will be
-     * extended for 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * extended for 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @param startUserDataStreamRequest (optional)
      * @return StartUserDataStreamResponse

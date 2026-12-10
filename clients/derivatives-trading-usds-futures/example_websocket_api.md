@@ -36,7 +36,7 @@
 
 ## UserDataStreams
 
-[userDataStream.stop](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#close-user-data-stream) - closeUserDataStream - [CloseUserDataStreamExample.java:36](/examples/derivatives-trading-usds-futures/src/main/java/com/binance/connector/client/derivatives_trading_usds_futures/websocket/api/userdatastreams/CloseUserDataStreamExample.java#L36)
+[userDataStream.stop](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#close-user-data-stream) - closeUserDataStream - [CloseUserDataStreamExample.java:37](/examples/derivatives-trading-usds-futures/src/main/java/com/binance/connector/client/derivatives_trading_usds_futures/websocket/api/userdatastreams/CloseUserDataStreamExample.java#L37)
 
 [userDataStream.ping](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/user-data-streams#keepalive-user-data-stream) - keepaliveUserDataStream - [KeepaliveUserDataStreamExample.java:38](/examples/derivatives-trading-usds-futures/src/main/java/com/binance/connector/client/derivatives_trading_usds_futures/websocket/api/userdatastreams/KeepaliveUserDataStreamExample.java#L38)
 

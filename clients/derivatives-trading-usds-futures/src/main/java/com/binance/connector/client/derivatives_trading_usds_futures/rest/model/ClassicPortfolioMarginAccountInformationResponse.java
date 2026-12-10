@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** ClassicPortfolioMarginAccountInformationResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ClassicPortfolioMarginAccountInformationResponse {
     public static final String SERIALIZED_NAME_MAX_WITHDRAW_AMOUNT_U_S_D = "maxWithdrawAmountUSD";
 
@@ -83,7 +81,7 @@ public class ClassicPortfolioMarginAccountInformationResponse {
     }
 
     /**
-     * Get asset
+     * asset name
      *
      * @return asset
      */

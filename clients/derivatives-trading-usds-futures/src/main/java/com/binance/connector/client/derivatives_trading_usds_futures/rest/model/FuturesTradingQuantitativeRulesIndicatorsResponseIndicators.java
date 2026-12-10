@@ -41,9 +41,7 @@ import org.hibernate.validator.constraints.*;
  * indicator: quantitative rules indicators, value: user&#39;s indicators value, triggerValue:
  * trigger indicator value threshold of quantitative rules.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FuturesTradingQuantitativeRulesIndicatorsResponseIndicators {
     public static final String SERIALIZED_NAME_B_T_C_U_S_D_T = "BTCUSDT";
 

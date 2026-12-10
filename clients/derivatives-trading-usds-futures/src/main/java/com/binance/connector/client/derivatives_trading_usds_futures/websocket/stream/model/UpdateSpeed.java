@@ -24,9 +24,7 @@ import org.hibernate.validator.constraints.*;
 /** Gets or Sets updateSpeed */
 @JsonAdapter(UpdateSpeed.Adapter.class)
 public enum UpdateSpeed {
-    UPDATE_SPEED_100ms("100ms"),
-
-    UPDATE_SPEED_500ms("500ms");
+    UPDATE_SPEED_1s("1s");
 
     private String value;
 

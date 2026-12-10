@@ -67,7 +67,7 @@ import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator
 public class MarketApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private StreamConnectionInterface connection;
@@ -154,6 +154,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -184,7 +185,7 @@ public class MarketApi {
 
     /**
      * All Market Liquidation Order Streams The All Liquidation Order Snapshot Streams push force
-     * liquidation order information for all symbols in the market. For each symbol，only the latest
+     * liquidation order information for all symbols in the market. For each symbol，only the largest
      * one liquidation order within 1000ms will be pushed as the snapshot. If no liquidation happens
      * in the interval of 1000ms, no stream will be pushed. &gt; **After CM migration**, this stream
      * pushes the merged UM + CM universe (subscribable on both &#x60;fstream&#x60; and
@@ -220,6 +221,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<AllMarketLiquidationOrderStreamsResponse>
+            allMarketLiquidationOrderStreams() throws ApiException {
+        return allMarketLiquidationOrderStreams(new AllMarketLiquidationOrderStreamsRequest());
+    }
+
     public StreamBlockingQueue<String> allMarketLiquidationOrderStreamsRaw(
             AllMarketLiquidationOrderStreamsRequest allMarketLiquidationOrderStreamsRequest)
             throws ApiException {
@@ -243,9 +249,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> allMarketLiquidationOrderStreamsRaw() throws ApiException {
+        return allMarketLiquidationOrderStreamsRaw(new AllMarketLiquidationOrderStreamsRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -309,6 +320,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<AllMarketMiniTickersStreamResponse>
+            allMarketMiniTickersStream() throws ApiException {
+        return allMarketMiniTickersStream(new AllMarketMiniTickersStreamRequest());
+    }
+
     public StreamBlockingQueue<String> allMarketMiniTickersStreamRaw(
             AllMarketMiniTickersStreamRequest allMarketMiniTickersStreamRequest)
             throws ApiException {
@@ -332,9 +348,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> allMarketMiniTickersStreamRaw() throws ApiException {
+        return allMarketMiniTickersStreamRaw(new AllMarketMiniTickersStreamRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -396,6 +417,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<AllMarketTickersStreamsResponse> allMarketTickersStreams()
+            throws ApiException {
+        return allMarketTickersStreams(new AllMarketTickersStreamsRequest());
+    }
+
     public StreamBlockingQueue<String> allMarketTickersStreamsRaw(
             AllMarketTickersStreamsRequest allMarketTickersStreamsRequest) throws ApiException {
         allMarketTickersStreamsValidateBeforeCall(allMarketTickersStreamsRequest);
@@ -418,9 +444,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> allMarketTickersStreamsRaw() throws ApiException {
+        return allMarketTickersStreamsRaw(new AllMarketTickersStreamsRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -479,6 +510,10 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<AssetIndexResponse> assetIndex() throws ApiException {
+        return assetIndex(new AssetIndexRequest());
+    }
+
     public StreamBlockingQueue<String> assetIndexRaw(AssetIndexRequest assetIndexRequest)
             throws ApiException {
         assetIndexValidateBeforeCall(assetIndexRequest);
@@ -501,9 +536,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> assetIndexRaw() throws ApiException {
+        return assetIndexRaw(new AssetIndexRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -597,6 +637,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -712,6 +753,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -775,6 +817,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<ContractInfoStreamResponse> contractInfoStream()
+            throws ApiException {
+        return contractInfoStream(new ContractInfoStreamRequest());
+    }
+
     public StreamBlockingQueue<String> contractInfoStreamRaw(
             ContractInfoStreamRequest contractInfoStreamRequest) throws ApiException {
         contractInfoStreamValidateBeforeCall(contractInfoStreamRequest);
@@ -797,9 +844,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> contractInfoStreamRaw() throws ApiException {
+        return contractInfoStreamRaw(new ContractInfoStreamRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -890,6 +942,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -984,6 +1037,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -1077,6 +1131,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -1107,9 +1162,9 @@ public class MarketApi {
 
     /**
      * Liquidation Order Streams The Liquidation Order Snapshot Streams push force liquidation order
-     * information for specific symbol. For each symbol，only the latest one liquidation order within
-     * 1000ms will be pushed as the snapshot. If no liquidation happens in the interval of 1000ms,
-     * no stream will be pushed. Update Speed: 1000ms
+     * information for specific symbol. For each symbol，only the largest one liquidation order
+     * within 1000ms will be pushed as the snapshot. If no liquidation happens in the interval of
+     * 1000ms, no stream will be pushed. Update Speed: 1000ms
      *
      * @param liquidationOrderStreamsRequest (required)
      * @return LiquidationOrderStreamsResponse
@@ -1164,6 +1219,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -1254,6 +1310,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -1348,6 +1405,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -1380,19 +1438,21 @@ public class MarketApi {
     /**
      * Trading Session Stream Trading session information for the underlying assets of TradFi
      * Perpetual contracts, covering the U.S. equity market, Korean equity market, Hong Kong equity
-     * market, China equity market, the commodity market, and the FX market, is updated every
-     * second. Trading session information for different underlying markets is pushed in separate
-     * messages. **Event type:** - &#x60;EquityUpdate&#x60;: Session types for the U.S. equity
-     * market include \&quot;PRE_MARKET\&quot;, \&quot;REGULAR\&quot;, \&quot;AFTER_MARKET\&quot;,
-     * \&quot;OVERNIGHT\&quot;, and \&quot;NO_TRADING\&quot;. - &#x60;CommodityUpdate&#x60;: Session
-     * types for the commodity market include \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. -
-     * &#x60;KR_EquityUpdate&#x60;: Session types for the Korean equity market include
-     * \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. - &#x60;HK_EquityUpdate&#x60;: Session
-     * types for the Hong Kong equity market include \&quot;REGULAR\&quot; and
-     * \&quot;NO_TRADING\&quot;. - &#x60;CN_EquityUpdate&#x60;: Session types for the China equity
-     * market include \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. - &#x60;FXUpdate&#x60;:
-     * Session types for the FX market include \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;.
-     * Update Speed: 1s
+     * market, China equity market, Taiwan equity market, the commodity market, and the FX market,
+     * is updated every second. Trading session information for different underlying markets is
+     * pushed in separate messages. **Event type:** - &#x60;EquityUpdate&#x60;: Session types for
+     * the U.S. equity market include \&quot;PRE_MARKET\&quot;, \&quot;REGULAR\&quot;,
+     * \&quot;AFTER_MARKET\&quot;, \&quot;OVERNIGHT\&quot;, and \&quot;NO_TRADING\&quot;. -
+     * &#x60;CommodityUpdate&#x60;: Session types for the commodity market include
+     * \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. - &#x60;KR_EquityUpdate&#x60;: Session
+     * types for the Korean equity market include \&quot;REGULAR\&quot; and
+     * \&quot;NO_TRADING\&quot;. - &#x60;HK_EquityUpdate&#x60;: Session types for the Hong Kong
+     * equity market include \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. -
+     * &#x60;CN_EquityUpdate&#x60;: Session types for the China equity market include
+     * \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. - &#x60;TW_EquityUpdate&#x60;: Session
+     * types for the Taiwan equity market include \&quot;REGULAR\&quot; and
+     * \&quot;NO_TRADING\&quot;. - &#x60;FXUpdate&#x60;: Session types for the FX market include
+     * \&quot;REGULAR\&quot; and \&quot;NO_TRADING\&quot;. Update Speed: 1s
      *
      * @param tradingSessionStreamRequest (required)
      * @return TradingSessionStreamResponse
@@ -1419,6 +1479,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<TradingSessionStreamResponse> tradingSessionStream()
+            throws ApiException {
+        return tradingSessionStream(new TradingSessionStreamRequest());
+    }
+
     public StreamBlockingQueue<String> tradingSessionStreamRaw(
             TradingSessionStreamRequest tradingSessionStreamRequest) throws ApiException {
         tradingSessionStreamValidateBeforeCall(tradingSessionStreamRequest);
@@ -1441,9 +1506,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> tradingSessionStreamRaw() throws ApiException {
+        return tradingSessionStreamRaw(new TradingSessionStreamRequest());
     }
 
     @SuppressWarnings("rawtypes")

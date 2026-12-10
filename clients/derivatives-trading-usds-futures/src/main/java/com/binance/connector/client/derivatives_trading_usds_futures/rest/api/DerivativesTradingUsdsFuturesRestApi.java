@@ -426,9 +426,10 @@ public class DerivativesTradingUsdsFuturesRestApi {
 
     /**
      * Get Download Id For Futures Transaction History (USER_DATA) Get download id for futures
-     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - Request Limitation is
-     * 5 times per month, shared by front end download page and rest api - The time between
-     * &#x60;startTime&#x60; and &#x60;endTime&#x60; can not be longer than 1 year
+     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - The request limit is
+     * 100 times per month, shared across the front end download page and rest api, as well as
+     * between USDⓈ-M and COIN-M contracts. - The time between &#x60;startTime&#x60; and
+     * &#x60;endTime&#x60; can not be longer than 1 year
      *
      * @param startTime Timestamp in ms (required)
      * @param endTime Timestamp in ms (required)
@@ -542,7 +543,6 @@ public class DerivativesTradingUsdsFuturesRestApi {
      * @param incomeType Income type. (optional)
      * @param startTime Timestamp in milliseconds (inclusive start). (optional)
      * @param endTime Timestamp in milliseconds (inclusive end). (optional)
-     * @param page Pagination page number. (optional)
      * @param limit Maximum number of records to return. (optional)
      * @param recvWindow (optional)
      * @return ApiResponse&lt;GetIncomeHistoryResponse&gt;
@@ -564,12 +564,11 @@ public class DerivativesTradingUsdsFuturesRestApi {
             IncomeType incomeType,
             Long startTime,
             Long endTime,
-            Long page,
             Long limit,
             Long recvWindow)
             throws ApiException {
         return accountApi.getIncomeHistory(
-                symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                symbol, incomeType, startTime, endTime, limit, recvWindow);
     }
 
     /**
@@ -1032,8 +1031,9 @@ public class DerivativesTradingUsdsFuturesRestApi {
     }
 
     /**
-     * Get Funding Rate History Get Funding Rate History Weight: share 500/5min/IP rate limit with
-     * GET /fapi/v1/fundingInfo Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not
+     * Get Funding Rate History Get Funding Rate History Weight: When &#x60;limit&#x60; ≤ 200: share
+     * 500/5min/IP rate limit with &#x60;GET /fapi/v1/fundingInfo&#x60; When &#x60;limit&#x60; &gt;
+     * 200: 100/5min/IP rate limit Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not
      * sent, the most recent 200 records are returned. - If the number of data between
      * &#x60;startTime&#x60; and &#x60;endTime&#x60; is larger than &#x60;limit&#x60;, return as
      * &#x60;startTime&#x60; + &#x60;limit&#x60;. - In ascending order.
@@ -1286,7 +1286,8 @@ public class DerivativesTradingUsdsFuturesRestApi {
     /**
      * Open Interest Statistics Open Interest Statistics Weight(IP): 0 Notes: - If startTime and
      * endTime are not sent, the most recent data is returned. - Only the data of the latest 1 month
-     * is available. - IP rate limit 1000 requests/5min
+     * is available. - IP rate limit 1000 requests/5min - A period with no trades has no record and
+     * is omitted from the response. Such gaps are expected and are not backfilled.
      *
      * @param symbol (required)
      * @param period (required)
@@ -1725,14 +1726,16 @@ public class DerivativesTradingUsdsFuturesRestApi {
      * Trading Schedule Trading session schedules for the underlying assets of TradFi Perps are
      * provided for a one-week period forward and one-week period backward starting from the day
      * prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong
-     * equity market, China equity market, the commodity market, and the FX market. Session types
-     * per market: - U.S. equity market: \&quot;PRE_MARKET\&quot;, \&quot;REGULAR\&quot;,
-     * \&quot;AFTER_MARKET\&quot;, \&quot;OVERNIGHT\&quot;, \&quot;NO_TRADING\&quot;. - Commodity
-     * market: \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - Korean equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - Hong Kong equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - China equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - FX market: \&quot;REGULAR\&quot;,
-     * \&quot;NO_TRADING\&quot;. Weight(IP): 5
+     * equity market, China equity market, Taiwan equity market, the commodity market, and the FX
+     * market. Session types per market: - U.S. equity market: \&quot;PRE_MARKET\&quot;,
+     * \&quot;REGULAR\&quot;, \&quot;AFTER_MARKET\&quot;, \&quot;OVERNIGHT\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Commodity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Korean equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Hong Kong equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - China equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Taiwan equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - FX market: \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;.
+     * Weight(IP): 5
      *
      * @return ApiResponse&lt;TradingScheduleResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -2396,23 +2399,26 @@ public class DerivativesTradingUsdsFuturesRestApi {
      * /fapi/v1/exchangeInfo&#x60; - &#x60;STOP&#x60;, &#x60;STOP_MARKET&#x60;: - BUY: latest price
      * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D;
      * &#x60;triggerPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
-     * \&quot;CONTRACT_PRICE\&quot;) - &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: -
-     * BUY: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) - SELL: latest
-     * price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D;
+     * \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D; &#x60;triggerPrice&#x60; - &#x60;TAKE_PROFIT&#x60;,
+     * &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D; &#x60;triggerPrice&#x60; - SELL: latest price
+     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D;
      * &#x60;triggerPrice&#x60; - &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after
-     * order placed &#x3D; the lowest price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest
-     * price after order placed &gt;&#x3D; &#x60;activatePrice&#x60;, and the latest price - For
-     * &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code. &gt; &#x60;{\&quot;code\&quot;:
-     * -2021, \&quot;msg\&quot;: \&quot;Order would immediately trigger.\&quot;}&#x60; &gt; means
-     * that the parameters you send do not meet the following requirements: - BUY:
-     * &#x60;activatePrice&#x60; should be smaller than latest price. - SELL:
-     * &#x60;activatePrice&#x60; should be larger than latest price. - &#x60;STOP_MARKET&#x60;,
-     * &#x60;TAKE_PROFIT_MARKET&#x60; with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;: - Follow
-     * the same rules for condition orders. - If triggered，**close all** current long position( if
-     * &#x60;SELL&#x60;) or current short position( if &#x60;BUY&#x60;). - Cannot be used with
-     * &#x60;quantity&#x60; paremeter - Cannot be used with &#x60;reduceOnly&#x60; parameter - In
-     * Hedge Mode,cannot be used with &#x60;BUY&#x60; orders in &#x60;LONG&#x60; position side. and
-     * cannot be used with &#x60;SELL&#x60; orders in &#x60;SHORT&#x60; position side -
+     * order placed &lt;&#x3D; &#x60;activatePrice&#x60;, and the latest price &gt;&#x3D; the lowest
+     * price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest price after order placed
+     * &gt;&#x3D; &#x60;activatePrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1
+     * - &#x60;callbackRate&#x60;) - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error
+     * code. &gt; &#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would
+     * immediately trigger.\&quot;}&#x60; &gt; means that the parameters you send do not meet the
+     * following requirements: - BUY: &#x60;activatePrice&#x60; should be smaller than latest price.
+     * - SELL: &#x60;activatePrice&#x60; should be larger than latest price. -
+     * &#x60;STOP_MARKET&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60; with
+     * &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;: - Follow the same rules for condition
+     * orders. - If triggered，**close all** current long position( if &#x60;SELL&#x60;) or current
+     * short position( if &#x60;BUY&#x60;). - Cannot be used with &#x60;quantity&#x60; paremeter -
+     * Cannot be used with &#x60;reduceOnly&#x60; parameter - In Hedge Mode,cannot be used with
+     * &#x60;BUY&#x60; orders in &#x60;LONG&#x60; position side. and cannot be used with
+     * &#x60;SELL&#x60; orders in &#x60;SHORT&#x60; position side -
      * &#x60;selfTradePreventionMode&#x60; is only effective when &#x60;timeInForce&#x60; set to
      * &#x60;IOC&#x60; or &#x60;GTC&#x60; or &#x60;GTD&#x60;.
      *
@@ -2731,17 +2737,19 @@ public class DerivativesTradingUsdsFuturesRestApi {
      * symbol - \&quot;triggerProtect\&quot; of a symbol can be got from &#x60;GET
      * /fapi/v1/exchangeInfo&#x60; - &#x60;STOP&#x60;, &#x60;STOP_MARKET&#x60;: - BUY: latest price
      * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) -
-     * &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) - SELL: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed
-     * &#x60;&#x60;&#x3D; the lowest price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest
-     * price after order placed &gt;&#x3D; &#x60;activationPrice&#x60;, and the latest price - For
-     * &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code. &gt; &#x60;{\&quot;code\&quot;:
-     * -2021, \&quot;msg\&quot;: \&quot;Order would immediately trigger.\&quot;}&#x60; &gt; means
-     * that the parameters you send do not meet the following requirements: - BUY:
-     * &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
+     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY:
+     * latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
+     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed &lt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &gt;&#x3D; the lowest price * (1 +
+     * &#x60;callbackRate&#x60;) - SELL: the highest price after order placed &gt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1 -
+     * &#x60;callbackRate&#x60;) - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code.
+     * &gt; &#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would immediately
+     * trigger.\&quot;}&#x60; &gt; means that the parameters you send do not meet the following
+     * requirements: - BUY: &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
      * &#x60;activationPrice&#x60; should be larger than latest price. - If &#x60;newOrderRespType
      * &#x60; is sent as &#x60;RESULT&#x60; : - &#x60;MARKET&#x60; order: the final FILLED result of
      * the order will be return directly. - &#x60;LIMIT&#x60; order with special
@@ -2818,8 +2826,8 @@ public class DerivativesTradingUsdsFuturesRestApi {
     }
 
     /**
-     * Close User Data Stream (USER_STREAM) Close out a user data stream. Weight(IP): 1 Security
-     * Type: USER_STREAM
+     * Close User Data Stream (USER_STREAM) Close out a user data stream. See User Data Streams for
+     * connection details and event payloads. Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -2842,7 +2850,8 @@ public class DerivativesTradingUsdsFuturesRestApi {
     /**
      * Keepalive User Data Stream (USER_STREAM) Keepalive a user data stream to prevent a time out.
      * User data streams will close after 60 minutes. It&#39;s recommended to send a ping about
-     * every 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * every 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;KeepaliveUserDataStreamResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -2867,7 +2876,8 @@ public class DerivativesTradingUsdsFuturesRestApi {
      * Start User Data Stream (USER_STREAM) Start a new user data stream. The stream will close
      * after 60 minutes unless a keepalive is sent. If the account has an active
      * &#x60;listenKey&#x60;, that &#x60;listenKey&#x60; will be returned and its validity will be
-     * extended for 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * extended for 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;StartUserDataStreamResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the

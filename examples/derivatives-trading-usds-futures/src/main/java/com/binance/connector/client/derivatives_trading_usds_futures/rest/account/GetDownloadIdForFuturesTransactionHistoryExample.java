@@ -30,9 +30,9 @@ public class GetDownloadIdForFuturesTransactionHistoryExample {
      * Get Download Id For Futures Transaction History (USER_DATA)
      *
      * <p>Get download id for futures transaction history Weight(IP): 1000 Security Type: USER_DATA
-     * Notes: - Request Limitation is 5 times per month, shared by front end download page and rest
-     * api - The time between &#x60;startTime&#x60; and &#x60;endTime&#x60; can not be longer than 1
-     * year
+     * Notes: - The request limit is 100 times per month, shared across the front end download page
+     * and rest api, as well as between USDⓈ-M and COIN-M contracts. - The time between
+     * &#x60;startTime&#x60; and &#x60;endTime&#x60; can not be longer than 1 year
      *
      * @throws ApiException if the Api call fails
      */

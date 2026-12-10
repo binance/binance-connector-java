@@ -47,7 +47,7 @@ import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator
 public class PublicApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private StreamConnectionInterface connection;
@@ -106,6 +106,11 @@ public class PublicApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<AllBookTickersStreamResponse> allBookTickersStream()
+            throws ApiException {
+        return allBookTickersStream(new AllBookTickersStreamRequest());
+    }
+
     public StreamBlockingQueue<String> allBookTickersStreamRaw(
             AllBookTickersStreamRequest allBookTickersStreamRequest) throws ApiException {
         allBookTickersStreamValidateBeforeCall(allBookTickersStreamRequest);
@@ -128,9 +133,14 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> allBookTickersStreamRaw() throws ApiException {
+        return allBookTickersStreamRaw(new AllBookTickersStreamRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -220,6 +230,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -317,6 +328,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -416,6 +428,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -506,6 +519,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);

@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** SymbolOrderBookTickerResponse2 */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SymbolOrderBookTickerResponse2 extends ArrayList<SymbolOrderBookTickerResponse2Inner> {
     public SymbolOrderBookTickerResponse2() {}
 

@@ -33,9 +33,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUSDTInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUSDTInner {
     public static final String SERIALIZED_NAME_IS_LOCKED = "isLocked";
 

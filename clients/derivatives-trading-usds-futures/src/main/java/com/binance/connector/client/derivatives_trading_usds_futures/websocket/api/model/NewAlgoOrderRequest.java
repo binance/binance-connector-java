@@ -37,9 +37,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** NewAlgoOrderRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class NewAlgoOrderRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -508,14 +506,14 @@ public class NewAlgoOrderRequest extends BaseDTO {
     }
 
     /**
-     * Used with TRAILING_STOP_MARKET orders minimum: 0.1 maximum: 10
+     * Used with TRAILING_STOP_MARKET orders minimum: 0.1 maximum: 20
      *
      * @return callbackRate
      */
     @jakarta.annotation.Nullable
     @Valid
     @DecimalMin("0.1")
-    @DecimalMax("10")
+    @DecimalMax("20")
     public Double getCallbackRate() {
         return callbackRate;
     }

@@ -199,7 +199,7 @@ public class PublicApiTest {
 
         partialBookDepthStreamsRequest.symbol("btcusdt");
         partialBookDepthStreamsRequest.levels(Levels.LEVELS_10);
-        partialBookDepthStreamsRequest.setUpdateSpeed(UpdateSpeed.UPDATE_SPEED_100ms);
+        partialBookDepthStreamsRequest.setUpdateSpeed(PartialBookDepthStreamsRequest.UpdateSpeedEnum.UPDATE_SPEED_100ms);
 
         StreamBlockingQueueWrapper<PartialBookDepthStreamsResponse> response =
                 api.partialBookDepthStreams(partialBookDepthStreamsRequest);

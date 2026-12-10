@@ -619,12 +619,11 @@ public class AccountApiTest {
         IncomeType incomeType = IncomeType.TRANSFER;
         Long startTime = 1623319461670L;
         Long endTime = 1641782889000L;
-        Long page = 1L;
         Long limit = 30L;
         Long recvWindow = 5000L;
         ApiResponse<GetIncomeHistoryResponse> response =
                 api.getIncomeHistory(
-                        symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                        symbol, incomeType, startTime, endTime, limit, recvWindow);
 
         ArgumentCaptor<Call> callArgumentCaptor = ArgumentCaptor.forClass(Call.class);
         Mockito.verify(apiClientSpy)
@@ -636,9 +635,9 @@ public class AccountApiTest {
         Call captorValue = callArgumentCaptor.getValue();
         Request actualRequest = captorValue.request();
 
-        assertEquals("symbol=BTCUSDT&incomeType=TRANSFER&startTime=1623319461670&endTime=1641782889000&page=1&limit=30&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
+        assertEquals("symbol=BTCUSDT&incomeType=TRANSFER&startTime=1623319461670&endTime=1641782889000&limit=30&recvWindow=5000&timestamp=1736393892000", signInputCaptor.getValue());
         assertEquals(
-                "128f16c42dd66df38dc3a5d0a15371edcdb1bf4c2d103347020dcb40ccb5fb0c", actualRequest.url().queryParameter("signature"));
+                "c59c1022caa8b130dd82092e71d4864ff0ae7b211833350658fccd591e260ff0", actualRequest.url().queryParameter("signature"));
         assertEquals("/fapi/v1/income", actualRequest.url().encodedPath());
     }
 

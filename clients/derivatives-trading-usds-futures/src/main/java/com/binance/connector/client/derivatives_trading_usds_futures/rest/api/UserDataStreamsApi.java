@@ -43,7 +43,7 @@ public class UserDataStreamsApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -134,6 +134,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -181,8 +182,8 @@ public class UserDataStreamsApi {
     }
 
     /**
-     * Close User Data Stream (USER_STREAM) Close out a user data stream. Weight(IP): 1 Security
-     * Type: USER_STREAM
+     * Close User Data Stream (USER_STREAM) Close out a user data stream. See User Data Streams for
+     * connection details and event payloads. Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -257,6 +258,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -306,7 +308,8 @@ public class UserDataStreamsApi {
     /**
      * Keepalive User Data Stream (USER_STREAM) Keepalive a user data stream to prevent a time out.
      * User data streams will close after 60 minutes. It&#39;s recommended to send a ping about
-     * every 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * every 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;KeepaliveUserDataStreamResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -384,6 +387,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -434,7 +438,8 @@ public class UserDataStreamsApi {
      * Start User Data Stream (USER_STREAM) Start a new user data stream. The stream will close
      * after 60 minutes unless a keepalive is sent. If the account has an active
      * &#x60;listenKey&#x60;, that &#x60;listenKey&#x60; will be returned and its validity will be
-     * extended for 60 minutes. Weight(IP): 1 Security Type: USER_STREAM
+     * extended for 60 minutes. See User Data Streams for connection details and event payloads.
+     * Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;StartUserDataStreamResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the

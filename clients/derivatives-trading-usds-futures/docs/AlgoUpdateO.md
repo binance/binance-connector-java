@@ -33,6 +33,9 @@
 |**gtd** | **Long** | Good till time for GTD time in force |  [optional] |
 |**rm** | **String** | Algo order failed reason |  [optional] |
 |**ia** | **Boolean** | Is activated or not, only meaningful for trailing order |  [optional] |
+|**spt** | **String** | Sub price type, only meaningful for CHASE order |  [optional] |
+|**spv** | **String** | Sub price value, only meaningful for CHASE order |  [optional] |
+|**splv** | **String** | Sub price limit value, only meaningful for CHASE order |  [optional] |
 
 
 

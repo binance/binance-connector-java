@@ -23,7 +23,7 @@
 |**actualQty** | **String** | Optional field, only present when filled/partially filled. |  [optional] |
 |**triggerPrice** | **String** |  |  [optional] |
 |**price** | **String** |  |  [optional] |
-|**icebergQuantity** | **String** |  |  [optional] |
+|**icebergQuantity** | **String** | Reserved field, ignore. |  [optional] |
 |**tpOrderType** | **String** |  |  [optional] |
 |**selfTradePreventionMode** | **String** |  |  [optional] |
 |**workingType** | **String** |  |  [optional] |

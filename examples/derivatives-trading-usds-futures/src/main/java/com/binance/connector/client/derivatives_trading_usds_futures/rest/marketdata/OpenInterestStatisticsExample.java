@@ -32,7 +32,8 @@ public class OpenInterestStatisticsExample {
      *
      * <p>Open Interest Statistics Weight(IP): 0 Notes: - If startTime and endTime are not sent, the
      * most recent data is returned. - Only the data of the latest 1 month is available. - IP rate
-     * limit 1000 requests/5min
+     * limit 1000 requests/5min - A period with no trades has no record and is omitted from the
+     * response. Such gaps are expected and are not backfilled.
      *
      * @throws ApiException if the Api call fails
      */

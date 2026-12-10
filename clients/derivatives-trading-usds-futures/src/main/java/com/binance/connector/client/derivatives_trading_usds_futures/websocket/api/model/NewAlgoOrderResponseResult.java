@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** NewAlgoOrderResponseResult */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class NewAlgoOrderResponseResult extends BaseDTO {
     public static final String SERIALIZED_NAME_ALGO_ID = "algoId";
 
@@ -418,7 +416,7 @@ public class NewAlgoOrderResponseResult extends BaseDTO {
     }
 
     /**
-     * Get icebergQuantity
+     * Reserved field, ignore.
      *
      * @return icebergQuantity
      */

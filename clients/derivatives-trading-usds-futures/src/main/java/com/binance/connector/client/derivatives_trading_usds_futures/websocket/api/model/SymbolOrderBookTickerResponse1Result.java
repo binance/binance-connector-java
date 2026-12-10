@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** SymbolOrderBookTickerResponse1Result */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SymbolOrderBookTickerResponse1Result extends BaseDTO {
     public static final String SERIALIZED_NAME_LAST_UPDATE_ID = "lastUpdateId";
 

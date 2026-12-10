@@ -30,9 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.hibernate.validator.constraints.*;
 
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SymbolPriceTickerV2Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(SymbolPriceTickerV2Response.class.getName());
 

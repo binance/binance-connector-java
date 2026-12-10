@@ -31,8 +31,8 @@ public class StartUserDataStreamExample {
      *
      * <p>Start a new user data stream. The stream will close after 60 minutes unless a keepalive is
      * sent. If the account has an active &#x60;listenKey&#x60;, that &#x60;listenKey&#x60; will be
-     * returned and its validity will be extended for 60 minutes. Weight(IP): 1 Security Type:
-     * USER_STREAM
+     * returned and its validity will be extended for 60 minutes. See User Data Streams for
+     * connection details and event payloads. Weight(IP): 1 Security Type: USER_STREAM
      *
      * @throws ApiException if the Api call fails
      */

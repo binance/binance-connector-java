@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** ChangeInitialLeverageRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ChangeInitialLeverageRequest {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
@@ -82,14 +80,14 @@ public class ChangeInitialLeverageRequest {
     }
 
     /**
-     * target initial leverage minimum: 1 maximum: 125
+     * Target initial leverage. The maximum is symbol-specific: use &#x60;initialLeverage&#x60; of
+     * bracket 1 from &#x60;GET /fapi/v1/leverageBracket&#x60;. minimum: 1
      *
      * @return leverage
      */
     @jakarta.annotation.Nonnull
     @NotNull
     @Min(1L)
-    @Max(125L)
     public Long getLeverage() {
         return leverage;
     }

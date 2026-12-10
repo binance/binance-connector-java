@@ -19,7 +19,7 @@
 |**algoStatus** | **String** |  |  [optional] |
 |**triggerPrice** | **String** |  |  [optional] |
 |**price** | **String** |  |  [optional] |
-|**icebergQuantity** | **String** |  |  [optional] |
+|**icebergQuantity** | **String** | Reserved field, ignore. |  [optional] |
 |**selfTradePreventionMode** | **String** |  |  [optional] |
 |**workingType** | **String** |  |  [optional] |
 |**priceMatch** | **String** |  |  [optional] |

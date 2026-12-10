@@ -19,6 +19,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -36,9 +37,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** PartialBookDepthStreamsRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PartialBookDepthStreamsRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -58,11 +57,62 @@ public class PartialBookDepthStreamsRequest extends BaseDTO {
     @jakarta.annotation.Nullable
     private Levels levels;
 
+    /** WebSocket stream update speed */
+    @JsonAdapter(UpdateSpeedEnum.Adapter.class)
+    public enum UpdateSpeedEnum {
+        UPDATE_SPEED_100ms("100ms"),
+
+        UPDATE_SPEED_500ms("500ms");
+
+        private String value;
+
+        UpdateSpeedEnum(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        public static UpdateSpeedEnum fromValue(String value) {
+            for (UpdateSpeedEnum b : UpdateSpeedEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + value + "'");
+        }
+
+        public static class Adapter extends TypeAdapter<UpdateSpeedEnum> {
+            @Override
+            public void write(final JsonWriter jsonWriter, final UpdateSpeedEnum enumeration)
+                    throws IOException {
+                jsonWriter.value(enumeration.getValue());
+            }
+
+            @Override
+            public UpdateSpeedEnum read(final JsonReader jsonReader) throws IOException {
+                String value = jsonReader.nextString();
+                return UpdateSpeedEnum.fromValue(value);
+            }
+        }
+
+        public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+            String value = jsonElement.getAsString();
+            UpdateSpeedEnum.fromValue(value);
+        }
+    }
+
     public static final String SERIALIZED_NAME_UPDATE_SPEED = "updateSpeed";
 
     @SerializedName(SERIALIZED_NAME_UPDATE_SPEED)
     @jakarta.annotation.Nullable
-    private UpdateSpeed updateSpeed;
+    private UpdateSpeedEnum updateSpeed;
 
     public PartialBookDepthStreamsRequest() {}
 
@@ -125,23 +175,22 @@ public class PartialBookDepthStreamsRequest extends BaseDTO {
     }
 
     public PartialBookDepthStreamsRequest updateSpeed(
-            @jakarta.annotation.Nullable UpdateSpeed updateSpeed) {
+            @jakarta.annotation.Nullable UpdateSpeedEnum updateSpeed) {
         this.updateSpeed = updateSpeed;
         return this;
     }
 
     /**
-     * Get updateSpeed
+     * WebSocket stream update speed
      *
      * @return updateSpeed
      */
     @jakarta.annotation.Nullable
-    @Valid
-    public UpdateSpeed getUpdateSpeed() {
+    public UpdateSpeedEnum getUpdateSpeed() {
         return updateSpeed;
     }
 
-    public void setUpdateSpeed(@jakarta.annotation.Nullable UpdateSpeed updateSpeed) {
+    public void setUpdateSpeed(@jakarta.annotation.Nullable UpdateSpeedEnum updateSpeed) {
         this.updateSpeed = updateSpeed;
     }
 
@@ -197,7 +246,7 @@ public class PartialBookDepthStreamsRequest extends BaseDTO {
             String levelsValueAsString = levelsValue.toString();
             valMap.put("levels", levelsValueAsString);
         }
-        UpdateSpeed updateSpeedValue = getUpdateSpeed();
+        UpdateSpeedEnum updateSpeedValue = getUpdateSpeed();
         if (updateSpeedValue != null) {
             String updateSpeedValueAsString = updateSpeedValue.toString();
             valMap.put("updateSpeed", updateSpeedValueAsString);
@@ -315,9 +364,17 @@ public class PartialBookDepthStreamsRequest extends BaseDTO {
         if (jsonObj.get("levels") != null && !jsonObj.get("levels").isJsonNull()) {
             Levels.validateJsonElement(jsonObj.get("levels"));
         }
+        if ((jsonObj.get("updateSpeed") != null && !jsonObj.get("updateSpeed").isJsonNull())
+                && !jsonObj.get("updateSpeed").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `updateSpeed` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("updateSpeed").toString()));
+        }
         // validate the optional field `updateSpeed`
         if (jsonObj.get("updateSpeed") != null && !jsonObj.get("updateSpeed").isJsonNull()) {
-            UpdateSpeed.validateJsonElement(jsonObj.get("updateSpeed"));
+            UpdateSpeedEnum.validateJsonElement(jsonObj.get("updateSpeed"));
         }
     }
 

@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** AlgoUpdateO */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AlgoUpdateO extends BaseDTO {
     public static final String SERIALIZED_NAME_CAID = "caid";
 
@@ -194,6 +192,24 @@ public class AlgoUpdateO extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_IA)
     @jakarta.annotation.Nullable
     private Boolean ia;
+
+    public static final String SERIALIZED_NAME_SPT = "spt";
+
+    @SerializedName(SERIALIZED_NAME_SPT)
+    @jakarta.annotation.Nullable
+    private String spt;
+
+    public static final String SERIALIZED_NAME_SPV = "spv";
+
+    @SerializedName(SERIALIZED_NAME_SPV)
+    @jakarta.annotation.Nullable
+    private String spv;
+
+    public static final String SERIALIZED_NAME_SPLV = "splv";
+
+    @SerializedName(SERIALIZED_NAME_SPLV)
+    @jakarta.annotation.Nullable
+    private String splv;
 
     public AlgoUpdateO() {}
 
@@ -694,6 +710,63 @@ public class AlgoUpdateO extends BaseDTO {
         this.ia = ia;
     }
 
+    public AlgoUpdateO spt(@jakarta.annotation.Nullable String spt) {
+        this.spt = spt;
+        return this;
+    }
+
+    /**
+     * Sub price type, only meaningful for CHASE order
+     *
+     * @return spt
+     */
+    @jakarta.annotation.Nullable
+    public String getSpt() {
+        return spt;
+    }
+
+    public void setSpt(@jakarta.annotation.Nullable String spt) {
+        this.spt = spt;
+    }
+
+    public AlgoUpdateO spv(@jakarta.annotation.Nullable String spv) {
+        this.spv = spv;
+        return this;
+    }
+
+    /**
+     * Sub price value, only meaningful for CHASE order
+     *
+     * @return spv
+     */
+    @jakarta.annotation.Nullable
+    public String getSpv() {
+        return spv;
+    }
+
+    public void setSpv(@jakarta.annotation.Nullable String spv) {
+        this.spv = spv;
+    }
+
+    public AlgoUpdateO splv(@jakarta.annotation.Nullable String splv) {
+        this.splv = splv;
+        return this;
+    }
+
+    /**
+     * Sub price limit value, only meaningful for CHASE order
+     *
+     * @return splv
+     */
+    @jakarta.annotation.Nullable
+    public String getSplv() {
+        return splv;
+    }
+
+    public void setSplv(@jakarta.annotation.Nullable String splv) {
+        this.splv = splv;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -728,7 +801,10 @@ public class AlgoUpdateO extends BaseDTO {
                 && Objects.equals(this.tt, algoUpdateO.tt)
                 && Objects.equals(this.gtd, algoUpdateO.gtd)
                 && Objects.equals(this.rm, algoUpdateO.rm)
-                && Objects.equals(this.ia, algoUpdateO.ia);
+                && Objects.equals(this.ia, algoUpdateO.ia)
+                && Objects.equals(this.spt, algoUpdateO.spt)
+                && Objects.equals(this.spv, algoUpdateO.spv)
+                && Objects.equals(this.splv, algoUpdateO.splv);
     }
 
     @Override
@@ -759,7 +835,10 @@ public class AlgoUpdateO extends BaseDTO {
                 tt,
                 gtd,
                 rm,
-                ia);
+                ia,
+                spt,
+                spv,
+                splv);
     }
 
     @Override
@@ -792,6 +871,9 @@ public class AlgoUpdateO extends BaseDTO {
         sb.append("		gtd: ").append(toIndentedString(gtd)).append("\n");
         sb.append("		rm: ").append(toIndentedString(rm)).append("\n");
         sb.append("		ia: ").append(toIndentedString(ia)).append("\n");
+        sb.append("		spt: ").append(toIndentedString(spt)).append("\n");
+        sb.append("		spv: ").append(toIndentedString(spv)).append("\n");
+        sb.append("		splv: ").append(toIndentedString(splv)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -930,6 +1012,21 @@ public class AlgoUpdateO extends BaseDTO {
             String iaValueAsString = iaValue.toString();
             valMap.put("ia", iaValueAsString);
         }
+        String sptValue = getSpt();
+        if (sptValue != null) {
+            String sptValueAsString = sptValue.toString();
+            valMap.put("spt", sptValueAsString);
+        }
+        String spvValue = getSpv();
+        if (spvValue != null) {
+            String spvValueAsString = spvValue.toString();
+            valMap.put("spv", spvValueAsString);
+        }
+        String splvValue = getSplv();
+        if (splvValue != null) {
+            String splvValueAsString = splvValue.toString();
+            valMap.put("splv", splvValueAsString);
+        }
 
         valMap.put("timestamp", getTimestamp());
         return asciiEncode(
@@ -1045,6 +1142,18 @@ public class AlgoUpdateO extends BaseDTO {
         if (iaValue != null) {
             valMap.put("ia", iaValue);
         }
+        Object sptValue = getSpt();
+        if (sptValue != null) {
+            valMap.put("spt", sptValue);
+        }
+        Object spvValue = getSpv();
+        if (spvValue != null) {
+            valMap.put("spv", spvValue);
+        }
+        Object splvValue = getSplv();
+        if (splvValue != null) {
+            valMap.put("splv", splvValue);
+        }
 
         valMap.put("timestamp", getTimestamp());
         return valMap;
@@ -1097,6 +1206,9 @@ public class AlgoUpdateO extends BaseDTO {
         openapiFields.add("gtd");
         openapiFields.add("rm");
         openapiFields.add("ia");
+        openapiFields.add("spt");
+        openapiFields.add("spv");
+        openapiFields.add("splv");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();
@@ -1283,6 +1395,30 @@ public class AlgoUpdateO extends BaseDTO {
                             "Expected the field `rm` to be a primitive type in the JSON string but"
                                     + " got `%s`",
                             jsonObj.get("rm").toString()));
+        }
+        if ((jsonObj.get("spt") != null && !jsonObj.get("spt").isJsonNull())
+                && !jsonObj.get("spt").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `spt` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("spt").toString()));
+        }
+        if ((jsonObj.get("spv") != null && !jsonObj.get("spv").isJsonNull())
+                && !jsonObj.get("spv").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `spv` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("spv").toString()));
+        }
+        if ((jsonObj.get("splv") != null && !jsonObj.get("splv").isJsonNull())
+                && !jsonObj.get("splv").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `splv` to be a primitive type in the JSON string"
+                                    + " but got `%s`",
+                            jsonObj.get("splv").toString()));
         }
     }
 

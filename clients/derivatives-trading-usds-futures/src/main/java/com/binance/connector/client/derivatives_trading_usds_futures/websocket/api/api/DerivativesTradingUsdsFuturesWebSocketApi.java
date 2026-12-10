@@ -50,7 +50,7 @@ import java.util.concurrent.CompletableFuture;
 public class DerivativesTradingUsdsFuturesWebSocketApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final ConnectionInterface connection;
@@ -92,9 +92,18 @@ public class DerivativesTradingUsdsFuturesWebSocketApi {
         }
     }
 
+    public CompletableFuture<AccountInformationResponse> accountInformation() throws ApiException {
+        return accountApi.accountInformation(new AccountInformationRequest());
+    }
+
     public CompletableFuture<AccountInformationResponse> accountInformation(
             AccountInformationRequest accountInformationRequest) throws ApiException {
         return accountApi.accountInformation(accountInformationRequest);
+    }
+
+    public CompletableFuture<AccountInformationV2Response> accountInformationV2()
+            throws ApiException {
+        return accountApi.accountInformationV2(new AccountInformationV2Request());
     }
 
     public CompletableFuture<AccountInformationV2Response> accountInformationV2(
@@ -102,9 +111,19 @@ public class DerivativesTradingUsdsFuturesWebSocketApi {
         return accountApi.accountInformationV2(accountInformationV2Request);
     }
 
+    public CompletableFuture<FuturesAccountBalanceResponse> futuresAccountBalance()
+            throws ApiException {
+        return accountApi.futuresAccountBalance(new FuturesAccountBalanceRequest());
+    }
+
     public CompletableFuture<FuturesAccountBalanceResponse> futuresAccountBalance(
             FuturesAccountBalanceRequest futuresAccountBalanceRequest) throws ApiException {
         return accountApi.futuresAccountBalance(futuresAccountBalanceRequest);
+    }
+
+    public CompletableFuture<FuturesAccountBalanceV2Response> futuresAccountBalanceV2()
+            throws ApiException {
+        return accountApi.futuresAccountBalanceV2(new FuturesAccountBalanceV2Request());
     }
 
     public CompletableFuture<FuturesAccountBalanceV2Response> futuresAccountBalanceV2(
@@ -117,14 +136,27 @@ public class DerivativesTradingUsdsFuturesWebSocketApi {
         return marketDataApi.orderBook(orderBookRequest);
     }
 
+    public CompletableFuture<SymbolOrderBookTickerResponse> symbolOrderBookTicker()
+            throws ApiException {
+        return marketDataApi.symbolOrderBookTicker(new SymbolOrderBookTickerRequest());
+    }
+
     public CompletableFuture<SymbolOrderBookTickerResponse> symbolOrderBookTicker(
             SymbolOrderBookTickerRequest symbolOrderBookTickerRequest) throws ApiException {
         return marketDataApi.symbolOrderBookTicker(symbolOrderBookTickerRequest);
     }
 
+    public CompletableFuture<SymbolPriceTickerResponse> symbolPriceTicker() throws ApiException {
+        return marketDataApi.symbolPriceTicker(new SymbolPriceTickerRequest());
+    }
+
     public CompletableFuture<SymbolPriceTickerResponse> symbolPriceTicker(
             SymbolPriceTickerRequest symbolPriceTickerRequest) throws ApiException {
         return marketDataApi.symbolPriceTicker(symbolPriceTickerRequest);
+    }
+
+    public CompletableFuture<CancelAlgoOrderResponse> cancelAlgoOrder() throws ApiException {
+        return tradeApi.cancelAlgoOrder(new CancelAlgoOrderRequest());
     }
 
     public CompletableFuture<CancelAlgoOrderResponse> cancelAlgoOrder(
@@ -152,9 +184,19 @@ public class DerivativesTradingUsdsFuturesWebSocketApi {
         return tradeApi.newOrder(newOrderRequest);
     }
 
+    public CompletableFuture<PositionInformationResponse> positionInformation()
+            throws ApiException {
+        return tradeApi.positionInformation(new PositionInformationRequest());
+    }
+
     public CompletableFuture<PositionInformationResponse> positionInformation(
             PositionInformationRequest positionInformationRequest) throws ApiException {
         return tradeApi.positionInformation(positionInformationRequest);
+    }
+
+    public CompletableFuture<PositionInformationV2Response> positionInformationV2()
+            throws ApiException {
+        return tradeApi.positionInformationV2(new PositionInformationV2Request());
     }
 
     public CompletableFuture<PositionInformationV2Response> positionInformationV2(
@@ -167,14 +209,29 @@ public class DerivativesTradingUsdsFuturesWebSocketApi {
         return tradeApi.queryOrder(queryOrderRequest);
     }
 
+    public CompletableFuture<CloseUserDataStreamResponse> closeUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.closeUserDataStream(new CloseUserDataStreamRequest());
+    }
+
     public CompletableFuture<CloseUserDataStreamResponse> closeUserDataStream(
             CloseUserDataStreamRequest closeUserDataStreamRequest) throws ApiException {
         return userDataStreamsApi.closeUserDataStream(closeUserDataStreamRequest);
     }
 
+    public CompletableFuture<KeepaliveUserDataStreamResponse> keepaliveUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.keepaliveUserDataStream(new KeepaliveUserDataStreamRequest());
+    }
+
     public CompletableFuture<KeepaliveUserDataStreamResponse> keepaliveUserDataStream(
             KeepaliveUserDataStreamRequest keepaliveUserDataStreamRequest) throws ApiException {
         return userDataStreamsApi.keepaliveUserDataStream(keepaliveUserDataStreamRequest);
+    }
+
+    public CompletableFuture<StartUserDataStreamResponse> startUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.startUserDataStream(new StartUserDataStreamRequest());
     }
 
     public CompletableFuture<StartUserDataStreamResponse> startUserDataStream(

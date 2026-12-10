@@ -29,11 +29,12 @@ public class GetFundingRateHistoryExample {
     /**
      * Get Funding Rate History
      *
-     * <p>Get Funding Rate History Weight: share 500/5min/IP rate limit with GET
-     * /fapi/v1/fundingInfo Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent,
-     * the most recent 200 records are returned. - If the number of data between
-     * &#x60;startTime&#x60; and &#x60;endTime&#x60; is larger than &#x60;limit&#x60;, return as
-     * &#x60;startTime&#x60; + &#x60;limit&#x60;. - In ascending order.
+     * <p>Get Funding Rate History Weight: When &#x60;limit&#x60; ≤ 200: share 500/5min/IP rate
+     * limit with &#x60;GET /fapi/v1/fundingInfo&#x60; When &#x60;limit&#x60; &gt; 200: 100/5min/IP
+     * rate limit Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the most
+     * recent 200 records are returned. - If the number of data between &#x60;startTime&#x60; and
+     * &#x60;endTime&#x60; is larger than &#x60;limit&#x60;, return as &#x60;startTime&#x60; +
+     * &#x60;limit&#x60;. - In ascending order.
      *
      * @throws ApiException if the Api call fails
      */

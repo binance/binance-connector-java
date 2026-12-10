@@ -1,5 +1,43 @@
 # Changelog
 
+## 13.0.0 - 2026-12-10
+
+### Changed (6)
+
+#### REST API
+
+- Deleted parameter `page`
+  - affected methods:
+    - `getIncomeHistory()` (`GET /fapi/v1/income`)
+- Modified parameter `interval`:
+  - enum added: `1s`
+  - affected methods:
+    - `continuousContractKlineCandlestickData()` (`GET /fapi/v1/continuousKlines`)
+- Modified response for `tradingSchedule()` (`GET /fapi/v1/tradingSchedule`):
+  - `marketSchedules`: property `TW_EQUITY` added
+
+- Modified response field `marketSchedules`:
+  - property `TW_EQUITY` added
+  - affected events:
+    - `tradingScheduleResponse`
+
+#### WebSocket API
+
+- Modified parameter `timeInForce`:
+  - enum added: `GTX`, `GTD`
+  - affected methods:
+    - `newAlgoOrder()` (`algoOrder.place` method)
+
+#### WebSocket Streams
+
+- Modified response field `o`:
+  - property `splv` added
+  - property `spt` added
+  - property `spv` added
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `algoUpdate`
+
 ## 12.1.1 - 2026-10-01
 
 - Update parent pom to 1.1.4

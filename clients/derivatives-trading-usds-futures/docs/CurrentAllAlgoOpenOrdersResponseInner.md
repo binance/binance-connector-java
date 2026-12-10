@@ -21,7 +21,7 @@
 |**actualPrice** | **String** |  |  [optional] |
 |**triggerPrice** | **String** |  |  [optional] |
 |**price** | **String** |  |  [optional] |
-|**icebergQuantity** | **String** |  |  [optional] |
+|**icebergQuantity** | **String** | Reserved field, ignore. |  [optional] |
 |**tpTriggerPrice** | **String** |  |  [optional] |
 |**tpPrice** | **String** |  |  [optional] |
 |**slTriggerPrice** | **String** |  |  [optional] |

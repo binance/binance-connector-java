@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** QueryAllAlgoOrdersResponseInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class QueryAllAlgoOrdersResponseInner {
     public static final String SERIALIZED_NAME_ALGO_ID = "algoId";
 
@@ -500,7 +498,7 @@ public class QueryAllAlgoOrdersResponseInner {
     }
 
     /**
-     * Get icebergQuantity
+     * Reserved field, ignore.
      *
      * @return icebergQuantity
      */

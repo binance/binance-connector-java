@@ -77,7 +77,7 @@ public class MarketDataApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -1470,8 +1470,9 @@ public class MarketDataApi {
     }
 
     /**
-     * Get Funding Rate History Get Funding Rate History Weight: share 500/5min/IP rate limit with
-     * GET /fapi/v1/fundingInfo Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not
+     * Get Funding Rate History Get Funding Rate History Weight: When &#x60;limit&#x60; ≤ 200: share
+     * 500/5min/IP rate limit with &#x60;GET /fapi/v1/fundingInfo&#x60; When &#x60;limit&#x60; &gt;
+     * 200: 100/5min/IP rate limit Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not
      * sent, the most recent 200 records are returned. - If the number of data between
      * &#x60;startTime&#x60; and &#x60;endTime&#x60; is larger than &#x60;limit&#x60;, return as
      * &#x60;startTime&#x60; + &#x60;limit&#x60;. - In ascending order.
@@ -2538,6 +2539,7 @@ public class MarketDataApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -2889,7 +2891,8 @@ public class MarketDataApi {
     /**
      * Open Interest Statistics Open Interest Statistics Weight(IP): 0 Notes: - If startTime and
      * endTime are not sent, the most recent data is returned. - Only the data of the latest 1 month
-     * is available. - IP rate limit 1000 requests/5min
+     * is available. - IP rate limit 1000 requests/5min - A period with no trades has no record and
+     * is omitted from the response. Such gaps are expected and are not backfilled.
      *
      * @param symbol (required)
      * @param period (required)
@@ -4843,6 +4846,7 @@ public class MarketDataApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -5025,6 +5029,7 @@ public class MarketDataApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -5230,14 +5235,16 @@ public class MarketDataApi {
      * Trading Schedule Trading session schedules for the underlying assets of TradFi Perps are
      * provided for a one-week period forward and one-week period backward starting from the day
      * prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong
-     * equity market, China equity market, the commodity market, and the FX market. Session types
-     * per market: - U.S. equity market: \&quot;PRE_MARKET\&quot;, \&quot;REGULAR\&quot;,
-     * \&quot;AFTER_MARKET\&quot;, \&quot;OVERNIGHT\&quot;, \&quot;NO_TRADING\&quot;. - Commodity
-     * market: \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - Korean equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - Hong Kong equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - China equity market:
-     * \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;. - FX market: \&quot;REGULAR\&quot;,
-     * \&quot;NO_TRADING\&quot;. Weight(IP): 5
+     * equity market, China equity market, Taiwan equity market, the commodity market, and the FX
+     * market. Session types per market: - U.S. equity market: \&quot;PRE_MARKET\&quot;,
+     * \&quot;REGULAR\&quot;, \&quot;AFTER_MARKET\&quot;, \&quot;OVERNIGHT\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Commodity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Korean equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Hong Kong equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - China equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - Taiwan equity market: \&quot;REGULAR\&quot;,
+     * \&quot;NO_TRADING\&quot;. - FX market: \&quot;REGULAR\&quot;, \&quot;NO_TRADING\&quot;.
+     * Weight(IP): 5
      *
      * @return ApiResponse&lt;TradingScheduleResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the

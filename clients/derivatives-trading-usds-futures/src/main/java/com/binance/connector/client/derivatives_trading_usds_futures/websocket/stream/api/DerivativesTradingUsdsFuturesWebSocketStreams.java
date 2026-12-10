@@ -60,7 +60,7 @@ import java.util.UUID;
 public class DerivativesTradingUsdsFuturesWebSocketStreams {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-usds-futures/12.1.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-usds-futures/13.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private WebSocketClientConfiguration clientConfiguration;
@@ -136,11 +136,22 @@ public class DerivativesTradingUsdsFuturesWebSocketStreams {
     }
 
     public StreamBlockingQueueWrapper<AllMarketLiquidationOrderStreamsResponse>
+            allMarketLiquidationOrderStreams() throws ApiException {
+        return marketApi.allMarketLiquidationOrderStreams(
+                new AllMarketLiquidationOrderStreamsRequest());
+    }
+
+    public StreamBlockingQueueWrapper<AllMarketLiquidationOrderStreamsResponse>
             allMarketLiquidationOrderStreams(
                     AllMarketLiquidationOrderStreamsRequest allMarketLiquidationOrderStreamsRequest)
                     throws ApiException {
         return getMarketApi()
                 .allMarketLiquidationOrderStreams(allMarketLiquidationOrderStreamsRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AllMarketMiniTickersStreamResponse>
+            allMarketMiniTickersStream() throws ApiException {
+        return marketApi.allMarketMiniTickersStream(new AllMarketMiniTickersStreamRequest());
     }
 
     public StreamBlockingQueueWrapper<AllMarketMiniTickersStreamResponse>
@@ -150,9 +161,18 @@ public class DerivativesTradingUsdsFuturesWebSocketStreams {
         return getMarketApi().allMarketMiniTickersStream(allMarketMiniTickersStreamRequest);
     }
 
+    public StreamBlockingQueueWrapper<AllMarketTickersStreamsResponse> allMarketTickersStreams()
+            throws ApiException {
+        return marketApi.allMarketTickersStreams(new AllMarketTickersStreamsRequest());
+    }
+
     public StreamBlockingQueueWrapper<AllMarketTickersStreamsResponse> allMarketTickersStreams(
             AllMarketTickersStreamsRequest allMarketTickersStreamsRequest) throws ApiException {
         return getMarketApi().allMarketTickersStreams(allMarketTickersStreamsRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AssetIndexResponse> assetIndex() throws ApiException {
+        return marketApi.assetIndex(new AssetIndexRequest());
     }
 
     public StreamBlockingQueueWrapper<AssetIndexResponse> assetIndex(
@@ -178,6 +198,11 @@ public class DerivativesTradingUsdsFuturesWebSocketStreams {
         return getMarketApi()
                 .continuousContractKlineCandlestickStreams(
                         continuousContractKlineCandlestickStreamsRequest);
+    }
+
+    public StreamBlockingQueueWrapper<ContractInfoStreamResponse> contractInfoStream()
+            throws ApiException {
+        return marketApi.contractInfoStream(new ContractInfoStreamRequest());
     }
 
     public StreamBlockingQueueWrapper<ContractInfoStreamResponse> contractInfoStream(
@@ -222,9 +247,19 @@ public class DerivativesTradingUsdsFuturesWebSocketStreams {
         return getMarketApi().markPriceStreamForAllMarket(markPriceStreamForAllMarketRequest);
     }
 
+    public StreamBlockingQueueWrapper<TradingSessionStreamResponse> tradingSessionStream()
+            throws ApiException {
+        return marketApi.tradingSessionStream(new TradingSessionStreamRequest());
+    }
+
     public StreamBlockingQueueWrapper<TradingSessionStreamResponse> tradingSessionStream(
             TradingSessionStreamRequest tradingSessionStreamRequest) throws ApiException {
         return getMarketApi().tradingSessionStream(tradingSessionStreamRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AllBookTickersStreamResponse> allBookTickersStream()
+            throws ApiException {
+        return publicApi.allBookTickersStream(new AllBookTickersStreamRequest());
     }
 
     public StreamBlockingQueueWrapper<AllBookTickersStreamResponse> allBookTickersStream(
