@@ -15,6 +15,23 @@ Before using the connectors, ensure you have:
 
 - **Java** (version >= 11)
 
+
+### WebSocket dependencies in existing Java applications
+
+The WebSocket client uses Jetty 11 APIs. Running the SDK on Java 17 or newer
+does not make it binary-compatible with Jetty 12. If your application manages
+Jetty versions, check the resolved dependencies before replacing the versions
+required by the SDK:
+
+```sh
+mvn dependency:tree '-Dincludes=org.eclipse.jetty:*,org.eclipse.jetty.websocket:*'
+```
+
+For example, `NoClassDefFoundError: org/eclipse/jetty/client/api/Response$CompleteListener`
+can occur when a Jetty 12 client is loaded in place of Jetty 11. If another part
+of the application must use Jetty 12, keep the SDK on a separate runtime
+classpath rather than overriding its Jetty dependencies.
+
 ## Available Connectors
 - [binance-algo](clients/algo) - Algo Trading connector
 - [binance-alpha](clients/alpha) - Alpha connector
