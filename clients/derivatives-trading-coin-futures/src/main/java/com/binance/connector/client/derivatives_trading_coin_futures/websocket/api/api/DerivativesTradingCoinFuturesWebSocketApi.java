@@ -9,6 +9,8 @@ import com.binance.connector.client.common.websocket.configuration.WebSocketClie
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.JSON;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.AccountInformationRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.AccountInformationResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelAlgoOrderRequest;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelAlgoOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CloseUserDataStreamRequest;
@@ -19,6 +21,8 @@ import com.binance.connector.client.derivatives_trading_coin_futures.websocket.a
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.KeepaliveUserDataStreamResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.ModifyOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.ModifyOrderResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewAlgoOrderRequest;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewAlgoOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.PositionInformationRequest;
@@ -34,7 +38,7 @@ import java.util.concurrent.CompletableFuture;
 public class DerivativesTradingCoinFuturesWebSocketApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-coin-futures/9.0.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-coin-futures/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final ConnectionInterface connection;
@@ -74,14 +78,32 @@ public class DerivativesTradingCoinFuturesWebSocketApi {
         }
     }
 
+    public CompletableFuture<AccountInformationResponse> accountInformation() throws ApiException {
+        return accountApi.accountInformation(new AccountInformationRequest());
+    }
+
     public CompletableFuture<AccountInformationResponse> accountInformation(
             AccountInformationRequest accountInformationRequest) throws ApiException {
         return accountApi.accountInformation(accountInformationRequest);
     }
 
+    public CompletableFuture<FuturesAccountBalanceResponse> futuresAccountBalance()
+            throws ApiException {
+        return accountApi.futuresAccountBalance(new FuturesAccountBalanceRequest());
+    }
+
     public CompletableFuture<FuturesAccountBalanceResponse> futuresAccountBalance(
             FuturesAccountBalanceRequest futuresAccountBalanceRequest) throws ApiException {
         return accountApi.futuresAccountBalance(futuresAccountBalanceRequest);
+    }
+
+    public CompletableFuture<CancelAlgoOrderResponse> cancelAlgoOrder() throws ApiException {
+        return tradeApi.cancelAlgoOrder(new CancelAlgoOrderRequest());
+    }
+
+    public CompletableFuture<CancelAlgoOrderResponse> cancelAlgoOrder(
+            CancelAlgoOrderRequest cancelAlgoOrderRequest) throws ApiException {
+        return tradeApi.cancelAlgoOrder(cancelAlgoOrderRequest);
     }
 
     public CompletableFuture<CancelOrderResponse> cancelOrder(CancelOrderRequest cancelOrderRequest)
@@ -94,9 +116,19 @@ public class DerivativesTradingCoinFuturesWebSocketApi {
         return tradeApi.modifyOrder(modifyOrderRequest);
     }
 
+    public CompletableFuture<NewAlgoOrderResponse> newAlgoOrder(
+            NewAlgoOrderRequest newAlgoOrderRequest) throws ApiException {
+        return tradeApi.newAlgoOrder(newAlgoOrderRequest);
+    }
+
     public CompletableFuture<NewOrderResponse> newOrder(NewOrderRequest newOrderRequest)
             throws ApiException {
         return tradeApi.newOrder(newOrderRequest);
+    }
+
+    public CompletableFuture<PositionInformationResponse> positionInformation()
+            throws ApiException {
+        return tradeApi.positionInformation(new PositionInformationRequest());
     }
 
     public CompletableFuture<PositionInformationResponse> positionInformation(
@@ -109,14 +141,29 @@ public class DerivativesTradingCoinFuturesWebSocketApi {
         return tradeApi.queryOrder(queryOrderRequest);
     }
 
+    public CompletableFuture<CloseUserDataStreamResponse> closeUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.closeUserDataStream(new CloseUserDataStreamRequest());
+    }
+
     public CompletableFuture<CloseUserDataStreamResponse> closeUserDataStream(
             CloseUserDataStreamRequest closeUserDataStreamRequest) throws ApiException {
         return userDataStreamsApi.closeUserDataStream(closeUserDataStreamRequest);
     }
 
+    public CompletableFuture<KeepaliveUserDataStreamResponse> keepaliveUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.keepaliveUserDataStream(new KeepaliveUserDataStreamRequest());
+    }
+
     public CompletableFuture<KeepaliveUserDataStreamResponse> keepaliveUserDataStream(
             KeepaliveUserDataStreamRequest keepaliveUserDataStreamRequest) throws ApiException {
         return userDataStreamsApi.keepaliveUserDataStream(keepaliveUserDataStreamRequest);
+    }
+
+    public CompletableFuture<StartUserDataStreamResponse> startUserDataStream()
+            throws ApiException {
+        return userDataStreamsApi.startUserDataStream(new StartUserDataStreamRequest());
     }
 
     public CompletableFuture<StartUserDataStreamResponse> startUserDataStream(

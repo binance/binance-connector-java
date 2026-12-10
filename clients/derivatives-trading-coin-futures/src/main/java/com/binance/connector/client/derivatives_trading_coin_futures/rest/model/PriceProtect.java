@@ -22,8 +22,9 @@ import java.io.IOException;
 import org.hibernate.validator.constraints.*;
 
 /**
- * \&quot;true\&quot; or \&quot;false\&quot;. Used with &#x60;STOP/STOP_MARKET&#x60; or
- * &#x60;TAKE_PROFIT/TAKE_PROFIT_MARKET&#x60; orders.
+ * Used with &#x60;STOP_MARKET&#x60; or &#x60;TAKE_PROFIT_MARKET&#x60; order. when price reaches the
+ * triggerPrice ，the difference rate between \&quot;MARK_PRICE\&quot; and
+ * \&quot;CONTRACT_PRICE\&quot; cannot be larger than the Price Protection Threshold of the symbol.
  */
 @JsonAdapter(PriceProtect.Adapter.class)
 public enum PriceProtect {

@@ -39,9 +39,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** Update Data */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountUpdateA extends BaseDTO {
     public static final String SERIALIZED_NAME_M_LOWER_CASE = "m";
 

@@ -22,8 +22,7 @@ import java.io.IOException;
 import org.hibernate.validator.constraints.*;
 
 /**
- * \&quot;true\&quot; or \&quot;false\&quot;. Cannot be sent in Hedge Mode; cannot be sent with
- * &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;(Close-All)
+ * Cannot be sent in Hedge Mode; cannot be sent with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;
  */
 @JsonAdapter(ReduceOnly.Adapter.class)
 public enum ReduceOnly {

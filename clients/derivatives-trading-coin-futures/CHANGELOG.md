@@ -1,5 +1,49 @@
 # Changelog
 
+## 10.0.0 - 2026-12-10
+
+### Added (8)
+
+#### REST API
+
+- `cancelAlgoOrder()` (`DELETE /dapi/v1/algoOrder`)
+- `cancelAllAlgoOpenOrders()` (`DELETE /dapi/v1/algoOpenOrders`)
+- `currentAllAlgoOpenOrders()` (`GET /dapi/v1/openAlgoOrders`)
+- `newAlgoOrder()` (`POST /dapi/v1/algoOrder`)
+- `queryAlgoOrder()` (`GET /dapi/v1/algoOrder`)
+- `queryAllAlgoOrders()` (`GET /dapi/v1/allAlgoOrders`)
+
+#### WebSocket API
+
+- `cancelAlgoOrder()` (`algoOrder.cancel` method)
+- `newAlgoOrder()` (`algoOrder.place` method)
+
+### Changed (13)
+
+#### REST API
+
+- Deleted parameter `page`
+  - affected methods:
+    - `getIncomeHistory()` (`GET /dapi/v1/income`)
+- Added response schema `cancelAlgoOrderResponse`
+- Added response schema `cancelAllAlgoOpenOrdersResponse`
+- Added response schema `currentAllAlgoOpenOrdersResponse`
+- Added response schema `newAlgoOrderResponse`
+- Added response schema `queryAlgoOrderResponse`
+- Added response schema `queryAllAlgoOrdersResponse`
+
+#### WebSocket API
+
+- Added response schema `cancelAlgoOrderResponse`
+- Added response schema `newAlgoOrderResponse`
+
+#### WebSocket Streams
+
+- Added response schema `algoUpdate`
+- Added response schema `conditionalOrderTriggerReject`
+- Modified response schema `UserDataStreamEventsResponse`:
+  - oneOf added 2 schema(s)
+
 ## 9.0.1 - 2026-10-01
 
 - Update parent pom to 1.1.4

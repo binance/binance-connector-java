@@ -31,9 +31,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.hibernate.validator.constraints.*;
 
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
     private static final Logger log =
             Logger.getLogger(UserDataStreamEventsResponse.class.getName());
@@ -51,6 +49,11 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                     gson.getDelegateAdapter(this, TypeToken.get(AccountConfigUpdate.class));
             final TypeAdapter<AccountUpdate> adapterAccountUpdate =
                     gson.getDelegateAdapter(this, TypeToken.get(AccountUpdate.class));
+            final TypeAdapter<AlgoUpdate> adapterAlgoUpdate =
+                    gson.getDelegateAdapter(this, TypeToken.get(AlgoUpdate.class));
+            final TypeAdapter<ConditionalOrderTriggerReject> adapterConditionalOrderTriggerReject =
+                    gson.getDelegateAdapter(
+                            this, TypeToken.get(ConditionalOrderTriggerReject.class));
             final TypeAdapter<GridUpdate> adapterGridUpdate =
                     gson.getDelegateAdapter(this, TypeToken.get(GridUpdate.class));
             final TypeAdapter<ListenKeyExpired> adapterListenKeyExpired =
@@ -85,6 +88,25 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                                 JsonElement element =
                                         adapterAccountUpdate.toJsonTree(
                                                 (AccountUpdate) value.getActualInstance());
+                                elementAdapter.write(out, element);
+                                return;
+                            }
+                            // check if the actual instance is of the type `AlgoUpdate`
+                            if (value.getActualInstance() instanceof AlgoUpdate) {
+                                JsonElement element =
+                                        adapterAlgoUpdate.toJsonTree(
+                                                (AlgoUpdate) value.getActualInstance());
+                                elementAdapter.write(out, element);
+                                return;
+                            }
+                            // check if the actual instance is of the type
+                            // `ConditionalOrderTriggerReject`
+                            if (value.getActualInstance()
+                                    instanceof ConditionalOrderTriggerReject) {
+                                JsonElement element =
+                                        adapterConditionalOrderTriggerReject.toJsonTree(
+                                                (ConditionalOrderTriggerReject)
+                                                        value.getActualInstance());
                                 elementAdapter.write(out, element);
                                 return;
                             }
@@ -130,7 +152,8 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                             }
                             throw new IOException(
                                     "Failed to serialize as the type doesn't match oneOf schemas:"
-                                            + " AccountConfigUpdate, AccountUpdate, GridUpdate,"
+                                            + " AccountConfigUpdate, AccountUpdate, AlgoUpdate,"
+                                            + " ConditionalOrderTriggerReject, GridUpdate,"
                                             + " ListenKeyExpired, MarginCall, OrderTradeUpdate,"
                                             + " StrategyUpdate");
                         }
@@ -163,6 +186,18 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                                     case "ACCOUNT_UPDATE":
                                         deserialized =
                                                 adapterAccountUpdate.fromJsonTree(jsonObject);
+                                        newUserDataStreamEventsResponse.setActualInstance(
+                                                deserialized);
+                                        return newUserDataStreamEventsResponse;
+                                    case "ALGO_UPDATE":
+                                        deserialized = adapterAlgoUpdate.fromJsonTree(jsonObject);
+                                        newUserDataStreamEventsResponse.setActualInstance(
+                                                deserialized);
+                                        return newUserDataStreamEventsResponse;
+                                    case "CONDITIONAL_ORDER_TRIGGER_REJECT":
+                                        deserialized =
+                                                adapterConditionalOrderTriggerReject.fromJsonTree(
+                                                        jsonObject);
                                         newUserDataStreamEventsResponse.setActualInstance(
                                                 deserialized);
                                         return newUserDataStreamEventsResponse;
@@ -204,10 +239,12 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                                                             + " for UserDataStreamEventsResponse."
                                                             + " Possible values:"
                                                             + " ACCOUNT_CONFIG_UPDATE"
-                                                            + " ACCOUNT_UPDATE GRID_UPDATE"
-                                                            + " MARGIN_CALL ORDER_TRADE_UPDATE"
-                                                            + " STRATEGY_UPDATE listenKeyExpired."
-                                                            + " Falling back to String.",
+                                                            + " ACCOUNT_UPDATE ALGO_UPDATE"
+                                                            + " CONDITIONAL_ORDER_TRIGGER_REJECT"
+                                                            + " GRID_UPDATE MARGIN_CALL"
+                                                            + " ORDER_TRADE_UPDATE STRATEGY_UPDATE"
+                                                            + " listenKeyExpired. Falling back to"
+                                                            + " String.",
                                                         jsonObject.get("e").getAsString()));
                                 }
                             }
@@ -254,6 +291,47 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                                 log.log(
                                         Level.FINER,
                                         "Input data does not match schema 'AccountUpdate'",
+                                        e);
+                            }
+                            // deserialize AlgoUpdate
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                AlgoUpdate.validateJsonElement(jsonElement);
+                                actualAdapter = adapterAlgoUpdate;
+                                match++;
+                                log.log(Level.FINER, "Input data matches schema 'AlgoUpdate'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                "Deserialization for AlgoUpdate failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema 'AlgoUpdate'",
+                                        e);
+                            }
+                            // deserialize ConditionalOrderTriggerReject
+                            try {
+                                // validate the JSON object to see if any exception is thrown
+                                ConditionalOrderTriggerReject.validateJsonElement(jsonElement);
+                                actualAdapter = adapterConditionalOrderTriggerReject;
+                                match++;
+                                log.log(
+                                        Level.FINER,
+                                        "Input data matches schema"
+                                                + " 'ConditionalOrderTriggerReject'");
+                            } catch (Exception e) {
+                                // deserialization failed, continue
+                                errorMessages.add(
+                                        String.format(
+                                                "Deserialization for ConditionalOrderTriggerReject"
+                                                        + " failed with `%s`.",
+                                                e.getMessage()));
+                                log.log(
+                                        Level.FINER,
+                                        "Input data does not match schema"
+                                                + " 'ConditionalOrderTriggerReject'",
                                         e);
                             }
                             // deserialize GridUpdate
@@ -388,6 +466,8 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
     static {
         schemas.put("AccountConfigUpdate", AccountConfigUpdate.class);
         schemas.put("AccountUpdate", AccountUpdate.class);
+        schemas.put("AlgoUpdate", AlgoUpdate.class);
+        schemas.put("ConditionalOrderTriggerReject", ConditionalOrderTriggerReject.class);
         schemas.put("GridUpdate", GridUpdate.class);
         schemas.put("ListenKeyExpired", ListenKeyExpired.class);
         schemas.put("MarginCall", MarginCall.class);
@@ -402,8 +482,9 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
 
     /**
      * Set the instance that matches the oneOf child schema, check the instance parameter is valid
-     * against the oneOf child schemas: AccountConfigUpdate, AccountUpdate, GridUpdate,
-     * ListenKeyExpired, MarginCall, OrderTradeUpdate, StrategyUpdate
+     * against the oneOf child schemas: AccountConfigUpdate, AccountUpdate, AlgoUpdate,
+     * ConditionalOrderTriggerReject, GridUpdate, ListenKeyExpired, MarginCall, OrderTradeUpdate,
+     * StrategyUpdate
      *
      * <p>It could be an instance of the 'oneOf' schemas.
      */
@@ -415,6 +496,16 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
         }
 
         if (instance instanceof AccountUpdate) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof AlgoUpdate) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (instance instanceof ConditionalOrderTriggerReject) {
             super.setActualInstance(instance);
             return;
         }
@@ -445,16 +536,19 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
         }
 
         throw new RuntimeException(
-                "Invalid instance type. Must be AccountConfigUpdate, AccountUpdate, GridUpdate,"
-                        + " ListenKeyExpired, MarginCall, OrderTradeUpdate, StrategyUpdate");
+                "Invalid instance type. Must be AccountConfigUpdate, AccountUpdate, AlgoUpdate,"
+                    + " ConditionalOrderTriggerReject, GridUpdate, ListenKeyExpired, MarginCall,"
+                    + " OrderTradeUpdate, StrategyUpdate");
     }
 
     /**
      * Get the actual instance, which can be the following: AccountConfigUpdate, AccountUpdate,
-     * GridUpdate, ListenKeyExpired, MarginCall, OrderTradeUpdate, StrategyUpdate
+     * AlgoUpdate, ConditionalOrderTriggerReject, GridUpdate, ListenKeyExpired, MarginCall,
+     * OrderTradeUpdate, StrategyUpdate
      *
-     * @return The actual instance (AccountConfigUpdate, AccountUpdate, GridUpdate,
-     *     ListenKeyExpired, MarginCall, OrderTradeUpdate, StrategyUpdate)
+     * @return The actual instance (AccountConfigUpdate, AccountUpdate, AlgoUpdate,
+     *     ConditionalOrderTriggerReject, GridUpdate, ListenKeyExpired, MarginCall,
+     *     OrderTradeUpdate, StrategyUpdate)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -482,6 +576,29 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
      */
     public AccountUpdate getAccountUpdate() throws ClassCastException {
         return (AccountUpdate) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AlgoUpdate`. If the actual instance is not `AlgoUpdate`, the
+     * ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AlgoUpdate`
+     * @throws ClassCastException if the instance is not `AlgoUpdate`
+     */
+    public AlgoUpdate getAlgoUpdate() throws ClassCastException {
+        return (AlgoUpdate) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ConditionalOrderTriggerReject`. If the actual instance is not
+     * `ConditionalOrderTriggerReject`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ConditionalOrderTriggerReject`
+     * @throws ClassCastException if the instance is not `ConditionalOrderTriggerReject`
+     */
+    public ConditionalOrderTriggerReject getConditionalOrderTriggerReject()
+            throws ClassCastException {
+        return (ConditionalOrderTriggerReject) super.getActualInstance();
     }
 
     /**
@@ -571,6 +688,27 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
                             "Deserialization for AccountUpdate failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with AlgoUpdate
+        try {
+            AlgoUpdate.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            "Deserialization for AlgoUpdate failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ConditionalOrderTriggerReject
+        try {
+            ConditionalOrderTriggerReject.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(
+                    String.format(
+                            "Deserialization for ConditionalOrderTriggerReject failed with `%s`.",
+                            e.getMessage()));
+            // continue to the next one
+        }
         // validate the json string with GridUpdate
         try {
             GridUpdate.validateJsonElement(jsonElement);
@@ -628,10 +766,11 @@ public class UserDataStreamEventsResponse extends AbstractOpenApiSchema {
             throw new IOException(
                     String.format(
                             "The JSON string is invalid for UserDataStreamEventsResponse with oneOf"
-                                + " schemas: AccountConfigUpdate, AccountUpdate, GridUpdate,"
-                                + " ListenKeyExpired, MarginCall, OrderTradeUpdate, StrategyUpdate."
-                                + " %d class(es) match the result, expected 1. Detailed failure"
-                                + " message for oneOf schemas: %s. JSON: %s",
+                                + " schemas: AccountConfigUpdate, AccountUpdate, AlgoUpdate,"
+                                + " ConditionalOrderTriggerReject, GridUpdate, ListenKeyExpired,"
+                                + " MarginCall, OrderTradeUpdate, StrategyUpdate. %d class(es)"
+                                + " match the result, expected 1. Detailed failure message for"
+                                + " oneOf schemas: %s. JSON: %s",
                             validCount, errorMessages, jsonElement.toString()));
         }
     }

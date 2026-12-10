@@ -56,7 +56,7 @@ public class Example {
 
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "pair_example"; // String | Pair.
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | Contract type.
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | Contract type.
     Period period = Period.fromValue("5m"); // Period | Period interval.
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
@@ -80,7 +80,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**| Pair. | |
-| **contractType** | [**ContractType**](.md)| Contract type. | [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)| Contract type. | [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **period** | [**Period**](.md)| Period interval. | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
@@ -256,7 +256,7 @@ public class Example {
 
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "BTCUSD"; // String | After CM migration, accepts both CM and UM pair values.
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | 
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | 
     Interval interval = Interval.fromValue("1m"); // Interval | Interval
     Long startTime = 1623319461670L; // Long | Start time
     Long endTime = 1641782889000L; // Long | End time
@@ -280,7 +280,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**| After CM migration, accepts both CM and UM pair values. | |
-| **contractType** | [**ContractType**](.md)|  | [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)|  | [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **interval** | [**Interval**](.md)| Interval | [enum: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w, 1M] |
 | **startTime** | **Long**| Start time | [optional] |
 | **endTime** | **Long**| End time | [optional] |
@@ -717,7 +717,7 @@ public class Example {
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "pair_example"; // String | BTCUSD
     Period period = Period.fromValue("5m"); // Period | 
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
     Long endTime = 1641782889000L; // Long | 
@@ -741,7 +741,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**| BTCUSD | |
 | **period** | [**Period**](.md)|  | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
-| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
 | **endTime** | **Long**|  | [optional] |
@@ -987,7 +987,7 @@ public class Example {
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "BTCUSD"; // String | 
     Period period = Period.fromValue("5m"); // Period | 
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
     Long endTime = 1641782889000L; // Long | 
@@ -1011,7 +1011,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**|  | |
 | **period** | [**Period**](.md)|  | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
-| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
 | **endTime** | **Long**|  | [optional] |
@@ -1446,7 +1446,7 @@ public class Example {
 
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "BTCUSD"; // String | 
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | 
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | 
     Period period = Period.fromValue("5m"); // Period | 
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
@@ -1470,7 +1470,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**|  | |
-| **contractType** | [**ContractType**](.md)|  | [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)|  | [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **period** | [**Period**](.md)|  | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
@@ -1640,7 +1640,7 @@ public class Example {
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "BTCUSD"; // String | Pair
     Period period = Period.fromValue("5m"); // Period | 
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
     Long endTime = 1641782889000L; // Long | 
@@ -1664,7 +1664,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**| Pair | |
 | **period** | [**Period**](.md)|  | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
-| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
 | **endTime** | **Long**|  | [optional] |
@@ -1712,7 +1712,7 @@ public class Example {
     MarketDataApi apiInstance = new MarketDataApi(defaultClient);
     String pair = "BTCUSD"; // String | 
     Period period = Period.fromValue("5m"); // Period | 
-    ContractType contractType = ContractType.fromValue("PERPETUAL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
+    ContractType contractType = ContractType.fromValue("ALL"); // ContractType | Contract type filter. If omitted, returns aggregated data across all contract types.
     Long limit = 30L; // Long | Maximum number of records to return.
     Long startTime = 1623319461670L; // Long | 
     Long endTime = 1641782889000L; // Long | 
@@ -1736,7 +1736,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **pair** | **String**|  | |
 | **period** | [**Period**](.md)|  | [enum: 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d] |
-| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
+| **contractType** | [**ContractType**](.md)| Contract type filter. If omitted, returns aggregated data across all contract types. | [optional] [enum: ALL, PERPETUAL, CURRENT_QUARTER, NEXT_QUARTER] |
 | **limit** | **Long**| Maximum number of records to return. | [optional] |
 | **startTime** | **Long**|  | [optional] |
 | **endTime** | **Long**|  | [optional] |

@@ -90,6 +90,17 @@ public class JSON {
                                                         .derivatives_trading_coin_futures.websocket
                                                         .stream.model.AccountUpdate.class);
                                         classByDiscriminatorValue.put(
+                                                "ALGO_UPDATE",
+                                                com.binance.connector.client
+                                                        .derivatives_trading_coin_futures.websocket
+                                                        .stream.model.AlgoUpdate.class);
+                                        classByDiscriminatorValue.put(
+                                                "CONDITIONAL_ORDER_TRIGGER_REJECT",
+                                                com.binance.connector.client
+                                                        .derivatives_trading_coin_futures.websocket
+                                                        .stream.model.ConditionalOrderTriggerReject
+                                                        .class);
+                                        classByDiscriminatorValue.put(
                                                 "GRID_UPDATE",
                                                 com.binance.connector.client
                                                         .derivatives_trading_coin_futures.websocket
@@ -200,6 +211,12 @@ public class JSON {
                         .model.AggregateTradeStreamsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
+                        .model.AlgoUpdate.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
+                        .model.AlgoUpdateO.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
                         .model.AllBookTickersStreamRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
@@ -232,6 +249,12 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
                         .model.AllMarketTickersStreamsResponseInner.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
+                        .model.ConditionalOrderTriggerReject.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(
+                new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
+                        .model.ConditionalOrderTriggerRejectOr.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.derivatives_trading_coin_futures.websocket.stream
                         .model.ContinuousContractKlineCandlestickStreamsRequest

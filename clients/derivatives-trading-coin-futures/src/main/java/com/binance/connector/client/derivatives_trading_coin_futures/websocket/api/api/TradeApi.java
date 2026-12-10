@@ -16,10 +16,14 @@ import com.binance.connector.client.common.ApiException;
 import com.binance.connector.client.common.exception.ConstraintViolationException;
 import com.binance.connector.client.common.websocket.adapter.ConnectionInterface;
 import com.binance.connector.client.common.websocket.dtos.ApiRequestWrapperDTO;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelAlgoOrderRequest;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelAlgoOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.CancelOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.ModifyOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.ModifyOrderResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewAlgoOrderRequest;
+import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewAlgoOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.NewOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.websocket.api.model.PositionInformationRequest;
@@ -46,6 +50,68 @@ public class TradeApi {
 
     public ConnectionInterface getConnection() {
         return connection;
+    }
+
+    /**
+     * Cancel Algo Order (TRADE) Cancel an active algo order. Weight(IP): 1 Security Type: TRADE
+     * Notes: - Either &#x60;algoId&#x60; or &#x60;clientAlgoId&#x60; must be sent.
+     *
+     * @param cancelAlgoOrderRequest (optional)
+     * @return CancelAlgoOrderResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cancel Algo Order </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-api/trade#cancel-algo-order">Cancel
+     *     Algo Order (TRADE) Documentation</a>
+     */
+    public CompletableFuture<CancelAlgoOrderResponse> cancelAlgoOrder(
+            CancelAlgoOrderRequest cancelAlgoOrderRequest) throws ApiException {
+        cancelAlgoOrderValidateBeforeCall(cancelAlgoOrderRequest);
+        String methodName = "/algoOrder.cancel".substring(1);
+        ApiRequestWrapperDTO<CancelAlgoOrderRequest, CancelAlgoOrderResponse> build =
+                new ApiRequestWrapperDTO.Builder<CancelAlgoOrderRequest, CancelAlgoOrderResponse>()
+                        .id(getRequestID())
+                        .method(methodName)
+                        .params(cancelAlgoOrderRequest)
+                        .responseType(CancelAlgoOrderResponse.class)
+                        .build();
+
+        try {
+            connection.send(build);
+        } catch (InterruptedException e) {
+            throw new ApiException(e);
+        }
+        return build.getResponseCallback();
+    }
+
+    @SuppressWarnings("rawtypes")
+    private void cancelAlgoOrderValidateBeforeCall(CancelAlgoOrderRequest cancelAlgoOrderRequest)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<CancelAlgoOrderRequest>> violations =
+                    validator.validate(cancelAlgoOrderRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
     }
 
     /**
@@ -113,7 +179,7 @@ public class TradeApi {
     /**
      * Modify Order (TRADE) Order modify function, currently only LIMIT order modification is
      * supported, modified orders will be reordered in the match queue Weight: 1 on 10s order rate
-     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 1 on IP rate
+     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 0 on IP rate
      * limit(x-mbx-used-weight-1m) Security Type: TRADE Notes: - Either &#x60;orderId&#x60; or
      * &#x60;origClientOrderId&#x60; must be sent, and the &#x60;orderId&#x60; will prevail if both
      * are sent. - Both &#x60;quantity&#x60; and &#x60;price&#x60; must be sent. - When the new
@@ -173,6 +239,97 @@ public class TradeApi {
 
             Set<ConstraintViolation<ModifyOrderRequest>> violations =
                     validator.validate(modifyOrderRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
+
+    /**
+     * New Algo Order (TRADE) Send in a new algo order. Weight(IP): 0 Security Type: TRADE Notes: -
+     * Condition orders will be triggered when: &gt; - If parameter&#x60;priceProtect&#x60;is sent
+     * as true: - when price reaches the &#x60;triggerPrice&#x60; ，the difference rate between
+     * \&quot;MARK_PRICE\&quot; and \&quot;CONTRACT_PRICE\&quot; cannot be larger than the
+     * \&quot;triggerProtect\&quot; of the symbol - \&quot;triggerProtect\&quot; of a symbol can be
+     * got from &#x60;GET /dapi/v1/exchangeInfo&#x60; &gt; - &#x60;STOP&#x60;,
+     * &#x60;STOP_MARKET&#x60;: - BUY: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;triggerPrice&#x60; - SELL: latest price
+     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;triggerPrice&#x60; - &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY:
+     * latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;triggerPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;triggerPrice&#x60; -
+     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed &lt;&#x3D;
+     * &#x60;activatePrice&#x60;, and the latest price &gt;&#x3D; the lowest price * (1 +
+     * &#x60;callbackRate&#x60;) - SELL: the highest price after order placed &gt;&#x3D;
+     * &#x60;activatePrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1 -
+     * &#x60;callbackRate&#x60;) &gt; - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error
+     * code. &gt; &#x60;&#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would
+     * immediately trigger.\&quot;}&#x60;&#x60; &gt; means that the parameters you send do not meet
+     * the following requirements: - BUY: &#x60;activatePrice&#x60; should be smaller than latest
+     * price. - SELL: &#x60;activatePrice&#x60; should be larger than latest price. &gt; -
+     * &#x60;STOP_MARKET&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60; with
+     * &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;: - Follow the same rules for condition
+     * orders. - If triggered，**close all** current long position( if &#x60;SELL&#x60;) or current
+     * short position( if &#x60;BUY&#x60;). - Cannot be used with &#x60;quantity&#x60; parameter -
+     * Cannot be used with &#x60;reduceOnly&#x60; parameter - In Hedge Mode,cannot be used with
+     * &#x60;BUY&#x60; orders in &#x60;LONG&#x60; position side. and cannot be used with
+     * &#x60;SELL&#x60; orders in &#x60;SHORT&#x60; position side -
+     * &#x60;selfTradePreventionMode&#x60; is only effective when &#x60;timeInForce&#x60; set to
+     * &#x60;IOC&#x60; or &#x60;GTC&#x60;.
+     *
+     * @param newAlgoOrderRequest (required)
+     * @return NewAlgoOrderResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> New Algo Order </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/ws-api/trade#new-algo-order">New
+     *     Algo Order (TRADE) Documentation</a>
+     */
+    public CompletableFuture<NewAlgoOrderResponse> newAlgoOrder(
+            NewAlgoOrderRequest newAlgoOrderRequest) throws ApiException {
+        newAlgoOrderValidateBeforeCall(newAlgoOrderRequest);
+        String methodName = "/algoOrder.place".substring(1);
+        ApiRequestWrapperDTO<NewAlgoOrderRequest, NewAlgoOrderResponse> build =
+                new ApiRequestWrapperDTO.Builder<NewAlgoOrderRequest, NewAlgoOrderResponse>()
+                        .id(getRequestID())
+                        .method(methodName)
+                        .params(newAlgoOrderRequest)
+                        .responseType(NewAlgoOrderResponse.class)
+                        .build();
+
+        try {
+            connection.send(build);
+        } catch (InterruptedException e) {
+            throw new ApiException(e);
+        }
+        return build.getResponseCallback();
+    }
+
+    @SuppressWarnings("rawtypes")
+    private void newAlgoOrderValidateBeforeCall(NewAlgoOrderRequest newAlgoOrderRequest)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<NewAlgoOrderRequest>> violations =
+                    validator.validate(newAlgoOrderRequest);
 
             if (!violations.isEmpty()) {
                 throw new ConstraintViolationException(violations);

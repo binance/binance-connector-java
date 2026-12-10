@@ -12,6 +12,8 @@ import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.AutoCancelAllOpenOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.AutoCloseType;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.BasisResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CancelAlgoOrderResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CancelAllAlgoOpenOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CancelAllOpenOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CancelMultipleOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CancelOrderResponse;
@@ -25,6 +27,7 @@ import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CompressedAggregateTradesListResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ContinuousContractKlineCandlestickDataResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ContractType;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CurrentAllAlgoOpenOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.CurrentAllOpenOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ExchangeInformationResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.FuturesAccountBalanceResponse;
@@ -54,6 +57,8 @@ import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ModifyMultipleOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ModifyOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.ModifyOrderResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.NewAlgoOrderRequest;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.NewAlgoOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.NewOrderRequest;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.NewOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.NotionalBracketForPairResponse;
@@ -70,6 +75,8 @@ import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.PositionAdlQuantileEstimationResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.PositionInformationResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.PremiumIndexKlineDataResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.QueryAlgoOrderResponse;
+import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.QueryAllAlgoOrdersResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.QueryCurrentOpenOrderResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.QueryIndexPriceConstituentsResponse;
 import com.binance.connector.client.derivatives_trading_coin_futures.rest.model.QueryOrderResponse;
@@ -240,11 +247,12 @@ public class DerivativesTradingCoinFuturesRestApi {
 
     /**
      * Get Download Id For Futures Transaction History (USER_DATA) Get download id for futures
-     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - Request Limitation is
-     * 8 times per month, shared by front end download page and rest api - This endpoint uses the IP
-     * rate limit bucket and costs 1000 weight per call. The maximum is 2 calls per minute; the 3rd
-     * call within the same minute will trigger a ban. - The time between &#x60;startTime&#x60; and
-     * &#x60;endTime&#x60; can not be longer than 1 year
+     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - The request limit is
+     * 100 times per month, shared across the front end download page and rest api, as well as
+     * between USDⓈ-M and COIN-M contracts. - This endpoint uses the IP rate limit bucket and costs
+     * 1000 weight per call. The maximum is 2 calls per minute; the 3rd call within the same minute
+     * will trigger a ban. - The time between &#x60;startTime&#x60; and &#x60;endTime&#x60; can not
+     * be longer than 1 year
      *
      * @param startTime Timestamp in ms (required)
      * @param endTime Timestamp in ms (required)
@@ -357,7 +365,6 @@ public class DerivativesTradingCoinFuturesRestApi {
      * @param incomeType Income type. (optional)
      * @param startTime Timestamp in ms to get funding from INCLUSIVE. (optional)
      * @param endTime Timestamp in ms to get funding until INCLUSIVE. (optional)
-     * @param page Page number (optional)
      * @param limit Maximum number of records to return. (optional)
      * @param recvWindow (optional)
      * @return ApiResponse&lt;GetIncomeHistoryResponse&gt;
@@ -379,12 +386,11 @@ public class DerivativesTradingCoinFuturesRestApi {
             IncomeType incomeType,
             Long startTime,
             Long endTime,
-            Long page,
             Long limit,
             Long recvWindow)
             throws ApiException {
         return accountApi.getIncomeHistory(
-                symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                symbol, incomeType, startTime, endTime, limit, recvWindow);
     }
 
     /**
@@ -1406,6 +1412,59 @@ public class DerivativesTradingCoinFuturesRestApi {
     }
 
     /**
+     * Cancel Algo Order (TRADE) Cancel an active algo (conditional) order, including TP/SL (Take
+     * Profit / Stop Loss) and trailing stop orders on COIN-M Futures. Weight(IP): 1 Security Type:
+     * TRADE Notes: - Either &#x60;algoId&#x60; or &#x60;clientAlgoId&#x60; must be sent.
+     *
+     * @param algoId (optional)
+     * @param clientAlgoId (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;CancelAlgoOrderResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cancel Algo Order </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-algo-order">Cancel
+     *     Algo Order (TRADE) Documentation</a>
+     */
+    public ApiResponse<CancelAlgoOrderResponse> cancelAlgoOrder(
+            Long algoId, String clientAlgoId, Long recvWindow) throws ApiException {
+        return tradeApi.cancelAlgoOrder(algoId, clientAlgoId, recvWindow);
+    }
+
+    /**
+     * Cancel All Algo Open Orders (TRADE) Cancel all open algo (conditional) orders on a symbol,
+     * including TP/SL (Take Profit / Stop Loss) and trailing stop orders on COIN-M Futures.
+     * Weight(IP): 1 Security Type: TRADE
+     *
+     * @param symbol (required)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;CancelAllAlgoOpenOrdersResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cancel All Algo Open Orders </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-algo-open-orders">Cancel
+     *     All Algo Open Orders (TRADE) Documentation</a>
+     */
+    public ApiResponse<CancelAllAlgoOpenOrdersResponse> cancelAllAlgoOpenOrders(
+            String symbol, Long recvWindow) throws ApiException {
+        return tradeApi.cancelAllAlgoOpenOrders(symbol, recvWindow);
+    }
+
+    /**
      * Cancel All Open Orders (TRADE) Cancel All Open Orders Weight(IP): 1 Security Type: TRADE
      *
      * @param symbol Symbol (required)
@@ -1569,6 +1628,36 @@ public class DerivativesTradingCoinFuturesRestApi {
     }
 
     /**
+     * Current All Algo Open Orders (USER_DATA) Get all open algo (conditional) orders on a symbol,
+     * including TP/SL (Take Profit / Stop Loss) and trailing stop orders on COIN-M Futures. Weight:
+     * **1** for a single symbol; **40** when the symbol parameter is omitted **Careful** when
+     * accessing this with no symbol. Security Type: USER_DATA Notes: - If the symbol is not sent,
+     * orders for all symbols will be returned in an array.
+     *
+     * @param algoType (optional)
+     * @param symbol (optional)
+     * @param algoId (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;CurrentAllAlgoOpenOrdersResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Current All Algo Open Orders </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-algo-open-orders">Current
+     *     All Algo Open Orders (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<CurrentAllAlgoOpenOrdersResponse> currentAllAlgoOpenOrders(
+            String algoType, String symbol, Long algoId, Long recvWindow) throws ApiException {
+        return tradeApi.currentAllAlgoOpenOrders(algoType, symbol, algoId, recvWindow);
+    }
+
+    /**
      * Current All Open Orders (USER_DATA) Get all open orders on a symbol. **Careful** when
      * accessing this with no symbol. Weight(IP): null Weight: **1** for a single symbol, **40** for
      * mutltiple symbols Security Type: USER_DATA
@@ -1723,7 +1812,7 @@ public class DerivativesTradingCoinFuturesRestApi {
 
     /**
      * Modify Order (TRADE) Order modify function, currently only LIMIT order modification is
-     * supported, modified orders will be reordered in the match queue Weight(IP): 1 Security Type:
+     * supported, modified orders will be reordered in the match queue Weight(IP): 0 Security Type:
      * TRADE Notes: - Either &#x60;orderId&#x60; or &#x60;origClientOrderId&#x60; must be sent, and
      * the &#x60;orderId&#x60; will prevail if both are sent. - Either &#x60;quantity&#x60; or
      * &#x60;price&#x60; must be sent. *(After CM migration, both &#x60;quantity&#x60; and
@@ -1756,6 +1845,67 @@ public class DerivativesTradingCoinFuturesRestApi {
     }
 
     /**
+     * New Algo Order (TRADE) Send in a new algo (conditional) order. Use this endpoint to place
+     * **TP/SL (Take Profit / Stop Loss)** and trailing stop orders on COIN-M Futures. Supported
+     * order types under &#x60;algoType&#x3D;CONDITIONAL&#x60; are &#x60;STOP_MARKET&#x60;,
+     * &#x60;TAKE_PROFIT_MARKET&#x60;, &#x60;STOP&#x60;, &#x60;TAKE_PROFIT&#x60;, and
+     * &#x60;TRAILING_STOP_MARKET&#x60;. Weight: 1 on 10s order rate limit(X-MBX-ORDER-COUNT-10S); 1
+     * on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 0 on IP rate limit(x-mbx-used-weight-1m)
+     * Security Type: TRADE Notes: - Algo order with type &#x60;STOP&#x60;, parameter
+     * &#x60;timeInForce&#x60; can be sent (default &#x60;GTC&#x60;). - Algo order with type
+     * &#x60;TAKE_PROFIT&#x60;, parameter &#x60;timeInForce&#x60; can be sent ( default
+     * &#x60;GTC&#x60;). - Condition orders will be triggered when: - If
+     * parameter&#x60;priceProtect&#x60;is sent as true: - when price reaches the
+     * &#x60;triggerPrice&#x60; ，the difference rate between \&quot;MARK_PRICE\&quot; and
+     * \&quot;CONTRACT_PRICE\&quot; cannot be larger than the \&quot;triggerProtect\&quot; of the
+     * symbol - \&quot;triggerProtect\&quot; of a symbol can be got from &#x60;GET
+     * /dapi/v1/exchangeInfo&#x60; - &#x60;STOP&#x60;, &#x60;STOP_MARKET&#x60;: - BUY: latest price
+     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D;
+     * &#x60;triggerPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D; &#x60;triggerPrice&#x60; - &#x60;TAKE_PROFIT&#x60;,
+     * &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D; &#x60;triggerPrice&#x60; - SELL: latest price
+     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D;
+     * &#x60;triggerPrice&#x60; - &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after
+     * order placed &lt;&#x3D; &#x60;activatePrice&#x60;, and the latest price &gt;&#x3D; the lowest
+     * price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest price after order placed
+     * &gt;&#x3D; &#x60;activatePrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1
+     * - &#x60;callbackRate&#x60;) - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error
+     * code. &gt; &#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would
+     * immediately trigger.\&quot;}&#x60; &gt; means that the parameters you send do not meet the
+     * following requirements: - BUY: &#x60;activatePrice&#x60; should be smaller than latest price.
+     * - SELL: &#x60;activatePrice&#x60; should be larger than latest price. -
+     * &#x60;STOP_MARKET&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60; with
+     * &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;: - Follow the same rules for condition
+     * orders. - If triggered，**close all** current long position( if &#x60;SELL&#x60;) or current
+     * short position( if &#x60;BUY&#x60;). - Cannot be used with &#x60;quantity&#x60; parameter -
+     * Cannot be used with &#x60;reduceOnly&#x60; parameter - In Hedge Mode,cannot be used with
+     * &#x60;BUY&#x60; orders in &#x60;LONG&#x60; position side. and cannot be used with
+     * &#x60;SELL&#x60; orders in &#x60;SHORT&#x60; position side -
+     * &#x60;selfTradePreventionMode&#x60; is only effective when &#x60;timeInForce&#x60; set to
+     * &#x60;IOC&#x60; or &#x60;GTC&#x60;.
+     *
+     * @param newAlgoOrderRequest (required)
+     * @return ApiResponse&lt;NewAlgoOrderResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> New Algo Order </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-algo-order">New
+     *     Algo Order (TRADE) Documentation</a>
+     */
+    public ApiResponse<NewAlgoOrderResponse> newAlgoOrder(NewAlgoOrderRequest newAlgoOrderRequest)
+            throws ApiException {
+        return tradeApi.newAlgoOrder(newAlgoOrderRequest);
+    }
+
+    /**
      * New Order (TRADE) Send in a new order. Weight: 1 on 1min order rate
      * limit(X-MBX-ORDER-COUNT-1M) 0 on IP rate limit(x-mbx-used-weight-1m) Security Type: TRADE
      * Notes: - Additional mandatory parameters based on &#x60;type&#x60;: - Order with type
@@ -1768,17 +1918,19 @@ public class DerivativesTradingCoinFuturesRestApi {
      * symbol - \&quot;triggerProtect\&quot; of a symbol can be got from &#x60;GET
      * /dapi/v1/exchangeInfo&#x60; - &#x60;STOP&#x60;, &#x60;STOP_MARKET&#x60;: - BUY: latest price
      * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;)
-     * -&#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) - SELL: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed
-     * &#x60;&#x60;&#x3D; the lowest price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest
-     * price after order placed &gt;&#x3D; &#x60;activationPrice&#x60;, and the latest price - For
-     * &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code. &gt; &#x60;{\&quot;code\&quot;:
-     * -2021, \&quot;msg\&quot;: \&quot;Order would immediately trigger.\&quot;}&#x60; &gt; means
-     * that the parameters you send do not meet the following requirements: - BUY:
-     * &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
+     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY:
+     * latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
+     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed &lt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &gt;&#x3D; the lowest price * (1 +
+     * &#x60;callbackRate&#x60;) - SELL: the highest price after order placed &gt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1 -
+     * &#x60;callbackRate&#x60;) - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code.
+     * &gt; &#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would immediately
+     * trigger.\&quot;}&#x60; &gt; means that the parameters you send do not meet the following
+     * requirements: - BUY: &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
      * &#x60;activationPrice&#x60; should be larger than latest price. - If &#x60;newOrderRespType
      * &#x60; is sent as &#x60;RESULT&#x60; : - &#x60;MARKET&#x60; order: the final FILLED result of
      * the order will be return directly. - &#x60;LIMIT&#x60; order with special
@@ -1903,6 +2055,73 @@ public class DerivativesTradingCoinFuturesRestApi {
     public ApiResponse<PositionInformationResponse> positionInformation(
             String marginAsset, String pair, Long recvWindow) throws ApiException {
         return tradeApi.positionInformation(marginAsset, pair, recvWindow);
+    }
+
+    /**
+     * Query Algo Order (USER_DATA) Check the status of an algo (conditional) order, such as TP/SL
+     * (Take Profit / Stop Loss) or trailing stop orders on COIN-M Futures. * These orders will not
+     * be found: * order status is &#x60;CANCELED&#x60; or &#x60;EXPIRED&#x60; **AND** order has NO
+     * filled trade **AND** created time + 3 days &lt; current time * order create time + 90 days
+     * &lt; current time Weight(IP): 1 Security Type: USER_DATA Notes: - Either &#x60;algoId&#x60;
+     * or &#x60;clientAlgoId&#x60; must be sent. - &#x60;algoId&#x60; is self-increment for each
+     * specific &#x60;symbol&#x60;
+     *
+     * @param algoId Order ID (optional)
+     * @param clientAlgoId Client order ID (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;QueryAlgoOrderResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Algo Order </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-algo-order">Query
+     *     Algo Order (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<QueryAlgoOrderResponse> queryAlgoOrder(
+            Long algoId, String clientAlgoId, Long recvWindow) throws ApiException {
+        return tradeApi.queryAlgoOrder(algoId, clientAlgoId, recvWindow);
+    }
+
+    /**
+     * Query All Algo Orders (USER_DATA) Get all algo (conditional) orders — active, CANCELED,
+     * TRIGGERED, or FINISHED — including TP/SL (Take Profit / Stop Loss) and trailing stop orders
+     * on COIN-M Futures. * These orders will not be found: * order status is &#x60;CANCELED&#x60;
+     * or &#x60;EXPIRED&#x60; **AND** order has NO filled trade **AND** created time + 3 days &lt;
+     * current time * order create time + 90 days &lt; current time Weight(IP): 5 Security Type:
+     * USER_DATA Notes: - If &#x60;algoId&#x60; is set, it will get orders &gt;&#x3D; that
+     * &#x60;algoId&#x60;. Otherwise most recent orders are returned. - The query time period must
+     * be less than 7 days( default as the recent 7 days).
+     *
+     * @param symbol Symbol (required)
+     * @param algoId (optional)
+     * @param startTime (optional)
+     * @param endTime (optional)
+     * @param limit (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;QueryAllAlgoOrdersResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> All Algo Orders </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-all-algo-orders">Query
+     *     All Algo Orders (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<QueryAllAlgoOrdersResponse> queryAllAlgoOrders(
+            String symbol, Long algoId, Long startTime, Long endTime, Long limit, Long recvWindow)
+            throws ApiException {
+        return tradeApi.queryAllAlgoOrders(symbol, algoId, startTime, endTime, limit, recvWindow);
     }
 
     /**

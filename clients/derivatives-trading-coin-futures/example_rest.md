@@ -10,7 +10,7 @@
 
 [GET /dapi/v1/trade/asyn](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-trade-history) - getDownloadIdForFuturesTradeHistory - [GetDownloadIdForFuturesTradeHistoryExample.java:40](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/account/GetDownloadIdForFuturesTradeHistoryExample.java#L40)
 
-[GET /dapi/v1/income/asyn](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history) - getDownloadIdForFuturesTransactionHistory - [GetDownloadIdForFuturesTransactionHistoryExample.java:40](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/account/GetDownloadIdForFuturesTransactionHistoryExample.java#L40)
+[GET /dapi/v1/income/asyn](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-download-id-for-futures-transaction-history) - getDownloadIdForFuturesTransactionHistory - [GetDownloadIdForFuturesTransactionHistoryExample.java:41](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/account/GetDownloadIdForFuturesTransactionHistoryExample.java#L41)
 
 [GET /dapi/v1/order/asyn/id](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/account#get-futures-order-history-download-link-by-id) - getFuturesOrderHistoryDownloadLinkById - [GetFuturesOrderHistoryDownloadLinkByIdExample.java:37](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/account/GetFuturesOrderHistoryDownloadLinkByIdExample.java#L37)
 
@@ -88,6 +88,10 @@
 
 [POST /dapi/v1/countdownCancelAll](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#auto-cancel-all-open-orders) - autoCancelAllOpenOrders - [AutoCancelAllOpenOrdersExample.java:46](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/AutoCancelAllOpenOrdersExample.java#L46)
 
+[DELETE /dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-algo-order) - cancelAlgoOrder - [CancelAlgoOrderExample.java:38](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CancelAlgoOrderExample.java#L38)
+
+[DELETE /dapi/v1/algoOpenOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-algo-open-orders) - cancelAllAlgoOpenOrders - [CancelAllAlgoOpenOrdersExample.java:37](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CancelAllAlgoOpenOrdersExample.java#L37)
+
 [DELETE /dapi/v1/allOpenOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-open-orders) - cancelAllOpenOrders - [CancelAllOpenOrdersExample.java:36](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CancelAllOpenOrdersExample.java#L36)
 
 [DELETE /dapi/v1/batchOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders) - cancelMultipleOrders - [CancelMultipleOrdersExample.java:39](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CancelMultipleOrdersExample.java#L39)
@@ -99,6 +103,8 @@
 [POST /dapi/v1/marginType](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-margin-type) - changeMarginType - [ChangeMarginTypeExample.java:40](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/ChangeMarginTypeExample.java#L40)
 
 [POST /dapi/v1/positionSide/dual](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-position-mode) - changePositionMode - [ChangePositionModeExample.java:41](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/ChangePositionModeExample.java#L41)
+
+[GET /dapi/v1/openAlgoOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-algo-open-orders) - currentAllAlgoOpenOrders - [CurrentAllAlgoOpenOrdersExample.java:40](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CurrentAllAlgoOpenOrdersExample.java#L40)
 
 [GET /dapi/v1/openOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-open-orders) - currentAllOpenOrders - [CurrentAllOpenOrdersExample.java:38](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/CurrentAllOpenOrdersExample.java#L38)
 
@@ -112,13 +118,19 @@
 
 [PUT /dapi/v1/order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-order) - modifyOrder - [ModifyOrderExample.java:49](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/ModifyOrderExample.java#L49)
 
-[POST /dapi/v1/order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-order) - newOrder - [NewOrderExample.java:74](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/NewOrderExample.java#L74)
+[POST /dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-algo-order) - newAlgoOrder - [NewAlgoOrderExample.java:78](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/NewAlgoOrderExample.java#L78)
+
+[POST /dapi/v1/order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-order) - newOrder - [NewOrderExample.java:76](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/NewOrderExample.java#L76)
 
 [POST /dapi/v1/batchOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders) - placeMultipleOrders - [PlaceMultipleOrdersExample.java:43](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/PlaceMultipleOrdersExample.java#L43)
 
 [GET /dapi/v1/adlQuantile](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-adl-quantile-estimation) - positionAdlQuantileEstimation - [PositionAdlQuantileEstimationExample.java:44](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/PositionAdlQuantileEstimationExample.java#L44)
 
 [GET /dapi/v1/positionRisk](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-information) - positionInformation - [PositionInformationExample.java:43](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/PositionInformationExample.java#L43)
+
+[GET /dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-algo-order) - queryAlgoOrder - [QueryAlgoOrderExample.java:42](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/QueryAlgoOrderExample.java#L42)
+
+[GET /dapi/v1/allAlgoOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-all-algo-orders) - queryAllAlgoOrders - [QueryAllAlgoOrdersExample.java:43](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/QueryAllAlgoOrdersExample.java#L43)
 
 [GET /dapi/v1/openOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-current-open-order) - queryCurrentOpenOrder - [QueryCurrentOpenOrderExample.java:39](/examples/derivatives-trading-coin-futures/src/main/java/com/binance/connector/client/derivatives_trading_coin_futures/rest/trade/QueryCurrentOpenOrderExample.java#L39)
 

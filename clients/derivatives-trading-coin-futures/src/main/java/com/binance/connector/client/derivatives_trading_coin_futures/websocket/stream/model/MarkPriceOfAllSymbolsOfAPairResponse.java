@@ -33,9 +33,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** MarkPriceOfAllSymbolsOfAPairResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class MarkPriceOfAllSymbolsOfAPairResponse
         extends ArrayList<MarkPriceOfAllSymbolsOfAPairResponseInner> {
     public MarkPriceOfAllSymbolsOfAPairResponse() {}

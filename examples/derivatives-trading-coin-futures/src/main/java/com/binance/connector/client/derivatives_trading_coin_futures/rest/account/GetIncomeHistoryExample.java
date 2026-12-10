@@ -42,12 +42,11 @@ public class GetIncomeHistoryExample {
         IncomeType incomeType = IncomeType.TRANSFER;
         Long startTime = 1623319461670L;
         Long endTime = 1641782889000L;
-        Long page = 1L;
         Long limit = 30L;
         Long recvWindow = 5000L;
         ApiResponse<GetIncomeHistoryResponse> response =
                 getApi().getIncomeHistory(
-                                symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                                symbol, incomeType, startTime, endTime, limit, recvWindow);
         System.out.println(response.getData());
     }
 }

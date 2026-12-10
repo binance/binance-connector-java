@@ -22,7 +22,7 @@ import java.io.IOException;
 import org.hibernate.validator.constraints.*;
 
 /**
- * only avaliable for &#x60;LIMIT&#x60;/&#x60;STOP&#x60;/&#x60;TAKE_PROFIT&#x60; order; Can&#39;t be
+ * only available for &#x60;LIMIT&#x60;/&#x60;STOP&#x60;/&#x60;TAKE_PROFIT&#x60; order; Can&#39;t be
  * passed together with &#x60;price&#x60;
  */
 @JsonAdapter(PriceMatch.Adapter.class)

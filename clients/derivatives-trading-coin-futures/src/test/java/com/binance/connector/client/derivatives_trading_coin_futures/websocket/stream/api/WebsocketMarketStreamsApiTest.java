@@ -418,7 +418,7 @@ public class WebsocketMarketStreamsApiTest {
         IndexPriceStreamRequest indexPriceStreamRequest = new IndexPriceStreamRequest();
 
         indexPriceStreamRequest.pair("btcusdt");
-        indexPriceStreamRequest.updateSpeed(UpdateSpeed.UPDATE_SPEED_100ms);
+        indexPriceStreamRequest.updateSpeed(IndexPriceStreamRequest.UpdateSpeedEnum.UPDATE_SPEED_1s);
 
         StreamBlockingQueueWrapper<IndexPriceStreamResponse> response =
                 api.indexPriceStream(indexPriceStreamRequest);
@@ -641,7 +641,7 @@ public class WebsocketMarketStreamsApiTest {
                 new MarkPriceOfAllSymbolsOfAPairRequest();
 
         markPriceOfAllSymbolsOfAPairRequest.pair("btcusdt");
-        markPriceOfAllSymbolsOfAPairRequest.updateSpeed(UpdateSpeed.UPDATE_SPEED_100ms);
+        markPriceOfAllSymbolsOfAPairRequest.updateSpeed(MarkPriceOfAllSymbolsOfAPairRequest.UpdateSpeedEnum.UPDATE_SPEED_1s);
 
         StreamBlockingQueueWrapper<MarkPriceOfAllSymbolsOfAPairResponse> response =
                 api.markPriceOfAllSymbolsOfAPair(markPriceOfAllSymbolsOfAPairRequest);
@@ -676,7 +676,7 @@ public class WebsocketMarketStreamsApiTest {
         MarkPriceStreamRequest markPriceStreamRequest = new MarkPriceStreamRequest();
 
         markPriceStreamRequest.symbol("btcusdt");
-        markPriceStreamRequest.setUpdateSpeed(UpdateSpeed.UPDATE_SPEED_100ms);
+        markPriceStreamRequest.setUpdateSpeed(MarkPriceStreamRequest.UpdateSpeedEnum.UPDATE_SPEED_1s);
 
         StreamBlockingQueueWrapper<MarkPriceStreamResponse> response =
                 api.markPriceStream(markPriceStreamRequest);

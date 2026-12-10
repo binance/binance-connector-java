@@ -32,7 +32,7 @@ public class ModifyOrderExample {
      * Modify Order (TRADE)
      *
      * <p>Order modify function, currently only LIMIT order modification is supported, modified
-     * orders will be reordered in the match queue Weight(IP): 1 Security Type: TRADE Notes: -
+     * orders will be reordered in the match queue Weight(IP): 0 Security Type: TRADE Notes: -
      * Either &#x60;orderId&#x60; or &#x60;origClientOrderId&#x60; must be sent, and the
      * &#x60;orderId&#x60; will prevail if both are sent. - Either &#x60;quantity&#x60; or
      * &#x60;price&#x60; must be sent. *(After CM migration, both &#x60;quantity&#x60; and

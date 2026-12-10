@@ -9,7 +9,15 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** | Unique WebSocket request ID. |  [optional] |
 |**symbol** | **String** | The symbol parameter |  [optional] |
-|**updateSpeed** | **UpdateSpeed** |  |  [optional] |
+|**updateSpeed** | [**UpdateSpeedEnum**](#UpdateSpeedEnum) | WebSocket stream update speed |  [optional] |
+
+
+
+## Enum: UpdateSpeedEnum
+
+| Name | Value |
+|---- | -----|
+| UPDATE_SPEED_1s | &quot;1s&quot; |
 
 
 

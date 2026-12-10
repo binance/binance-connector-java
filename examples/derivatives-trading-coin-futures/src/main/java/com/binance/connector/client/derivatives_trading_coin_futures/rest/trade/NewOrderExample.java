@@ -44,17 +44,19 @@ public class NewOrderExample {
      * symbol - \&quot;triggerProtect\&quot; of a symbol can be got from &#x60;GET
      * /dapi/v1/exchangeInfo&#x60; - &#x60;STOP&#x60;, &#x60;STOP_MARKET&#x60;: - BUY: latest price
      * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;)
-     * -&#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) - SELL: latest price
-     * (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
-     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed
-     * &#x60;&#x60;&#x3D; the lowest price * (1 + &#x60;callbackRate&#x60;) - SELL: the highest
-     * price after order placed &gt;&#x3D; &#x60;activationPrice&#x60;, and the latest price - For
-     * &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code. &gt; &#x60;{\&quot;code\&quot;:
-     * -2021, \&quot;msg\&quot;: \&quot;Order would immediately trigger.\&quot;}&#x60; &gt; means
-     * that the parameters you send do not meet the following requirements: - BUY:
-     * &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
+     * SELL: latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - &#x60;TAKE_PROFIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60;: - BUY:
+     * latest price (\&quot;MARK_PRICE\&quot; or \&quot;CONTRACT_PRICE\&quot;) &lt;&#x3D;
+     * &#x60;stopPrice&#x60; - SELL: latest price (\&quot;MARK_PRICE\&quot; or
+     * \&quot;CONTRACT_PRICE\&quot;) &gt;&#x3D; &#x60;stopPrice&#x60; -
+     * &#x60;TRAILING_STOP_MARKET&#x60;: - BUY: the lowest price after order placed &lt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &gt;&#x3D; the lowest price * (1 +
+     * &#x60;callbackRate&#x60;) - SELL: the highest price after order placed &gt;&#x3D;
+     * &#x60;activationPrice&#x60;, and the latest price &lt;&#x3D; the highest price * (1 -
+     * &#x60;callbackRate&#x60;) - For &#x60;TRAILING_STOP_MARKET&#x60;, if you got such error code.
+     * &gt; &#x60;{\&quot;code\&quot;: -2021, \&quot;msg\&quot;: \&quot;Order would immediately
+     * trigger.\&quot;}&#x60; &gt; means that the parameters you send do not meet the following
+     * requirements: - BUY: &#x60;activationPrice&#x60; should be smaller than latest price. - SELL:
      * &#x60;activationPrice&#x60; should be larger than latest price. - If &#x60;newOrderRespType
      * &#x60; is sent as &#x60;RESULT&#x60; : - &#x60;MARKET&#x60; order: the final FILLED result of
      * the order will be return directly. - &#x60;LIMIT&#x60; order with special

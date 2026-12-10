@@ -55,7 +55,7 @@ public class AccountApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-coin-futures/9.0.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-coin-futures/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -944,11 +944,12 @@ public class AccountApi {
 
     /**
      * Get Download Id For Futures Transaction History (USER_DATA) Get download id for futures
-     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - Request Limitation is
-     * 8 times per month, shared by front end download page and rest api - This endpoint uses the IP
-     * rate limit bucket and costs 1000 weight per call. The maximum is 2 calls per minute; the 3rd
-     * call within the same minute will trigger a ban. - The time between &#x60;startTime&#x60; and
-     * &#x60;endTime&#x60; can not be longer than 1 year
+     * transaction history Weight(IP): 1000 Security Type: USER_DATA Notes: - The request limit is
+     * 100 times per month, shared across the front end download page and rest api, as well as
+     * between USDⓈ-M and COIN-M contracts. - This endpoint uses the IP rate limit bucket and costs
+     * 1000 weight per call. The maximum is 2 calls per minute; the 3rd call within the same minute
+     * will trigger a ban. - The time between &#x60;startTime&#x60; and &#x60;endTime&#x60; can not
+     * be longer than 1 year
      *
      * @param startTime Timestamp in ms (required)
      * @param endTime Timestamp in ms (required)
@@ -1428,7 +1429,6 @@ public class AccountApi {
      * @param incomeType Income type. (optional)
      * @param startTime Timestamp in ms to get funding from INCLUSIVE. (optional)
      * @param endTime Timestamp in ms to get funding until INCLUSIVE. (optional)
-     * @param page Page number (optional)
      * @param limit Maximum number of records to return. (optional)
      * @param recvWindow (optional)
      * @return Call to execute
@@ -1449,7 +1449,6 @@ public class AccountApi {
             IncomeType incomeType,
             Long startTime,
             Long endTime,
-            Long page,
             Long limit,
             Long recvWindow)
             throws ApiException {
@@ -1491,10 +1490,6 @@ public class AccountApi {
 
         if (endTime != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("endTime", endTime));
-        }
-
-        if (page != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
         }
 
         if (limit != null) {
@@ -1541,7 +1536,6 @@ public class AccountApi {
             IncomeType incomeType,
             Long startTime,
             Long endTime,
-            Long page,
             Long limit,
             Long recvWindow)
             throws ApiException {
@@ -1554,9 +1548,7 @@ public class AccountApi {
                             .getValidator();
             ExecutableValidator executableValidator = validator.forExecutables();
 
-            Object[] parameterValues = {
-                symbol, incomeType, startTime, endTime, page, limit, recvWindow
-            };
+            Object[] parameterValues = {symbol, incomeType, startTime, endTime, limit, recvWindow};
             Method method =
                     this.getClass()
                             .getMethod(
@@ -1566,14 +1558,13 @@ public class AccountApi {
                                     Long.class,
                                     Long.class,
                                     Long.class,
-                                    Long.class,
                                     Long.class);
             Set<ConstraintViolation<AccountApi>> violations =
                     executableValidator.validateParameters(this, method, parameterValues);
 
             if (violations.size() == 0) {
                 return getIncomeHistoryCall(
-                        symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                        symbol, incomeType, startTime, endTime, limit, recvWindow);
             } else {
                 throw new ConstraintViolationException((Set) violations);
             }
@@ -1596,7 +1587,6 @@ public class AccountApi {
      * @param incomeType Income type. (optional)
      * @param startTime Timestamp in ms to get funding from INCLUSIVE. (optional)
      * @param endTime Timestamp in ms to get funding until INCLUSIVE. (optional)
-     * @param page Page number (optional)
      * @param limit Maximum number of records to return. (optional)
      * @param recvWindow (optional)
      * @return ApiResponse&lt;GetIncomeHistoryResponse&gt;
@@ -1618,13 +1608,12 @@ public class AccountApi {
             IncomeType incomeType,
             Long startTime,
             Long endTime,
-            Long page,
             @Max(1000L) Long limit,
             @Max(60000L) Long recvWindow)
             throws ApiException {
         okhttp3.Call localVarCall =
                 getIncomeHistoryValidateBeforeCall(
-                        symbol, incomeType, startTime, endTime, page, limit, recvWindow);
+                        symbol, incomeType, startTime, endTime, limit, recvWindow);
         java.lang.reflect.Type localVarReturnType =
                 new TypeToken<GetIncomeHistoryResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);

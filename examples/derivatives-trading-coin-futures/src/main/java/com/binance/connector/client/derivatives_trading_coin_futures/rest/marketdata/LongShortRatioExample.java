@@ -39,7 +39,7 @@ public class LongShortRatioExample {
     public void longShortRatioExample() throws ApiException, IOException {
         String pair = "";
         Period period = Period.PERIOD_5m;
-        ContractType contractType = ContractType.PERPETUAL;
+        ContractType contractType = ContractType.ALL;
         Long limit = 30L;
         Long startTime = 1623319461670L;
         Long endTime = 1641782889000L;

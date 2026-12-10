@@ -34,7 +34,7 @@ public class ModifyOrderExample {
      *
      * <p>Order modify function, currently only LIMIT order modification is supported, modified
      * orders will be reordered in the match queue Weight: 1 on 10s order rate
-     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 1 on IP rate
+     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 0 on IP rate
      * limit(x-mbx-used-weight-1m) Security Type: TRADE Notes: - Either &#x60;orderId&#x60; or
      * &#x60;origClientOrderId&#x60; must be sent, and the &#x60;orderId&#x60; will prevail if both
      * are sent. - Both &#x60;quantity&#x60; and &#x60;price&#x60; must be sent. - When the new
@@ -68,7 +68,7 @@ public class ModifyOrderExample {
      *
      * <p>Order modify function, currently only LIMIT order modification is supported, modified
      * orders will be reordered in the match queue Weight: 1 on 10s order rate
-     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 1 on IP rate
+     * limit(X-MBX-ORDER-COUNT-10S); 1 on 1min order rate limit(X-MBX-ORDER-COUNT-1M); 0 on IP rate
      * limit(x-mbx-used-weight-1m) Security Type: TRADE Notes: - Either &#x60;orderId&#x60; or
      * &#x60;origClientOrderId&#x60; must be sent, and the &#x60;orderId&#x60; will prevail if both
      * are sent. - Both &#x60;quantity&#x60; and &#x60;price&#x60; must be sent. - When the new

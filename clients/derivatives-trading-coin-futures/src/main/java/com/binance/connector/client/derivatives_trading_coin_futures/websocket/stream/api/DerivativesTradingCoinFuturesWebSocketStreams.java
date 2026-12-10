@@ -58,7 +58,7 @@ import java.util.UUID;
 public class DerivativesTradingCoinFuturesWebSocketStreams {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-coin-futures/9.0.1 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-coin-futures/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final StreamConnectionInterface connection;
@@ -94,9 +94,20 @@ public class DerivativesTradingCoinFuturesWebSocketStreams {
         return defaultApi.aggregateTradeStreams(aggregateTradeStreamsRequest);
     }
 
+    public StreamBlockingQueueWrapper<AllBookTickersStreamResponse> allBookTickersStream()
+            throws ApiException {
+        return defaultApi.allBookTickersStream(new AllBookTickersStreamRequest());
+    }
+
     public StreamBlockingQueueWrapper<AllBookTickersStreamResponse> allBookTickersStream(
             AllBookTickersStreamRequest allBookTickersStreamRequest) throws ApiException {
         return defaultApi.allBookTickersStream(allBookTickersStreamRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AllMarketLiquidationOrderStreamsResponse>
+            allMarketLiquidationOrderStreams() throws ApiException {
+        return defaultApi.allMarketLiquidationOrderStreams(
+                new AllMarketLiquidationOrderStreamsRequest());
     }
 
     public StreamBlockingQueueWrapper<AllMarketLiquidationOrderStreamsResponse>
@@ -107,10 +118,20 @@ public class DerivativesTradingCoinFuturesWebSocketStreams {
     }
 
     public StreamBlockingQueueWrapper<AllMarketMiniTickersStreamResponse>
+            allMarketMiniTickersStream() throws ApiException {
+        return defaultApi.allMarketMiniTickersStream(new AllMarketMiniTickersStreamRequest());
+    }
+
+    public StreamBlockingQueueWrapper<AllMarketMiniTickersStreamResponse>
             allMarketMiniTickersStream(
                     AllMarketMiniTickersStreamRequest allMarketMiniTickersStreamRequest)
                     throws ApiException {
         return defaultApi.allMarketMiniTickersStream(allMarketMiniTickersStreamRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AllMarketTickersStreamsResponse> allMarketTickersStreams()
+            throws ApiException {
+        return defaultApi.allMarketTickersStreams(new AllMarketTickersStreamsRequest());
     }
 
     public StreamBlockingQueueWrapper<AllMarketTickersStreamsResponse> allMarketTickersStreams(
@@ -125,6 +146,11 @@ public class DerivativesTradingCoinFuturesWebSocketStreams {
                     throws ApiException {
         return defaultApi.continuousContractKlineCandlestickStreams(
                 continuousContractKlineCandlestickStreamsRequest);
+    }
+
+    public StreamBlockingQueueWrapper<ContractInfoStreamResponse> contractInfoStream()
+            throws ApiException {
+        return defaultApi.contractInfoStream(new ContractInfoStreamRequest());
     }
 
     public StreamBlockingQueueWrapper<ContractInfoStreamResponse> contractInfoStream(
