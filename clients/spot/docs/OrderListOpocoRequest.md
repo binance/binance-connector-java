@@ -48,6 +48,7 @@
 |**pendingBelowPegPriceType** | **PendingBelowPegPriceType** |  |  [optional] |
 |**pendingBelowPegOffsetType** | **PendingBelowPegOffsetType** |  |  [optional] |
 |**pendingBelowPegOffsetValue** | **Integer** |  |  [optional] |
+|**workingQuoteNotionalLimit** | **Double** | Quote notional limit for the working LIMIT order on the BUY side. See Quote Notional Limit. |  [optional] |
 |**recvWindow** | **Double** | The value cannot be greater than &#x60;60000&#x60;. Supports up to three decimal places of precision (e.g., 6000.346) so that microseconds may be specified. |  [optional] |
 
 

@@ -26,6 +26,7 @@ import com.google.gson.stream.JsonWriter;
 import jakarta.validation.constraints.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
@@ -33,12 +34,11 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
+import org.openapitools.jackson.nullable.JsonNullable;
 
-/** ReferencePriceResponse1Result */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
-public class ReferencePriceResponse1Result extends BaseDTO {
+/** ReferencePriceResponseResult */
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
+public class ReferencePriceResponseResult extends BaseDTO {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
     @SerializedName(SERIALIZED_NAME_SYMBOL)
@@ -69,9 +69,9 @@ public class ReferencePriceResponse1Result extends BaseDTO {
     @jakarta.annotation.Nullable
     private String msg;
 
-    public ReferencePriceResponse1Result() {}
+    public ReferencePriceResponseResult() {}
 
-    public ReferencePriceResponse1Result symbol(@jakarta.annotation.Nullable String symbol) {
+    public ReferencePriceResponseResult symbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
         return this;
     }
@@ -90,7 +90,7 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         this.symbol = symbol;
     }
 
-    public ReferencePriceResponse1Result referencePrice(
+    public ReferencePriceResponseResult referencePrice(
             @jakarta.annotation.Nullable String referencePrice) {
         this.referencePrice = referencePrice;
         return this;
@@ -110,7 +110,7 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         this.referencePrice = referencePrice;
     }
 
-    public ReferencePriceResponse1Result timestamp(@jakarta.annotation.Nullable String timestamp) {
+    public ReferencePriceResponseResult timestamp(@jakarta.annotation.Nullable String timestamp) {
         this.timestamp = timestamp;
         return this;
     }
@@ -129,7 +129,7 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         this.timestamp = timestamp;
     }
 
-    public ReferencePriceResponse1Result code(@jakarta.annotation.Nullable Long code) {
+    public ReferencePriceResponseResult code(@jakarta.annotation.Nullable Long code) {
         this.code = code;
         return this;
     }
@@ -148,7 +148,7 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         this.code = code;
     }
 
-    public ReferencePriceResponse1Result msg(@jakarta.annotation.Nullable String msg) {
+    public ReferencePriceResponseResult msg(@jakarta.annotation.Nullable String msg) {
         this.msg = msg;
         return this;
     }
@@ -175,13 +175,22 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        ReferencePriceResponse1Result referencePriceResponse1Result =
-                (ReferencePriceResponse1Result) o;
-        return Objects.equals(this.symbol, referencePriceResponse1Result.symbol)
-                && Objects.equals(this.referencePrice, referencePriceResponse1Result.referencePrice)
-                && Objects.equals(this.timestamp, referencePriceResponse1Result.timestamp)
-                && Objects.equals(this.code, referencePriceResponse1Result.code)
-                && Objects.equals(this.msg, referencePriceResponse1Result.msg);
+        ReferencePriceResponseResult referencePriceResponseResult =
+                (ReferencePriceResponseResult) o;
+        return Objects.equals(this.symbol, referencePriceResponseResult.symbol)
+                && Objects.equals(this.referencePrice, referencePriceResponseResult.referencePrice)
+                && Objects.equals(this.timestamp, referencePriceResponseResult.timestamp)
+                && Objects.equals(this.code, referencePriceResponseResult.code)
+                && Objects.equals(this.msg, referencePriceResponseResult.msg);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -189,10 +198,17 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         return Objects.hash(symbol, referencePrice, timestamp, code, msg);
     }
 
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("class ReferencePriceResponse1Result {\n");
+        sb.append("class ReferencePriceResponseResult {\n");
         sb.append("		symbol: ").append(toIndentedString(symbol)).append("\n");
         sb.append("		referencePrice: ").append(toIndentedString(referencePrice)).append("\n");
         sb.append("		timestamp: ").append(toIndentedString(timestamp)).append("\n");
@@ -303,28 +319,28 @@ public class ReferencePriceResponse1Result extends BaseDTO {
      *
      * @param jsonElement JSON Element
      * @throws IOException if the JSON Element is invalid with respect to
-     *     ReferencePriceResponse1Result
+     *     ReferencePriceResponseResult
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         if (jsonElement == null) {
-            if (!ReferencePriceResponse1Result.openapiRequiredFields
+            if (!ReferencePriceResponseResult.openapiRequiredFields
                     .isEmpty()) { // has required fields but JSON element is null
                 throw new IllegalArgumentException(
                         String.format(
-                                "The required field(s) %s in ReferencePriceResponse1Result is not"
+                                "The required field(s) %s in ReferencePriceResponseResult is not"
                                         + " found in the empty JSON string",
-                                ReferencePriceResponse1Result.openapiRequiredFields.toString()));
+                                ReferencePriceResponseResult.openapiRequiredFields.toString()));
             }
         }
 
         Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
         // check to see if the JSON string contains additional fields
         for (Map.Entry<String, JsonElement> entry : entries) {
-            if (!ReferencePriceResponse1Result.openapiFields.contains(entry.getKey())) {
+            if (!ReferencePriceResponseResult.openapiFields.contains(entry.getKey())) {
                 throw new IllegalArgumentException(
                         String.format(
                                 "The field `%s` in the JSON string is not defined in the"
-                                        + " `ReferencePriceResponse1Result` properties. JSON: %s",
+                                        + " `ReferencePriceResponseResult` properties. JSON: %s",
                                 entry.getKey(), jsonElement.toString()));
             }
         }
@@ -367,27 +383,26 @@ public class ReferencePriceResponse1Result extends BaseDTO {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!ReferencePriceResponse1Result.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'ReferencePriceResponse1Result' and its
+            if (!ReferencePriceResponseResult.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'ReferencePriceResponseResult' and its
                 // subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<ReferencePriceResponse1Result> thisAdapter =
+            final TypeAdapter<ReferencePriceResponseResult> thisAdapter =
                     gson.getDelegateAdapter(
-                            this, TypeToken.get(ReferencePriceResponse1Result.class));
+                            this, TypeToken.get(ReferencePriceResponseResult.class));
 
             return (TypeAdapter<T>)
-                    new TypeAdapter<ReferencePriceResponse1Result>() {
+                    new TypeAdapter<ReferencePriceResponseResult>() {
                         @Override
-                        public void write(JsonWriter out, ReferencePriceResponse1Result value)
+                        public void write(JsonWriter out, ReferencePriceResponseResult value)
                                 throws IOException {
                             JsonElement obj = thisAdapter.toJsonTree(value).getAsJsonObject();
                             elementAdapter.write(out, obj);
                         }
 
                         @Override
-                        public ReferencePriceResponse1Result read(JsonReader in)
-                                throws IOException {
+                        public ReferencePriceResponseResult read(JsonReader in) throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             // validateJsonElement(jsonElement);
                             return thisAdapter.fromJsonTree(jsonElement);
@@ -397,19 +412,19 @@ public class ReferencePriceResponse1Result extends BaseDTO {
     }
 
     /**
-     * Create an instance of ReferencePriceResponse1Result given an JSON string
+     * Create an instance of ReferencePriceResponseResult given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of ReferencePriceResponse1Result
+     * @return An instance of ReferencePriceResponseResult
      * @throws IOException if the JSON string is invalid with respect to
-     *     ReferencePriceResponse1Result
+     *     ReferencePriceResponseResult
      */
-    public static ReferencePriceResponse1Result fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, ReferencePriceResponse1Result.class);
+    public static ReferencePriceResponseResult fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, ReferencePriceResponseResult.class);
     }
 
     /**
-     * Convert an instance of ReferencePriceResponse1Result to an JSON string
+     * Convert an instance of ReferencePriceResponseResult to an JSON string
      *
      * @return JSON string
      */

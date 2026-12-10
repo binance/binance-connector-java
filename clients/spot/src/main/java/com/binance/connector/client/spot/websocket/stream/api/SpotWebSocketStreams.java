@@ -50,7 +50,7 @@ import java.util.UUID;
 public class SpotWebSocketStreams {
     private static final String USER_AGENT =
             String.format(
-                    "binance-spot/11.0.2 (Java/%s; %s; %s)",
+                    "binance-spot/12.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final StreamConnectionInterface connection;
@@ -90,6 +90,10 @@ public class SpotWebSocketStreams {
                     AllMarketRollingWindowTickerRequest allMarketRollingWindowTickerRequest)
                     throws ApiException {
         return defaultApi.allMarketRollingWindowTicker(allMarketRollingWindowTickerRequest);
+    }
+
+    public StreamBlockingQueueWrapper<AllMiniTickerResponse> allMiniTicker() throws ApiException {
+        return defaultApi.allMiniTicker(new AllMiniTickerRequest());
     }
 
     public StreamBlockingQueueWrapper<AllMiniTickerResponse> allMiniTicker(

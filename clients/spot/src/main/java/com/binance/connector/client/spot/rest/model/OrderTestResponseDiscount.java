@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** Discount on standard commissions when paying in BNB. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderTestResponseDiscount {
     public static final String SERIALIZED_NAME_ENABLED_FOR_ACCOUNT = "enabledForAccount";
 

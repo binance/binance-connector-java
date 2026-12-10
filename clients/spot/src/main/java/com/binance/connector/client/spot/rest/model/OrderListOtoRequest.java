@@ -33,9 +33,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** OrderListOtoRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderListOtoRequest {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
@@ -217,6 +215,20 @@ public class OrderListOtoRequest {
     @SerializedName(SERIALIZED_NAME_PENDING_PEG_OFFSET_VALUE)
     @jakarta.annotation.Nullable
     private Integer pendingPegOffsetValue;
+
+    public static final String SERIALIZED_NAME_WORKING_QUOTE_NOTIONAL_LIMIT =
+            "workingQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_WORKING_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double workingQuoteNotionalLimit;
+
+    public static final String SERIALIZED_NAME_PENDING_QUOTE_NOTIONAL_LIMIT =
+            "pendingQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_PENDING_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double pendingQuoteNotionalLimit;
 
     public static final String SERIALIZED_NAME_RECV_WINDOW = "recvWindow";
 
@@ -864,6 +876,52 @@ public class OrderListOtoRequest {
         this.pendingPegOffsetValue = pendingPegOffsetValue;
     }
 
+    public OrderListOtoRequest workingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double workingQuoteNotionalLimit) {
+        this.workingQuoteNotionalLimit = workingQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the working order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return workingQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getWorkingQuoteNotionalLimit() {
+        return workingQuoteNotionalLimit;
+    }
+
+    public void setWorkingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double workingQuoteNotionalLimit) {
+        this.workingQuoteNotionalLimit = workingQuoteNotionalLimit;
+    }
+
+    public OrderListOtoRequest pendingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingQuoteNotionalLimit) {
+        this.pendingQuoteNotionalLimit = pendingQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the pending order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return pendingQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getPendingQuoteNotionalLimit() {
+        return pendingQuoteNotionalLimit;
+    }
+
+    public void setPendingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingQuoteNotionalLimit) {
+        this.pendingQuoteNotionalLimit = pendingQuoteNotionalLimit;
+    }
+
     public OrderListOtoRequest recvWindow(@jakarta.annotation.Nullable Double recvWindow) {
         this.recvWindow = recvWindow;
         return this;
@@ -932,6 +990,12 @@ public class OrderListOtoRequest {
                         this.pendingPegOffsetType, orderListOtoRequest.pendingPegOffsetType)
                 && Objects.equals(
                         this.pendingPegOffsetValue, orderListOtoRequest.pendingPegOffsetValue)
+                && Objects.equals(
+                        this.workingQuoteNotionalLimit,
+                        orderListOtoRequest.workingQuoteNotionalLimit)
+                && Objects.equals(
+                        this.pendingQuoteNotionalLimit,
+                        orderListOtoRequest.pendingQuoteNotionalLimit)
                 && Objects.equals(this.recvWindow, orderListOtoRequest.recvWindow);
     }
 
@@ -968,6 +1032,8 @@ public class OrderListOtoRequest {
                 pendingPegPriceType,
                 pendingPegOffsetType,
                 pendingPegOffsetValue,
+                workingQuoteNotionalLimit,
+                pendingQuoteNotionalLimit,
                 recvWindow);
     }
 
@@ -1032,6 +1098,12 @@ public class OrderListOtoRequest {
                 .append("\n");
         sb.append("		pendingPegOffsetValue: ")
                 .append(toIndentedString(pendingPegOffsetValue))
+                .append("\n");
+        sb.append("		workingQuoteNotionalLimit: ")
+                .append(toIndentedString(workingQuoteNotionalLimit))
+                .append("\n");
+        sb.append("		pendingQuoteNotionalLimit: ")
+                .append(toIndentedString(pendingQuoteNotionalLimit))
                 .append("\n");
         sb.append("		recvWindow: ").append(toIndentedString(recvWindow)).append("\n");
         sb.append("}");
@@ -1199,6 +1271,18 @@ public class OrderListOtoRequest {
         sb.append("pendingPegOffsetValue=")
                 .append(urlEncode(pendingPegOffsetValueValueAsString))
                 .append("");
+        Object workingQuoteNotionalLimitValue = getWorkingQuoteNotionalLimit();
+        String workingQuoteNotionalLimitValueAsString = "";
+        workingQuoteNotionalLimitValueAsString = workingQuoteNotionalLimitValue.toString();
+        sb.append("workingQuoteNotionalLimit=")
+                .append(urlEncode(workingQuoteNotionalLimitValueAsString))
+                .append("");
+        Object pendingQuoteNotionalLimitValue = getPendingQuoteNotionalLimit();
+        String pendingQuoteNotionalLimitValueAsString = "";
+        pendingQuoteNotionalLimitValueAsString = pendingQuoteNotionalLimitValue.toString();
+        sb.append("pendingQuoteNotionalLimit=")
+                .append(urlEncode(pendingQuoteNotionalLimitValueAsString))
+                .append("");
         Object recvWindowValue = getRecvWindow();
         String recvWindowValueAsString = "";
         recvWindowValueAsString = recvWindowValue.toString();
@@ -1261,6 +1345,8 @@ public class OrderListOtoRequest {
         openapiFields.add("pendingPegPriceType");
         openapiFields.add("pendingPegOffsetType");
         openapiFields.add("pendingPegOffsetValue");
+        openapiFields.add("workingQuoteNotionalLimit");
+        openapiFields.add("pendingQuoteNotionalLimit");
         openapiFields.add("recvWindow");
 
         // a set of required properties/fields (JSON key names)

@@ -38,9 +38,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** ExchangeInfoResponseSymbolsInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ExchangeInfoResponseSymbolsInner {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
@@ -158,6 +156,20 @@ public class ExchangeInfoResponseSymbolsInner {
     @SerializedName(SERIALIZED_NAME_PEG_INSTRUCTIONS_ALLOWED)
     @jakarta.annotation.Nullable
     private Boolean pegInstructionsAllowed;
+
+    public static final String SERIALIZED_NAME_MARKET_QUOTE_NOTIONAL_LIMIT_ALLOWED =
+            "marketQuoteNotionalLimitAllowed";
+
+    @SerializedName(SERIALIZED_NAME_MARKET_QUOTE_NOTIONAL_LIMIT_ALLOWED)
+    @jakarta.annotation.Nullable
+    private Boolean marketQuoteNotionalLimitAllowed;
+
+    public static final String SERIALIZED_NAME_LIMIT_QUOTE_NOTIONAL_LIMIT_ALLOWED =
+            "limitQuoteNotionalLimitAllowed";
+
+    @SerializedName(SERIALIZED_NAME_LIMIT_QUOTE_NOTIONAL_LIMIT_ALLOWED)
+    @jakarta.annotation.Nullable
+    private Boolean limitQuoteNotionalLimitAllowed;
 
     public static final String SERIALIZED_NAME_IS_SPOT_TRADING_ALLOWED = "isSpotTradingAllowed";
 
@@ -595,6 +607,48 @@ public class ExchangeInfoResponseSymbolsInner {
         this.pegInstructionsAllowed = pegInstructionsAllowed;
     }
 
+    public ExchangeInfoResponseSymbolsInner marketQuoteNotionalLimitAllowed(
+            @jakarta.annotation.Nullable Boolean marketQuoteNotionalLimitAllowed) {
+        this.marketQuoteNotionalLimitAllowed = marketQuoteNotionalLimitAllowed;
+        return this;
+    }
+
+    /**
+     * Get marketQuoteNotionalLimitAllowed
+     *
+     * @return marketQuoteNotionalLimitAllowed
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getMarketQuoteNotionalLimitAllowed() {
+        return marketQuoteNotionalLimitAllowed;
+    }
+
+    public void setMarketQuoteNotionalLimitAllowed(
+            @jakarta.annotation.Nullable Boolean marketQuoteNotionalLimitAllowed) {
+        this.marketQuoteNotionalLimitAllowed = marketQuoteNotionalLimitAllowed;
+    }
+
+    public ExchangeInfoResponseSymbolsInner limitQuoteNotionalLimitAllowed(
+            @jakarta.annotation.Nullable Boolean limitQuoteNotionalLimitAllowed) {
+        this.limitQuoteNotionalLimitAllowed = limitQuoteNotionalLimitAllowed;
+        return this;
+    }
+
+    /**
+     * Get limitQuoteNotionalLimitAllowed
+     *
+     * @return limitQuoteNotionalLimitAllowed
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getLimitQuoteNotionalLimitAllowed() {
+        return limitQuoteNotionalLimitAllowed;
+    }
+
+    public void setLimitQuoteNotionalLimitAllowed(
+            @jakarta.annotation.Nullable Boolean limitQuoteNotionalLimitAllowed) {
+        this.limitQuoteNotionalLimitAllowed = limitQuoteNotionalLimitAllowed;
+    }
+
     public ExchangeInfoResponseSymbolsInner isSpotTradingAllowed(
             @jakarta.annotation.Nullable Boolean isSpotTradingAllowed) {
         this.isSpotTradingAllowed = isSpotTradingAllowed;
@@ -823,6 +877,12 @@ public class ExchangeInfoResponseSymbolsInner {
                         this.pegInstructionsAllowed,
                         exchangeInfoResponseSymbolsInner.pegInstructionsAllowed)
                 && Objects.equals(
+                        this.marketQuoteNotionalLimitAllowed,
+                        exchangeInfoResponseSymbolsInner.marketQuoteNotionalLimitAllowed)
+                && Objects.equals(
+                        this.limitQuoteNotionalLimitAllowed,
+                        exchangeInfoResponseSymbolsInner.limitQuoteNotionalLimitAllowed)
+                && Objects.equals(
                         this.isSpotTradingAllowed,
                         exchangeInfoResponseSymbolsInner.isSpotTradingAllowed)
                 && Objects.equals(
@@ -862,6 +922,8 @@ public class ExchangeInfoResponseSymbolsInner {
                 cancelReplaceAllowed,
                 amendAllowed,
                 pegInstructionsAllowed,
+                marketQuoteNotionalLimitAllowed,
+                limitQuoteNotionalLimitAllowed,
                 isSpotTradingAllowed,
                 isMarginTradingAllowed,
                 filters,
@@ -907,6 +969,12 @@ public class ExchangeInfoResponseSymbolsInner {
         sb.append("		amendAllowed: ").append(toIndentedString(amendAllowed)).append("\n");
         sb.append("		pegInstructionsAllowed: ")
                 .append(toIndentedString(pegInstructionsAllowed))
+                .append("\n");
+        sb.append("		marketQuoteNotionalLimitAllowed: ")
+                .append(toIndentedString(marketQuoteNotionalLimitAllowed))
+                .append("\n");
+        sb.append("		limitQuoteNotionalLimitAllowed: ")
+                .append(toIndentedString(limitQuoteNotionalLimitAllowed))
                 .append("\n");
         sb.append("		isSpotTradingAllowed: ")
                 .append(toIndentedString(isSpotTradingAllowed))
@@ -1025,6 +1093,20 @@ public class ExchangeInfoResponseSymbolsInner {
         sb.append("pegInstructionsAllowed=")
                 .append(urlEncode(pegInstructionsAllowedValueAsString))
                 .append("");
+        Object marketQuoteNotionalLimitAllowedValue = getMarketQuoteNotionalLimitAllowed();
+        String marketQuoteNotionalLimitAllowedValueAsString = "";
+        marketQuoteNotionalLimitAllowedValueAsString =
+                marketQuoteNotionalLimitAllowedValue.toString();
+        sb.append("marketQuoteNotionalLimitAllowed=")
+                .append(urlEncode(marketQuoteNotionalLimitAllowedValueAsString))
+                .append("");
+        Object limitQuoteNotionalLimitAllowedValue = getLimitQuoteNotionalLimitAllowed();
+        String limitQuoteNotionalLimitAllowedValueAsString = "";
+        limitQuoteNotionalLimitAllowedValueAsString =
+                limitQuoteNotionalLimitAllowedValue.toString();
+        sb.append("limitQuoteNotionalLimitAllowed=")
+                .append(urlEncode(limitQuoteNotionalLimitAllowedValueAsString))
+                .append("");
         Object isSpotTradingAllowedValue = getIsSpotTradingAllowed();
         String isSpotTradingAllowedValueAsString = "";
         isSpotTradingAllowedValueAsString = isSpotTradingAllowedValue.toString();
@@ -1121,6 +1203,8 @@ public class ExchangeInfoResponseSymbolsInner {
         openapiFields.add("cancelReplaceAllowed");
         openapiFields.add("amendAllowed");
         openapiFields.add("pegInstructionsAllowed");
+        openapiFields.add("marketQuoteNotionalLimitAllowed");
+        openapiFields.add("limitQuoteNotionalLimitAllowed");
         openapiFields.add("isSpotTradingAllowed");
         openapiFields.add("isMarginTradingAllowed");
         openapiFields.add("filters");

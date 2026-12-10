@@ -71,7 +71,7 @@ public class TradeApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-spot/11.0.2 (Java/%s; %s; %s)",
+                    "binance-spot/12.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = true;
 
@@ -821,6 +821,13 @@ public class TradeApi {
             localVarFormParams.put("pegOffsetType", newOrderRequest.getPegOffsetType());
         }
 
+        if (newOrderRequest.getQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "quoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(newOrderRequest.getQuoteNotionalLimit()));
+        }
+
         if (newOrderRequest.getRecvWindow() != null) {
             localVarFormParams.put(
                     "recvWindow",
@@ -1297,6 +1304,13 @@ public class TradeApi {
             localVarFormParams.put("pegOffsetType", orderCancelReplaceRequest.getPegOffsetType());
         }
 
+        if (orderCancelReplaceRequest.getQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "quoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderCancelReplaceRequest.getQuoteNotionalLimit()));
+        }
+
         if (orderCancelReplaceRequest.getRecvWindow() != null) {
             localVarFormParams.put(
                     "recvWindow",
@@ -1576,7 +1590,10 @@ public class TradeApi {
         }
 
         if (orderListOcoRequest.getAboveIcebergQty() != null) {
-            localVarFormParams.put("aboveIcebergQty", orderListOcoRequest.getAboveIcebergQty());
+            localVarFormParams.put(
+                    "aboveIcebergQty",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOcoRequest.getAboveIcebergQty()));
         }
 
         if (orderListOcoRequest.getAbovePrice() != null) {
@@ -1633,7 +1650,10 @@ public class TradeApi {
         }
 
         if (orderListOcoRequest.getBelowIcebergQty() != null) {
-            localVarFormParams.put("belowIcebergQty", orderListOcoRequest.getBelowIcebergQty());
+            localVarFormParams.put(
+                    "belowIcebergQty",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOcoRequest.getBelowIcebergQty()));
         }
 
         if (orderListOcoRequest.getBelowPrice() != null) {
@@ -1687,6 +1707,20 @@ public class TradeApi {
         if (orderListOcoRequest.getSelfTradePreventionMode() != null) {
             localVarFormParams.put(
                     "selfTradePreventionMode", orderListOcoRequest.getSelfTradePreventionMode());
+        }
+
+        if (orderListOcoRequest.getAboveQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "aboveQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOcoRequest.getAboveQuoteNotionalLimit()));
+        }
+
+        if (orderListOcoRequest.getBelowQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "belowQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOcoRequest.getBelowQuoteNotionalLimit()));
         }
 
         if (orderListOcoRequest.getRecvWindow() != null) {
@@ -1988,6 +2022,13 @@ public class TradeApi {
                     "pendingPegOffsetValue", orderListOpoRequest.getPendingPegOffsetValue());
         }
 
+        if (orderListOpoRequest.getWorkingQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "workingQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOpoRequest.getWorkingQuoteNotionalLimit()));
+        }
+
         if (orderListOpoRequest.getRecvWindow() != null) {
             localVarFormParams.put(
                     "recvWindow",
@@ -2056,11 +2097,12 @@ public class TradeApi {
     }
 
     /**
-     * New Order List - OPO (TRADE) Place an OPO. - OPOs add 2 orders to the
-     * &#x60;EXCHANGE_MAX_NUM_ORDERS&#x60;&#x60; filter and &#x60;MAX_NUM_ORDERS&#x60;&#x60; filter.
-     * Weight(IP): 1 Unfilled Order Count: 2 Security Type: TRADE Notes: **Data Source:** Matching
-     * Engine Response Notes: **Note:** The payload above does not show all fields that can appear.
-     * Please refer to Conditional fields in Order Responses.
+     * New Order List - OPO (TRADE) Place an OPO. - The working order must be &#x60;LIMIT&#x60; or
+     * &#x60;LIMIT_MAKER&#x60;. - OPOs add 2 orders to the &#x60;EXCHANGE_MAX_NUM_ORDERS&#x60;
+     * filter and &#x60;MAX_NUM_ORDERS&#x60; filter. Weight(IP): 1 Unfilled Order Count: 2 Security
+     * Type: TRADE Notes: **Data Source:** Matching Engine Response Notes: **Note:** The payload
+     * above does not show all fields that can appear. Please refer to Conditional fields in Order
+     * Responses.
      *
      * @param orderListOpoRequest (required)
      * @return ApiResponse&lt;OrderListOpoResponse&gt;
@@ -2358,6 +2400,13 @@ public class TradeApi {
                     orderListOpocoRequest.getPendingBelowPegOffsetValue());
         }
 
+        if (orderListOpocoRequest.getWorkingQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "workingQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOpocoRequest.getWorkingQuoteNotionalLimit()));
+        }
+
         if (orderListOpocoRequest.getRecvWindow() != null) {
             localVarFormParams.put(
                     "recvWindow",
@@ -2427,10 +2476,10 @@ public class TradeApi {
     }
 
     /**
-     * New Order List - OPOCO (TRADE) Place an OPOCO. Weight(IP): 1 Unfilled Order Count: 3 Security
-     * Type: TRADE Notes: **Data Source:** Matching Engine Response Notes: **Note:** The payload
-     * above does not show all fields that can appear. Please refer to Conditional fields in Order
-     * Responses.
+     * New Order List - OPOCO (TRADE) Place an OPOCO. - The working order must be &#x60;LIMIT&#x60;
+     * or &#x60;LIMIT_MAKER&#x60;. Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes:
+     * **Data Source:** Matching Engine Response Notes: **Note:** The payload above does not show
+     * all fields that can appear. Please refer to Conditional fields in Order Responses.
      *
      * @param orderListOpocoRequest (required)
      * @return ApiResponse&lt;OrderListOpocoResponse&gt;
@@ -2651,6 +2700,20 @@ public class TradeApi {
         if (orderListOtoRequest.getPendingPegOffsetValue() != null) {
             localVarFormParams.put(
                     "pendingPegOffsetValue", orderListOtoRequest.getPendingPegOffsetValue());
+        }
+
+        if (orderListOtoRequest.getWorkingQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "workingQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOtoRequest.getWorkingQuoteNotionalLimit()));
+        }
+
+        if (orderListOtoRequest.getPendingQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "pendingQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOtoRequest.getPendingQuoteNotionalLimit()));
         }
 
         if (orderListOtoRequest.getRecvWindow() != null) {
@@ -3049,6 +3112,27 @@ public class TradeApi {
             localVarFormParams.put(
                     "pendingBelowPegOffsetValue",
                     orderListOtocoRequest.getPendingBelowPegOffsetValue());
+        }
+
+        if (orderListOtocoRequest.getWorkingQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "workingQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOtocoRequest.getWorkingQuoteNotionalLimit()));
+        }
+
+        if (orderListOtocoRequest.getPendingAboveQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "pendingAboveQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOtocoRequest.getPendingAboveQuoteNotionalLimit()));
+        }
+
+        if (orderListOtocoRequest.getPendingBelowQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "pendingBelowQuoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderListOtocoRequest.getPendingBelowQuoteNotionalLimit()));
         }
 
         if (orderListOtocoRequest.getRecvWindow() != null) {
@@ -3535,6 +3619,13 @@ public class TradeApi {
 
         if (orderTestRequest.getPegOffsetType() != null) {
             localVarFormParams.put("pegOffsetType", orderTestRequest.getPegOffsetType());
+        }
+
+        if (orderTestRequest.getQuoteNotionalLimit() != null) {
+            localVarFormParams.put(
+                    "quoteNotionalLimit",
+                    DecimalFormatter.getFormatter()
+                            .format(orderTestRequest.getQuoteNotionalLimit()));
         }
 
         if (orderTestRequest.getRecvWindow() != null) {

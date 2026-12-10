@@ -108,7 +108,9 @@ import com.binance.connector.client.spot.websocket.api.model.TradesRecentRespons
 import com.binance.connector.client.spot.websocket.api.model.UiKlinesRequest;
 import com.binance.connector.client.spot.websocket.api.model.UiKlinesResponse;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamEventsResponse;
+import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeResponse;
+import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeSignatureRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeSignatureResponse;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeResponse;
@@ -119,7 +121,7 @@ import java.util.concurrent.CompletableFuture;
 public class SpotWebSocketApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-spot/11.0.2 (Java/%s; %s; %s)",
+                    "binance-spot/12.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private final ConnectionInterface connection;
@@ -174,14 +176,27 @@ public class SpotWebSocketApi {
         return accountApi.accountCommission(accountCommissionRequest);
     }
 
+    public CompletableFuture<AccountRateLimitsOrdersResponse> accountRateLimitsOrders()
+            throws ApiException {
+        return accountApi.accountRateLimitsOrders(new AccountRateLimitsOrdersRequest());
+    }
+
     public CompletableFuture<AccountRateLimitsOrdersResponse> accountRateLimitsOrders(
             AccountRateLimitsOrdersRequest accountRateLimitsOrdersRequest) throws ApiException {
         return accountApi.accountRateLimitsOrders(accountRateLimitsOrdersRequest);
     }
 
+    public CompletableFuture<AccountStatusResponse> accountStatus() throws ApiException {
+        return accountApi.accountStatus(new AccountStatusRequest());
+    }
+
     public CompletableFuture<AccountStatusResponse> accountStatus(
             AccountStatusRequest accountStatusRequest) throws ApiException {
         return accountApi.accountStatus(accountStatusRequest);
+    }
+
+    public CompletableFuture<AllOrderListsResponse> allOrderLists() throws ApiException {
+        return accountApi.allOrderLists(new AllOrderListsRequest());
     }
 
     public CompletableFuture<AllOrderListsResponse> allOrderLists(
@@ -214,9 +229,18 @@ public class SpotWebSocketApi {
         return accountApi.myTrades(myTradesRequest);
     }
 
+    public CompletableFuture<OpenOrderListsStatusResponse> openOrderListsStatus()
+            throws ApiException {
+        return accountApi.openOrderListsStatus(new OpenOrderListsStatusRequest());
+    }
+
     public CompletableFuture<OpenOrderListsStatusResponse> openOrderListsStatus(
             OpenOrderListsStatusRequest openOrderListsStatusRequest) throws ApiException {
         return accountApi.openOrderListsStatus(openOrderListsStatusRequest);
+    }
+
+    public CompletableFuture<OpenOrdersStatusResponse> openOrdersStatus() throws ApiException {
+        return accountApi.openOrdersStatus(new OpenOrdersStatusRequest());
     }
 
     public CompletableFuture<OpenOrdersStatusResponse> openOrdersStatus(
@@ -229,6 +253,10 @@ public class SpotWebSocketApi {
         return accountApi.orderAmendments(orderAmendmentsRequest);
     }
 
+    public CompletableFuture<OrderListStatusResponse> orderListStatus() throws ApiException {
+        return accountApi.orderListStatus(new OrderListStatusRequest());
+    }
+
     public CompletableFuture<OrderListStatusResponse> orderListStatus(
             OrderListStatusRequest orderListStatusRequest) throws ApiException {
         return accountApi.orderListStatus(orderListStatusRequest);
@@ -237,6 +265,10 @@ public class SpotWebSocketApi {
     public CompletableFuture<OrderStatusResponse> orderStatus(OrderStatusRequest orderStatusRequest)
             throws ApiException {
         return accountApi.orderStatus(orderStatusRequest);
+    }
+
+    public CompletableFuture<SessionLogonResponse> sessionLogon() throws ApiException {
+        return authApi.sessionLogon(new SessionLogonRequest());
     }
 
     public CompletableFuture<SessionLogonResponse> sessionLogon(
@@ -252,9 +284,17 @@ public class SpotWebSocketApi {
         return authApi.sessionStatus();
     }
 
+    public CompletableFuture<ExchangeInfoResponse> exchangeInfo() throws ApiException {
+        return generalApi.exchangeInfo(new ExchangeInfoRequest());
+    }
+
     public CompletableFuture<ExchangeInfoResponse> exchangeInfo(
             ExchangeInfoRequest exchangeInfoRequest) throws ApiException {
         return generalApi.exchangeInfo(exchangeInfoRequest);
+    }
+
+    public CompletableFuture<ExecutionRulesResponse> executionRules() throws ApiException {
+        return generalApi.executionRules(new ExecutionRulesRequest());
     }
 
     public CompletableFuture<ExecutionRulesResponse> executionRules(
@@ -299,9 +339,17 @@ public class SpotWebSocketApi {
         return marketApi.referencePriceCalculation(referencePriceCalculationRequest);
     }
 
+    public CompletableFuture<TickerResponse> ticker() throws ApiException {
+        return marketApi.ticker(new TickerRequest());
+    }
+
     public CompletableFuture<TickerResponse> ticker(TickerRequest tickerRequest)
             throws ApiException {
         return marketApi.ticker(tickerRequest);
+    }
+
+    public CompletableFuture<Ticker24hrResponse> ticker24hr() throws ApiException {
+        return marketApi.ticker24hr(new Ticker24hrRequest());
     }
 
     public CompletableFuture<Ticker24hrResponse> ticker24hr(Ticker24hrRequest ticker24hrRequest)
@@ -309,14 +357,26 @@ public class SpotWebSocketApi {
         return marketApi.ticker24hr(ticker24hrRequest);
     }
 
+    public CompletableFuture<TickerBookResponse> tickerBook() throws ApiException {
+        return marketApi.tickerBook(new TickerBookRequest());
+    }
+
     public CompletableFuture<TickerBookResponse> tickerBook(TickerBookRequest tickerBookRequest)
             throws ApiException {
         return marketApi.tickerBook(tickerBookRequest);
     }
 
+    public CompletableFuture<TickerPriceResponse> tickerPrice() throws ApiException {
+        return marketApi.tickerPrice(new TickerPriceRequest());
+    }
+
     public CompletableFuture<TickerPriceResponse> tickerPrice(TickerPriceRequest tickerPriceRequest)
             throws ApiException {
         return marketApi.tickerPrice(tickerPriceRequest);
+    }
+
+    public CompletableFuture<TickerTradingDayResponse> tickerTradingDay() throws ApiException {
+        return marketApi.tickerTradingDay(new TickerTradingDayRequest());
     }
 
     public CompletableFuture<TickerTradingDayResponse> tickerTradingDay(
@@ -426,12 +486,32 @@ public class SpotWebSocketApi {
 
     public StreamResponse<UserDataStreamSubscribeResponse, UserDataStreamEventsResponse>
             userDataStreamSubscribe() throws ApiException {
-        return userDataStreamApi.userDataStreamSubscribe();
+        return userDataStreamApi.userDataStreamSubscribe(new UserDataStreamSubscribeRequest());
+    }
+
+    public StreamResponse<UserDataStreamSubscribeResponse, UserDataStreamEventsResponse>
+            userDataStreamSubscribe(UserDataStreamSubscribeRequest userDataStreamSubscribeRequest)
+                    throws ApiException {
+        return userDataStreamApi.userDataStreamSubscribe(userDataStreamSubscribeRequest);
     }
 
     public StreamResponse<UserDataStreamSubscribeSignatureResponse, UserDataStreamEventsResponse>
             userDataStreamSubscribeSignature() throws ApiException {
-        return userDataStreamApi.userDataStreamSubscribeSignature();
+        return userDataStreamApi.userDataStreamSubscribeSignature(
+                new UserDataStreamSubscribeSignatureRequest());
+    }
+
+    public StreamResponse<UserDataStreamSubscribeSignatureResponse, UserDataStreamEventsResponse>
+            userDataStreamSubscribeSignature(
+                    UserDataStreamSubscribeSignatureRequest userDataStreamSubscribeSignatureRequest)
+                    throws ApiException {
+        return userDataStreamApi.userDataStreamSubscribeSignature(
+                userDataStreamSubscribeSignatureRequest);
+    }
+
+    public CompletableFuture<UserDataStreamUnsubscribeResponse> userDataStreamUnsubscribe()
+            throws ApiException {
+        return userDataStreamApi.userDataStreamUnsubscribe(new UserDataStreamUnsubscribeRequest());
     }
 
     public CompletableFuture<UserDataStreamUnsubscribeResponse> userDataStreamUnsubscribe(

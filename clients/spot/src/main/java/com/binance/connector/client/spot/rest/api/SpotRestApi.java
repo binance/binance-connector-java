@@ -749,11 +749,11 @@ public class SpotRestApi {
 
     /**
      * Order book Order book Weight: Adjusted based on the limit: |Limit|Request Weight
-     * ------|------- 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 Security Type: NONE Notes:
-     * **Data Source:** Memory
+     * ------|------- 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 5001-7500| 500 Security Type:
+     * NONE Notes: **Data Source:** Memory
      *
      * @param symbol (required)
-     * @param limit If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param limit If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status
      *     mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      * @return ApiResponse&lt;DepthResponse&gt;
@@ -931,7 +931,7 @@ public class SpotRestApi {
      *
      * @param symbol (required)
      * @param symbolStatus Supported values: &#x60;TRADING&#x60;, &#x60;HALT&#x60;,
-     *     &#x60;BREAK&#x60; (optional)
+     *     &#x60;BREAK&#x60;, &#x60;CANCEL_ONLY&#x60; (optional)
      * @return ApiResponse&lt;ReferencePriceCalculationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -1594,11 +1594,12 @@ public class SpotRestApi {
     }
 
     /**
-     * New Order List - OPO (TRADE) Place an OPO. - OPOs add 2 orders to the
-     * &#x60;EXCHANGE_MAX_NUM_ORDERS&#x60;&#x60; filter and &#x60;MAX_NUM_ORDERS&#x60;&#x60; filter.
-     * Weight(IP): 1 Unfilled Order Count: 2 Security Type: TRADE Notes: **Data Source:** Matching
-     * Engine Response Notes: **Note:** The payload above does not show all fields that can appear.
-     * Please refer to Conditional fields in Order Responses.
+     * New Order List - OPO (TRADE) Place an OPO. - The working order must be &#x60;LIMIT&#x60; or
+     * &#x60;LIMIT_MAKER&#x60;. - OPOs add 2 orders to the &#x60;EXCHANGE_MAX_NUM_ORDERS&#x60;
+     * filter and &#x60;MAX_NUM_ORDERS&#x60; filter. Weight(IP): 1 Unfilled Order Count: 2 Security
+     * Type: TRADE Notes: **Data Source:** Matching Engine Response Notes: **Note:** The payload
+     * above does not show all fields that can appear. Please refer to Conditional fields in Order
+     * Responses.
      *
      * @param orderListOpoRequest (required)
      * @return ApiResponse&lt;OrderListOpoResponse&gt;
@@ -1621,10 +1622,10 @@ public class SpotRestApi {
     }
 
     /**
-     * New Order List - OPOCO (TRADE) Place an OPOCO. Weight(IP): 1 Unfilled Order Count: 3 Security
-     * Type: TRADE Notes: **Data Source:** Matching Engine Response Notes: **Note:** The payload
-     * above does not show all fields that can appear. Please refer to Conditional fields in Order
-     * Responses.
+     * New Order List - OPOCO (TRADE) Place an OPOCO. - The working order must be &#x60;LIMIT&#x60;
+     * or &#x60;LIMIT_MAKER&#x60;. Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes:
+     * **Data Source:** Matching Engine Response Notes: **Note:** The payload above does not show
+     * all fields that can appear. Please refer to Conditional fields in Order Responses.
      *
      * @param orderListOpocoRequest (required)
      * @return ApiResponse&lt;OrderListOpocoResponse&gt;

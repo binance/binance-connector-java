@@ -33,9 +33,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** Filter symbols by permissions */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class Permissions extends ArrayList<String> {
     public Permissions() {}
 

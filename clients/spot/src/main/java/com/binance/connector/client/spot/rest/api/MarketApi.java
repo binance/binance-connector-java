@@ -62,7 +62,7 @@ public class MarketApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-spot/11.0.2 (Java/%s; %s; %s)",
+                    "binance-spot/12.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = true;
 
@@ -408,7 +408,7 @@ public class MarketApi {
      * Build call for depth
      *
      * @param symbol (required)
-     * @param limit If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param limit If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status
      *     mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      * @return Call to execute
@@ -527,11 +527,11 @@ public class MarketApi {
 
     /**
      * Order book Order book Weight: Adjusted based on the limit: |Limit|Request Weight
-     * ------|------- 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 Security Type: NONE Notes:
-     * **Data Source:** Memory
+     * ------|------- 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 5001-7500| 500 Security Type:
+     * NONE Notes: **Data Source:** Memory
      *
      * @param symbol (required)
-     * @param limit If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param limit If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status
      *     mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      * @return ApiResponse&lt;DepthResponse&gt;
@@ -549,7 +549,7 @@ public class MarketApi {
      *     book Documentation</a>
      */
     public ApiResponse<DepthResponse> depth(
-            @NotNull String symbol, @Max(5000) Integer limit, SymbolStatus symbolStatus)
+            @NotNull String symbol, @Max(7500) Integer limit, SymbolStatus symbolStatus)
             throws ApiException {
         okhttp3.Call localVarCall = depthValidateBeforeCall(symbol, limit, symbolStatus);
         java.lang.reflect.Type localVarReturnType = new TypeToken<DepthResponse>() {}.getType();
@@ -764,7 +764,6 @@ public class MarketApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
-        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -1336,7 +1335,7 @@ public class MarketApi {
      *
      * @param symbol (required)
      * @param symbolStatus Supported values: &#x60;TRADING&#x60;, &#x60;HALT&#x60;,
-     *     &#x60;BREAK&#x60; (optional)
+     *     &#x60;BREAK&#x60;, &#x60;CANCEL_ONLY&#x60; (optional)
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
@@ -1454,7 +1453,7 @@ public class MarketApi {
      *
      * @param symbol (required)
      * @param symbolStatus Supported values: &#x60;TRADING&#x60;, &#x60;HALT&#x60;,
-     *     &#x60;BREAK&#x60; (optional)
+     *     &#x60;BREAK&#x60;, &#x60;CANCEL_ONLY&#x60; (optional)
      * @return ApiResponse&lt;ReferencePriceCalculationResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body

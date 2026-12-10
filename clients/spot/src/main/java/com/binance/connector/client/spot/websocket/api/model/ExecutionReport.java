@@ -37,9 +37,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** ExecutionReport */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ExecutionReport extends BaseDTO {
     public static final String SERIALIZED_NAME_E = "E";
 
@@ -316,6 +314,18 @@ public class ExecutionReport extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_P_Y)
     @jakarta.annotation.Nullable
     private String pY;
+
+    public static final String SERIALIZED_NAME_QQ = "Qq";
+
+    @SerializedName(SERIALIZED_NAME_QQ)
+    @jakarta.annotation.Nullable
+    private String qq;
+
+    public static final String SERIALIZED_NAME_E_V = "eV";
+
+    @SerializedName(SERIALIZED_NAME_E_V)
+    @jakarta.annotation.Nullable
+    private String eV;
 
     public static final String SERIALIZED_NAME_B_LOWER_CASE = "b";
 
@@ -1247,6 +1257,46 @@ public class ExecutionReport extends BaseDTO {
         this.pY = pY;
     }
 
+    public ExecutionReport qq(@jakarta.annotation.Nullable String qq) {
+        this.qq = qq;
+        return this;
+    }
+
+    /**
+     * Quote Notional Limit. Appears only if the order was placed with a quote notional limit.
+     *
+     * @return qq
+     */
+    @jakarta.annotation.Nullable
+    public String getQq() {
+        return qq;
+    }
+
+    public void setQq(@jakarta.annotation.Nullable String qq) {
+        this.qq = qq;
+    }
+
+    public ExecutionReport eV(@jakarta.annotation.Nullable String eV) {
+        this.eV = eV;
+        return this;
+    }
+
+    /**
+     * Effective Self Trade Prevention Mode. Appears on prevented-match reports when the applied STP
+     * mode differs from the order&#39;s &#x60;selfTradePreventionMode&#x60;. Values:
+     * &#x60;EXPIRE_MAKER&#x60;, &#x60;EXPIRE_BOTH&#x60;, &#x60;DECREMENT&#x60;.
+     *
+     * @return eV
+     */
+    @jakarta.annotation.Nullable
+    public String geteV() {
+        return eV;
+    }
+
+    public void seteV(@jakarta.annotation.Nullable String eV) {
+        this.eV = eV;
+    }
+
     public ExecutionReport bLowerCase(@jakarta.annotation.Nullable String bLowerCase) {
         this.bLowerCase = bLowerCase;
         return this;
@@ -1473,6 +1523,8 @@ public class ExecutionReport extends BaseDTO {
                 && Objects.equals(this.pl, executionReport.pl)
                 && Objects.equals(this.pL, executionReport.pL)
                 && Objects.equals(this.pY, executionReport.pY)
+                && Objects.equals(this.qq, executionReport.qq)
+                && Objects.equals(this.eV, executionReport.eV)
                 && Objects.equals(this.bLowerCase, executionReport.bLowerCase)
                 && Objects.equals(this.aLowerCase, executionReport.aLowerCase)
                 && Objects.equals(this.kLowerCase, executionReport.kLowerCase)
@@ -1542,6 +1594,8 @@ public class ExecutionReport extends BaseDTO {
                 pl,
                 pL,
                 pY,
+                qq,
+                eV,
                 bLowerCase,
                 aLowerCase,
                 kLowerCase,
@@ -1610,6 +1664,8 @@ public class ExecutionReport extends BaseDTO {
         sb.append("		pl: ").append(toIndentedString(pl)).append("\n");
         sb.append("		pL: ").append(toIndentedString(pL)).append("\n");
         sb.append("		pY: ").append(toIndentedString(pY)).append("\n");
+        sb.append("		qq: ").append(toIndentedString(qq)).append("\n");
+        sb.append("		eV: ").append(toIndentedString(eV)).append("\n");
         sb.append("		bLowerCase: ").append(toIndentedString(bLowerCase)).append("\n");
         sb.append("		aLowerCase: ").append(toIndentedString(aLowerCase)).append("\n");
         sb.append("		kLowerCase: ").append(toIndentedString(kLowerCase)).append("\n");
@@ -1857,6 +1913,16 @@ public class ExecutionReport extends BaseDTO {
             String pYValueAsString = pYValue.toString();
             valMap.put("pY", pYValueAsString);
         }
+        String qqValue = getQq();
+        if (qqValue != null) {
+            String qqValueAsString = qqValue.toString();
+            valMap.put("qq", qqValueAsString);
+        }
+        String eVValue = geteV();
+        if (eVValue != null) {
+            String eVValueAsString = eVValue.toString();
+            valMap.put("eV", eVValueAsString);
+        }
         String bLowerCaseValue = getbLowerCase();
         if (bLowerCaseValue != null) {
             String bLowerCaseValueAsString = bLowerCaseValue.toString();
@@ -2097,6 +2163,14 @@ public class ExecutionReport extends BaseDTO {
         if (pYValue != null) {
             valMap.put("pY", pYValue);
         }
+        Object qqValue = getQq();
+        if (qqValue != null) {
+            valMap.put("qq", qqValue);
+        }
+        Object eVValue = geteV();
+        if (eVValue != null) {
+            valMap.put("eV", eVValue);
+        }
         Object bLowerCaseValue = getbLowerCase();
         if (bLowerCaseValue != null) {
             valMap.put("bLowerCase", bLowerCaseValue);
@@ -2205,6 +2279,8 @@ public class ExecutionReport extends BaseDTO {
         openapiFields.add("pl");
         openapiFields.add("pL");
         openapiFields.add("pY");
+        openapiFields.add("Qq");
+        openapiFields.add("eV");
         openapiFields.add("b");
         openapiFields.add("a");
         openapiFields.add("k");
@@ -2472,6 +2548,22 @@ public class ExecutionReport extends BaseDTO {
                             "Expected the field `pY` to be a primitive type in the JSON string but"
                                     + " got `%s`",
                             jsonObj.get("pY").toString()));
+        }
+        if ((jsonObj.get("Qq") != null && !jsonObj.get("Qq").isJsonNull())
+                && !jsonObj.get("Qq").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `Qq` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("Qq").toString()));
+        }
+        if ((jsonObj.get("eV") != null && !jsonObj.get("eV").isJsonNull())
+                && !jsonObj.get("eV").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `eV` to be a primitive type in the JSON string but"
+                                    + " got `%s`",
+                            jsonObj.get("eV").toString()));
         }
         if ((jsonObj.get("b") != null && !jsonObj.get("b").isJsonNull())
                 && !jsonObj.get("b").isJsonPrimitive()) {

@@ -36,9 +36,7 @@ import org.hibernate.validator.constraints.*;
  * Both the cancel and the new order placement succeeded, and the account has not exceeded its
  * unfilled order count:
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderCancelReplaceResponse {
     public static final String SERIALIZED_NAME_CANCEL_RESULT = "cancelResult";
 

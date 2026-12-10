@@ -30,8 +30,8 @@ public class DepthExample {
      * Order book
      *
      * <p>Order book Weight: Adjusted based on the limit: |Limit|Request Weight ------|-------
-     * 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 Security Type: NONE Notes: **Data Source:**
-     * Memory
+     * 1-100| 5 101-500| 25 501-1000| 50 1001-5000| 250 5001-7500| 500 Security Type: NONE Notes:
+     * **Data Source:** Memory
      *
      * @throws ApiException if the Api call fails
      */

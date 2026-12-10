@@ -36,9 +36,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** DepthRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DepthRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -111,12 +109,12 @@ public class DepthRequest extends BaseDTO {
     }
 
     /**
-     * Get limit maximum: 5000
+     * If limit &gt; 7500, only 7500 entries will be returned. maximum: 7500
      *
      * @return limit
      */
     @jakarta.annotation.Nullable
-    @Max(5000)
+    @Max(7500)
     public Integer getLimit() {
         return limit;
     }

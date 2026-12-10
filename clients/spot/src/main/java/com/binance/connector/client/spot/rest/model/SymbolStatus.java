@@ -28,7 +28,9 @@ public enum SymbolStatus {
 
     HALT("HALT"),
 
-    BREAK("BREAK");
+    BREAK("BREAK"),
+
+    CANCEL_ONLY("CANCEL_ONLY");
 
     private String value;
 

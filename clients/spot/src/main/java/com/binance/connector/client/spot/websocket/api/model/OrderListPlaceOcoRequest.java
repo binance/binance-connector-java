@@ -37,9 +37,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** OrderListPlaceOcoRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderListPlaceOcoRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -87,7 +85,7 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
 
     @SerializedName(SERIALIZED_NAME_ABOVE_ICEBERG_QTY)
     @jakarta.annotation.Nullable
-    private Long aboveIcebergQty;
+    private Double aboveIcebergQty;
 
     public static final String SERIALIZED_NAME_ABOVE_PRICE = "abovePrice";
 
@@ -159,7 +157,7 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
 
     @SerializedName(SERIALIZED_NAME_BELOW_ICEBERG_QTY)
     @jakarta.annotation.Nullable
-    private Long belowIcebergQty;
+    private Double belowIcebergQty;
 
     public static final String SERIALIZED_NAME_BELOW_PRICE = "belowPrice";
 
@@ -227,6 +225,20 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_SELF_TRADE_PREVENTION_MODE)
     @jakarta.annotation.Nullable
     private SelfTradePreventionMode selfTradePreventionMode;
+
+    public static final String SERIALIZED_NAME_ABOVE_QUOTE_NOTIONAL_LIMIT =
+            "aboveQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_ABOVE_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double aboveQuoteNotionalLimit;
+
+    public static final String SERIALIZED_NAME_BELOW_QUOTE_NOTIONAL_LIMIT =
+            "belowQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_BELOW_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double belowQuoteNotionalLimit;
 
     public static final String SERIALIZED_NAME_RECV_WINDOW = "recvWindow";
 
@@ -383,7 +395,7 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
     }
 
     public OrderListPlaceOcoRequest aboveIcebergQty(
-            @jakarta.annotation.Nullable Long aboveIcebergQty) {
+            @jakarta.annotation.Nullable Double aboveIcebergQty) {
         this.aboveIcebergQty = aboveIcebergQty;
         return this;
     }
@@ -394,11 +406,12 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
      * @return aboveIcebergQty
      */
     @jakarta.annotation.Nullable
-    public Long getAboveIcebergQty() {
+    @Valid
+    public Double getAboveIcebergQty() {
         return aboveIcebergQty;
     }
 
-    public void setAboveIcebergQty(@jakarta.annotation.Nullable Long aboveIcebergQty) {
+    public void setAboveIcebergQty(@jakarta.annotation.Nullable Double aboveIcebergQty) {
         this.aboveIcebergQty = aboveIcebergQty;
     }
 
@@ -637,7 +650,7 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
     }
 
     public OrderListPlaceOcoRequest belowIcebergQty(
-            @jakarta.annotation.Nullable Long belowIcebergQty) {
+            @jakarta.annotation.Nullable Double belowIcebergQty) {
         this.belowIcebergQty = belowIcebergQty;
         return this;
     }
@@ -648,11 +661,12 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
      * @return belowIcebergQty
      */
     @jakarta.annotation.Nullable
-    public Long getBelowIcebergQty() {
+    @Valid
+    public Double getBelowIcebergQty() {
         return belowIcebergQty;
     }
 
-    public void setBelowIcebergQty(@jakarta.annotation.Nullable Long belowIcebergQty) {
+    public void setBelowIcebergQty(@jakarta.annotation.Nullable Double belowIcebergQty) {
         this.belowIcebergQty = belowIcebergQty;
     }
 
@@ -892,6 +906,52 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
         this.selfTradePreventionMode = selfTradePreventionMode;
     }
 
+    public OrderListPlaceOcoRequest aboveQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double aboveQuoteNotionalLimit) {
+        this.aboveQuoteNotionalLimit = aboveQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the above order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return aboveQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getAboveQuoteNotionalLimit() {
+        return aboveQuoteNotionalLimit;
+    }
+
+    public void setAboveQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double aboveQuoteNotionalLimit) {
+        this.aboveQuoteNotionalLimit = aboveQuoteNotionalLimit;
+    }
+
+    public OrderListPlaceOcoRequest belowQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double belowQuoteNotionalLimit) {
+        this.belowQuoteNotionalLimit = belowQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the below order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return belowQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getBelowQuoteNotionalLimit() {
+        return belowQuoteNotionalLimit;
+    }
+
+    public void setBelowQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double belowQuoteNotionalLimit) {
+        this.belowQuoteNotionalLimit = belowQuoteNotionalLimit;
+    }
+
     public OrderListPlaceOcoRequest recvWindow(@jakarta.annotation.Nullable Double recvWindow) {
         this.recvWindow = recvWindow;
         return this;
@@ -969,6 +1029,12 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
                 && Objects.equals(
                         this.selfTradePreventionMode,
                         orderListPlaceOcoRequest.selfTradePreventionMode)
+                && Objects.equals(
+                        this.aboveQuoteNotionalLimit,
+                        orderListPlaceOcoRequest.aboveQuoteNotionalLimit)
+                && Objects.equals(
+                        this.belowQuoteNotionalLimit,
+                        orderListPlaceOcoRequest.belowQuoteNotionalLimit)
                 && Objects.equals(this.recvWindow, orderListPlaceOcoRequest.recvWindow);
     }
 
@@ -1006,6 +1072,8 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
                 belowPegOffsetValue,
                 newOrderRespType,
                 selfTradePreventionMode,
+                aboveQuoteNotionalLimit,
+                belowQuoteNotionalLimit,
                 recvWindow);
     }
 
@@ -1062,6 +1130,12 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
         sb.append("		selfTradePreventionMode: ")
                 .append(toIndentedString(selfTradePreventionMode))
                 .append("\n");
+        sb.append("		aboveQuoteNotionalLimit: ")
+                .append(toIndentedString(aboveQuoteNotionalLimit))
+                .append("\n");
+        sb.append("		belowQuoteNotionalLimit: ")
+                .append(toIndentedString(belowQuoteNotionalLimit))
+                .append("\n");
         sb.append("		recvWindow: ").append(toIndentedString(recvWindow)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -1106,9 +1180,10 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
             String aboveClientOrderIdValueAsString = aboveClientOrderIdValue.toString();
             valMap.put("aboveClientOrderId", aboveClientOrderIdValueAsString);
         }
-        Long aboveIcebergQtyValue = getAboveIcebergQty();
+        Double aboveIcebergQtyValue = getAboveIcebergQty();
         if (aboveIcebergQtyValue != null) {
-            String aboveIcebergQtyValueAsString = aboveIcebergQtyValue.toString();
+            String aboveIcebergQtyValueAsString =
+                    DecimalFormatter.getFormatter().format(aboveIcebergQtyValue);
             valMap.put("aboveIcebergQty", aboveIcebergQtyValueAsString);
         }
         Double abovePriceValue = getAbovePrice();
@@ -1168,9 +1243,10 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
             String belowClientOrderIdValueAsString = belowClientOrderIdValue.toString();
             valMap.put("belowClientOrderId", belowClientOrderIdValueAsString);
         }
-        Long belowIcebergQtyValue = getBelowIcebergQty();
+        Double belowIcebergQtyValue = getBelowIcebergQty();
         if (belowIcebergQtyValue != null) {
-            String belowIcebergQtyValueAsString = belowIcebergQtyValue.toString();
+            String belowIcebergQtyValueAsString =
+                    DecimalFormatter.getFormatter().format(belowIcebergQtyValue);
             valMap.put("belowIcebergQty", belowIcebergQtyValueAsString);
         }
         Double belowPriceValue = getBelowPrice();
@@ -1229,6 +1305,18 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
         if (selfTradePreventionModeValue != null) {
             String selfTradePreventionModeValueAsString = selfTradePreventionModeValue.toString();
             valMap.put("selfTradePreventionMode", selfTradePreventionModeValueAsString);
+        }
+        Double aboveQuoteNotionalLimitValue = getAboveQuoteNotionalLimit();
+        if (aboveQuoteNotionalLimitValue != null) {
+            String aboveQuoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(aboveQuoteNotionalLimitValue);
+            valMap.put("aboveQuoteNotionalLimit", aboveQuoteNotionalLimitValueAsString);
+        }
+        Double belowQuoteNotionalLimitValue = getBelowQuoteNotionalLimit();
+        if (belowQuoteNotionalLimitValue != null) {
+            String belowQuoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(belowQuoteNotionalLimitValue);
+            valMap.put("belowQuoteNotionalLimit", belowQuoteNotionalLimitValueAsString);
         }
         Double recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
@@ -1371,6 +1459,14 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
         if (selfTradePreventionModeValue != null) {
             valMap.put("selfTradePreventionMode", selfTradePreventionModeValue);
         }
+        Object aboveQuoteNotionalLimitValue = getAboveQuoteNotionalLimit();
+        if (aboveQuoteNotionalLimitValue != null) {
+            valMap.put("aboveQuoteNotionalLimit", aboveQuoteNotionalLimitValue);
+        }
+        Object belowQuoteNotionalLimitValue = getBelowQuoteNotionalLimit();
+        if (belowQuoteNotionalLimitValue != null) {
+            valMap.put("belowQuoteNotionalLimit", belowQuoteNotionalLimitValue);
+        }
         Object recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
             valMap.put("recvWindow", recvWindowValue);
@@ -1432,6 +1528,8 @@ public class OrderListPlaceOcoRequest extends BaseDTO {
         openapiFields.add("belowPegOffsetValue");
         openapiFields.add("newOrderRespType");
         openapiFields.add("selfTradePreventionMode");
+        openapiFields.add("aboveQuoteNotionalLimit");
+        openapiFields.add("belowQuoteNotionalLimit");
         openapiFields.add("recvWindow");
 
         // a set of required properties/fields (JSON key names)

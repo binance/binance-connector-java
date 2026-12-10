@@ -23,7 +23,9 @@ import com.binance.connector.client.common.websocket.service.StreamBlockingQueue
 import com.binance.connector.client.spot.websocket.api.JSON;
 import com.binance.connector.client.spot.websocket.api.model.SessionSubscriptionsResponse;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamEventsResponse;
+import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeResponse;
+import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeSignatureRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeSignatureResponse;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeRequest;
 import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeResponse;
@@ -103,6 +105,7 @@ public class UserDataStreamApi {
      * sessions. - Please refer to User Data Streams for the event format details. - For SBE, only
      * SBE schema 2:1 or later is supported. Weight(IP): 2 Security Type: USER_STREAM
      *
+     * @param userDataStreamSubscribeRequest (optional)
      * @return UserDataStreamSubscribeResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -118,17 +121,21 @@ public class UserDataStreamApi {
      *     to User Data Stream (USER_STREAM) Documentation</a>
      */
     public StreamResponse<UserDataStreamSubscribeResponse, UserDataStreamEventsResponse>
-            userDataStreamSubscribe() throws ApiException {
-        userDataStreamSubscribeValidateBeforeCall();
+            userDataStreamSubscribe(UserDataStreamSubscribeRequest userDataStreamSubscribeRequest)
+                    throws ApiException {
+        userDataStreamSubscribeValidateBeforeCall(userDataStreamSubscribeRequest);
         String methodName = "/userDataStream.subscribe".substring(1);
-        ApiRequestWrapperDTO<BaseRequestDTO, UserDataStreamSubscribeResponse> build =
-                new ApiRequestWrapperDTO.Builder<BaseRequestDTO, UserDataStreamSubscribeResponse>()
-                        .id(getRequestID())
-                        .method(methodName)
-                        .params(new BaseRequestDTO())
-                        .responseType(UserDataStreamSubscribeResponse.class)
-                        .signed(false)
-                        .build();
+        ApiRequestWrapperDTO<UserDataStreamSubscribeRequest, UserDataStreamSubscribeResponse>
+                build =
+                        new ApiRequestWrapperDTO.Builder<
+                                        UserDataStreamSubscribeRequest,
+                                        UserDataStreamSubscribeResponse>()
+                                .id(getRequestID())
+                                .method(methodName)
+                                .params(userDataStreamSubscribeRequest)
+                                .responseType(UserDataStreamSubscribeResponse.class)
+                                .signed(false)
+                                .build();
 
         try {
             BlockingQueue<String> queue = connection.sendForStream(build);
@@ -144,12 +151,33 @@ public class UserDataStreamApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private void userDataStreamSubscribeValidateBeforeCall() throws ApiException {}
+    private void userDataStreamSubscribeValidateBeforeCall(
+            UserDataStreamSubscribeRequest userDataStreamSubscribeRequest) throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<UserDataStreamSubscribeRequest>> violations =
+                    validator.validate(userDataStreamSubscribeRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
 
     /**
      * Subscribe to User Data Stream through signature subscription (USER_STREAM) Weight(IP): 2
      * Security Type: USER_STREAM Notes: **Data Source:** Memory
      *
+     * @param userDataStreamSubscribeSignatureRequest (optional)
      * @return UserDataStreamSubscribeSignatureResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -165,17 +193,23 @@ public class UserDataStreamApi {
      *     to User Data Stream through signature subscription (USER_STREAM) Documentation</a>
      */
     public StreamResponse<UserDataStreamSubscribeSignatureResponse, UserDataStreamEventsResponse>
-            userDataStreamSubscribeSignature() throws ApiException {
-        userDataStreamSubscribeSignatureValidateBeforeCall();
+            userDataStreamSubscribeSignature(
+                    UserDataStreamSubscribeSignatureRequest userDataStreamSubscribeSignatureRequest)
+                    throws ApiException {
+        userDataStreamSubscribeSignatureValidateBeforeCall(userDataStreamSubscribeSignatureRequest);
         String methodName = "/userDataStream.subscribe.signature".substring(1);
-        ApiRequestWrapperDTO<BaseRequestDTO, UserDataStreamSubscribeSignatureResponse> build =
-                new ApiRequestWrapperDTO.Builder<
-                                BaseRequestDTO, UserDataStreamSubscribeSignatureResponse>()
-                        .id(getRequestID())
-                        .method(methodName)
-                        .params(new BaseRequestDTO())
-                        .responseType(UserDataStreamSubscribeSignatureResponse.class)
-                        .build();
+        ApiRequestWrapperDTO<
+                        UserDataStreamSubscribeSignatureRequest,
+                        UserDataStreamSubscribeSignatureResponse>
+                build =
+                        new ApiRequestWrapperDTO.Builder<
+                                        UserDataStreamSubscribeSignatureRequest,
+                                        UserDataStreamSubscribeSignatureResponse>()
+                                .id(getRequestID())
+                                .method(methodName)
+                                .params(userDataStreamSubscribeSignatureRequest)
+                                .responseType(UserDataStreamSubscribeSignatureResponse.class)
+                                .build();
 
         try {
             BlockingQueue<String> queue = connection.sendForStream(build);
@@ -191,7 +225,28 @@ public class UserDataStreamApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private void userDataStreamSubscribeSignatureValidateBeforeCall() throws ApiException {}
+    private void userDataStreamSubscribeSignatureValidateBeforeCall(
+            UserDataStreamSubscribeSignatureRequest userDataStreamSubscribeSignatureRequest)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+
+            Set<ConstraintViolation<UserDataStreamSubscribeSignatureRequest>> violations =
+                    validator.validate(userDataStreamSubscribeSignatureRequest);
+
+            if (!violations.isEmpty()) {
+                throw new ConstraintViolationException(violations);
+            }
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
 
     /**
      * Unsubscribe from User Data Stream Stop listening to the User Data Stream in the current

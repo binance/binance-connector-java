@@ -70,7 +70,7 @@ No authorization required
 
 <a id="userDataStreamSubscribe"></a>
 # **userDataStreamSubscribe**
-> UserDataStreamSubscribeResponse userDataStreamSubscribe()
+> UserDataStreamSubscribeResponse userDataStreamSubscribe(userDataStreamSubscribeRequest)
 
 Subscribe to User Data Stream (USER_STREAM)
 
@@ -91,8 +91,9 @@ public class Example {
     defaultClient.setBasePath("http://localhost");
 
     UserDataStreamApi apiInstance = new UserDataStreamApi(defaultClient);
+    UserDataStreamSubscribeRequest userDataStreamSubscribeRequest = new UserDataStreamSubscribeRequest(); // UserDataStreamSubscribeRequest | 
     try {
-      UserDataStreamSubscribeResponse result = apiInstance.userDataStreamSubscribe();
+      UserDataStreamSubscribeResponse result = apiInstance.userDataStreamSubscribe(userDataStreamSubscribeRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling UserDataStreamApi#userDataStreamSubscribe");
@@ -106,7 +107,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **userDataStreamSubscribeRequest** | [**UserDataStreamSubscribeRequest**](UserDataStreamSubscribeRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -118,7 +122,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -128,7 +132,7 @@ No authorization required
 
 <a id="userDataStreamSubscribeSignature"></a>
 # **userDataStreamSubscribeSignature**
-> UserDataStreamSubscribeSignatureResponse userDataStreamSubscribeSignature()
+> UserDataStreamSubscribeSignatureResponse userDataStreamSubscribeSignature(userDataStreamSubscribeSignatureRequest)
 
 Subscribe to User Data Stream through signature subscription (USER_STREAM)
 
@@ -149,8 +153,9 @@ public class Example {
     defaultClient.setBasePath("http://localhost");
 
     UserDataStreamApi apiInstance = new UserDataStreamApi(defaultClient);
+    UserDataStreamSubscribeSignatureRequest userDataStreamSubscribeSignatureRequest = new UserDataStreamSubscribeSignatureRequest(); // UserDataStreamSubscribeSignatureRequest | 
     try {
-      UserDataStreamSubscribeSignatureResponse result = apiInstance.userDataStreamSubscribeSignature();
+      UserDataStreamSubscribeSignatureResponse result = apiInstance.userDataStreamSubscribeSignature(userDataStreamSubscribeSignatureRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling UserDataStreamApi#userDataStreamSubscribeSignature");
@@ -164,7 +169,10 @@ public class Example {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **userDataStreamSubscribeSignatureRequest** | [**UserDataStreamSubscribeSignatureRequest**](UserDataStreamSubscribeSignatureRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -176,7 +184,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

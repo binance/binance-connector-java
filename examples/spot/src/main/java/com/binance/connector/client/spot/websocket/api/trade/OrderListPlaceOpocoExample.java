@@ -35,9 +35,10 @@ public class OrderListPlaceOpocoExample {
     /**
      * OPOCO (TRADE)
      *
-     * <p>Place an OPOCO. Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes: **Data
-     * Source:** Matching Engine Response Notes: **Note:** The payload above does not show all
-     * fields that can appear. Please refer to Conditional fields in Order Responses.
+     * <p>Place an OPOCO. * The working order must be &#x60;LIMIT&#x60; or &#x60;LIMIT_MAKER&#x60;.
+     * Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes: **Data Source:** Matching
+     * Engine Response Notes: **Note:** The payload above does not show all fields that can appear.
+     * Please refer to Conditional fields in Order Responses.
      */
     public void orderListPlaceOpocoExampleAsync() {
         OrderListPlaceOpocoRequest orderListPlaceOpocoRequest = new OrderListPlaceOpocoRequest();
@@ -63,9 +64,10 @@ public class OrderListPlaceOpocoExample {
     /**
      * OPOCO (TRADE)
      *
-     * <p>Place an OPOCO. Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes: **Data
-     * Source:** Matching Engine Response Notes: **Note:** The payload above does not show all
-     * fields that can appear. Please refer to Conditional fields in Order Responses.
+     * <p>Place an OPOCO. * The working order must be &#x60;LIMIT&#x60; or &#x60;LIMIT_MAKER&#x60;.
+     * Weight(IP): 1 Unfilled Order Count: 3 Security Type: TRADE Notes: **Data Source:** Matching
+     * Engine Response Notes: **Note:** The payload above does not show all fields that can appear.
+     * Please refer to Conditional fields in Order Responses.
      */
     public void orderListPlaceOpocoExampleSync() {
         OrderListPlaceOpocoRequest orderListPlaceOpocoRequest = new OrderListPlaceOpocoRequest();

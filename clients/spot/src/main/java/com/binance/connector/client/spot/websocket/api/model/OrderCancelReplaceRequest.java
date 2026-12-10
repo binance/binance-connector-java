@@ -37,9 +37,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** OrderCancelReplaceRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderCancelReplaceRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -194,6 +192,12 @@ public class OrderCancelReplaceRequest extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_PEG_OFFSET_TYPE)
     @jakarta.annotation.Nullable
     private PegOffsetType pegOffsetType;
+
+    public static final String SERIALIZED_NAME_QUOTE_NOTIONAL_LIMIT = "quoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double quoteNotionalLimit;
 
     public static final String SERIALIZED_NAME_RECV_WINDOW = "recvWindow";
 
@@ -734,6 +738,28 @@ public class OrderCancelReplaceRequest extends BaseDTO {
         this.pegOffsetType = pegOffsetType;
     }
 
+    public OrderCancelReplaceRequest quoteNotionalLimit(
+            @jakarta.annotation.Nullable Double quoteNotionalLimit) {
+        this.quoteNotionalLimit = quoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * For replacement orders on the BUY side only. Maximum quote-asset notional the replacement
+     * order may consume. See Quote Notional Limit.
+     *
+     * @return quoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getQuoteNotionalLimit() {
+        return quoteNotionalLimit;
+    }
+
+    public void setQuoteNotionalLimit(@jakarta.annotation.Nullable Double quoteNotionalLimit) {
+        this.quoteNotionalLimit = quoteNotionalLimit;
+    }
+
     public OrderCancelReplaceRequest recvWindow(@jakarta.annotation.Nullable Double recvWindow) {
         this.recvWindow = recvWindow;
         return this;
@@ -800,6 +826,8 @@ public class OrderCancelReplaceRequest extends BaseDTO {
                 && Objects.equals(this.pegPriceType, orderCancelReplaceRequest.pegPriceType)
                 && Objects.equals(this.pegOffsetValue, orderCancelReplaceRequest.pegOffsetValue)
                 && Objects.equals(this.pegOffsetType, orderCancelReplaceRequest.pegOffsetType)
+                && Objects.equals(
+                        this.quoteNotionalLimit, orderCancelReplaceRequest.quoteNotionalLimit)
                 && Objects.equals(this.recvWindow, orderCancelReplaceRequest.recvWindow);
     }
 
@@ -831,6 +859,7 @@ public class OrderCancelReplaceRequest extends BaseDTO {
                 pegPriceType,
                 pegOffsetValue,
                 pegOffsetType,
+                quoteNotionalLimit,
                 recvWindow);
     }
 
@@ -873,6 +902,9 @@ public class OrderCancelReplaceRequest extends BaseDTO {
         sb.append("		pegPriceType: ").append(toIndentedString(pegPriceType)).append("\n");
         sb.append("		pegOffsetValue: ").append(toIndentedString(pegOffsetValue)).append("\n");
         sb.append("		pegOffsetType: ").append(toIndentedString(pegOffsetType)).append("\n");
+        sb.append("		quoteNotionalLimit: ")
+                .append(toIndentedString(quoteNotionalLimit))
+                .append("\n");
         sb.append("		recvWindow: ").append(toIndentedString(recvWindow)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -1012,6 +1044,12 @@ public class OrderCancelReplaceRequest extends BaseDTO {
             String pegOffsetTypeValueAsString = pegOffsetTypeValue.toString();
             valMap.put("pegOffsetType", pegOffsetTypeValueAsString);
         }
+        Double quoteNotionalLimitValue = getQuoteNotionalLimit();
+        if (quoteNotionalLimitValue != null) {
+            String quoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(quoteNotionalLimitValue);
+            valMap.put("quoteNotionalLimit", quoteNotionalLimitValueAsString);
+        }
         Double recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
             String recvWindowValueAsString =
@@ -1129,6 +1167,10 @@ public class OrderCancelReplaceRequest extends BaseDTO {
         if (pegOffsetTypeValue != null) {
             valMap.put("pegOffsetType", pegOffsetTypeValue);
         }
+        Object quoteNotionalLimitValue = getQuoteNotionalLimit();
+        if (quoteNotionalLimitValue != null) {
+            valMap.put("quoteNotionalLimit", quoteNotionalLimitValue);
+        }
         Object recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
             valMap.put("recvWindow", recvWindowValue);
@@ -1184,6 +1226,7 @@ public class OrderCancelReplaceRequest extends BaseDTO {
         openapiFields.add("pegPriceType");
         openapiFields.add("pegOffsetValue");
         openapiFields.add("pegOffsetType");
+        openapiFields.add("quoteNotionalLimit");
         openapiFields.add("recvWindow");
 
         // a set of required properties/fields (JSON key names)

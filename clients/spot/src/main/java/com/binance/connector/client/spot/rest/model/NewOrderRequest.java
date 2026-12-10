@@ -33,9 +33,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** NewOrderRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class NewOrderRequest {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
@@ -145,6 +143,12 @@ public class NewOrderRequest {
     @SerializedName(SERIALIZED_NAME_PEG_OFFSET_TYPE)
     @jakarta.annotation.Nullable
     private PegOffsetType pegOffsetType;
+
+    public static final String SERIALIZED_NAME_QUOTE_NOTIONAL_LIMIT = "quoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double quoteNotionalLimit;
 
     public static final String SERIALIZED_NAME_RECV_WINDOW = "recvWindow";
 
@@ -521,6 +525,28 @@ public class NewOrderRequest {
         this.pegOffsetType = pegOffsetType;
     }
 
+    public NewOrderRequest quoteNotionalLimit(
+            @jakarta.annotation.Nullable Double quoteNotionalLimit) {
+        this.quoteNotionalLimit = quoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * For orders on the BUY side only. Maximum quote-asset notional the order may consume. See
+     * Quote Notional Limit.
+     *
+     * @return quoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getQuoteNotionalLimit() {
+        return quoteNotionalLimit;
+    }
+
+    public void setQuoteNotionalLimit(@jakarta.annotation.Nullable Double quoteNotionalLimit) {
+        this.quoteNotionalLimit = quoteNotionalLimit;
+    }
+
     public NewOrderRequest recvWindow(@jakarta.annotation.Nullable Double recvWindow) {
         this.recvWindow = recvWindow;
         return this;
@@ -571,6 +597,7 @@ public class NewOrderRequest {
                 && Objects.equals(this.pegPriceType, newOrderRequest.pegPriceType)
                 && Objects.equals(this.pegOffsetValue, newOrderRequest.pegOffsetValue)
                 && Objects.equals(this.pegOffsetType, newOrderRequest.pegOffsetType)
+                && Objects.equals(this.quoteNotionalLimit, newOrderRequest.quoteNotionalLimit)
                 && Objects.equals(this.recvWindow, newOrderRequest.recvWindow);
     }
 
@@ -595,6 +622,7 @@ public class NewOrderRequest {
                 pegPriceType,
                 pegOffsetValue,
                 pegOffsetType,
+                quoteNotionalLimit,
                 recvWindow);
     }
 
@@ -622,6 +650,9 @@ public class NewOrderRequest {
         sb.append("		pegPriceType: ").append(toIndentedString(pegPriceType)).append("\n");
         sb.append("		pegOffsetValue: ").append(toIndentedString(pegOffsetValue)).append("\n");
         sb.append("		pegOffsetType: ").append(toIndentedString(pegOffsetType)).append("\n");
+        sb.append("		quoteNotionalLimit: ")
+                .append(toIndentedString(quoteNotionalLimit))
+                .append("\n");
         sb.append("		recvWindow: ").append(toIndentedString(recvWindow)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -704,6 +735,12 @@ public class NewOrderRequest {
         String pegOffsetTypeValueAsString = "";
         pegOffsetTypeValueAsString = pegOffsetTypeValue.toString();
         sb.append("pegOffsetType=").append(urlEncode(pegOffsetTypeValueAsString)).append("");
+        Object quoteNotionalLimitValue = getQuoteNotionalLimit();
+        String quoteNotionalLimitValueAsString = "";
+        quoteNotionalLimitValueAsString = quoteNotionalLimitValue.toString();
+        sb.append("quoteNotionalLimit=")
+                .append(urlEncode(quoteNotionalLimitValueAsString))
+                .append("");
         Object recvWindowValue = getRecvWindow();
         String recvWindowValueAsString = "";
         recvWindowValueAsString = recvWindowValue.toString();
@@ -754,6 +791,7 @@ public class NewOrderRequest {
         openapiFields.add("pegPriceType");
         openapiFields.add("pegOffsetValue");
         openapiFields.add("pegOffsetType");
+        openapiFields.add("quoteNotionalLimit");
         openapiFields.add("recvWindow");
 
         // a set of required properties/fields (JSON key names)

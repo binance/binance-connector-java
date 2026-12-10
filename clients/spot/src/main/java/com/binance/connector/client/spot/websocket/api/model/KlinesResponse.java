@@ -39,9 +39,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** KlinesResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class KlinesResponse extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -59,7 +57,7 @@ public class KlinesResponse extends BaseDTO {
 
     @SerializedName(SERIALIZED_NAME_RESULT)
     @jakarta.annotation.Nullable
-    private List<List<KlinesResponseResultInnerInner>> result;
+    private List<KlinesItem> result;
 
     public static final String SERIALIZED_NAME_RATE_LIMITS = "rateLimits";
 
@@ -107,13 +105,12 @@ public class KlinesResponse extends BaseDTO {
         this.status = status;
     }
 
-    public KlinesResponse result(
-            @jakarta.annotation.Nullable List<List<KlinesResponseResultInnerInner>> result) {
+    public KlinesResponse result(@jakarta.annotation.Nullable List<KlinesItem> result) {
         this.result = result;
         return this;
     }
 
-    public KlinesResponse addResultItem(List<KlinesResponseResultInnerInner> resultItem) {
+    public KlinesResponse addResultItem(KlinesItem resultItem) {
         if (this.result == null) {
             this.result = new ArrayList<>();
         }
@@ -128,12 +125,11 @@ public class KlinesResponse extends BaseDTO {
      */
     @jakarta.annotation.Nullable
     @Valid
-    public List<List<KlinesResponseResultInnerInner>> getResult() {
+    public List<KlinesItem> getResult() {
         return result;
     }
 
-    public void setResult(
-            @jakarta.annotation.Nullable List<List<KlinesResponseResultInnerInner>> result) {
+    public void setResult(@jakarta.annotation.Nullable List<KlinesItem> result) {
         this.result = result;
     }
 
@@ -213,7 +209,7 @@ public class KlinesResponse extends BaseDTO {
             String statusValueAsString = statusValue.toString();
             valMap.put("status", statusValueAsString);
         }
-        List<List<KlinesResponseResultInnerInner>> resultValue = getResult();
+        List<KlinesItem> resultValue = getResult();
         if (resultValue != null) {
             String resultValueAsString = JSON.getGson().toJson(resultValue);
             valMap.put("result", resultValueAsString);

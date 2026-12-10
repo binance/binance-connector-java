@@ -37,9 +37,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** OrderListPlaceOtocoRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderListPlaceOtocoRequest extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -313,6 +311,27 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
     @SerializedName(SERIALIZED_NAME_PENDING_BELOW_PEG_OFFSET_VALUE)
     @jakarta.annotation.Nullable
     private Integer pendingBelowPegOffsetValue;
+
+    public static final String SERIALIZED_NAME_WORKING_QUOTE_NOTIONAL_LIMIT =
+            "workingQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_WORKING_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double workingQuoteNotionalLimit;
+
+    public static final String SERIALIZED_NAME_PENDING_ABOVE_QUOTE_NOTIONAL_LIMIT =
+            "pendingAboveQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_PENDING_ABOVE_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double pendingAboveQuoteNotionalLimit;
+
+    public static final String SERIALIZED_NAME_PENDING_BELOW_QUOTE_NOTIONAL_LIMIT =
+            "pendingBelowQuoteNotionalLimit";
+
+    @SerializedName(SERIALIZED_NAME_PENDING_BELOW_QUOTE_NOTIONAL_LIMIT)
+    @jakarta.annotation.Nullable
+    private Double pendingBelowQuoteNotionalLimit;
 
     public static final String SERIALIZED_NAME_RECV_WINDOW = "recvWindow";
 
@@ -1265,6 +1284,75 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
         this.pendingBelowPegOffsetValue = pendingBelowPegOffsetValue;
     }
 
+    public OrderListPlaceOtocoRequest workingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double workingQuoteNotionalLimit) {
+        this.workingQuoteNotionalLimit = workingQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the working order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return workingQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getWorkingQuoteNotionalLimit() {
+        return workingQuoteNotionalLimit;
+    }
+
+    public void setWorkingQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double workingQuoteNotionalLimit) {
+        this.workingQuoteNotionalLimit = workingQuoteNotionalLimit;
+    }
+
+    public OrderListPlaceOtocoRequest pendingAboveQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingAboveQuoteNotionalLimit) {
+        this.pendingAboveQuoteNotionalLimit = pendingAboveQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the pending above order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return pendingAboveQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getPendingAboveQuoteNotionalLimit() {
+        return pendingAboveQuoteNotionalLimit;
+    }
+
+    public void setPendingAboveQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingAboveQuoteNotionalLimit) {
+        this.pendingAboveQuoteNotionalLimit = pendingAboveQuoteNotionalLimit;
+    }
+
+    public OrderListPlaceOtocoRequest pendingBelowQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingBelowQuoteNotionalLimit) {
+        this.pendingBelowQuoteNotionalLimit = pendingBelowQuoteNotionalLimit;
+        return this;
+    }
+
+    /**
+     * Quote notional limit for the pending below order (only for orders on the BUY side). See Quote
+     * Notional Limit.
+     *
+     * @return pendingBelowQuoteNotionalLimit
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public Double getPendingBelowQuoteNotionalLimit() {
+        return pendingBelowQuoteNotionalLimit;
+    }
+
+    public void setPendingBelowQuoteNotionalLimit(
+            @jakarta.annotation.Nullable Double pendingBelowQuoteNotionalLimit) {
+        this.pendingBelowQuoteNotionalLimit = pendingBelowQuoteNotionalLimit;
+    }
+
     public OrderListPlaceOtocoRequest recvWindow(@jakarta.annotation.Nullable Double recvWindow) {
         this.recvWindow = recvWindow;
         return this;
@@ -1396,6 +1484,15 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
                 && Objects.equals(
                         this.pendingBelowPegOffsetValue,
                         orderListPlaceOtocoRequest.pendingBelowPegOffsetValue)
+                && Objects.equals(
+                        this.workingQuoteNotionalLimit,
+                        orderListPlaceOtocoRequest.workingQuoteNotionalLimit)
+                && Objects.equals(
+                        this.pendingAboveQuoteNotionalLimit,
+                        orderListPlaceOtocoRequest.pendingAboveQuoteNotionalLimit)
+                && Objects.equals(
+                        this.pendingBelowQuoteNotionalLimit,
+                        orderListPlaceOtocoRequest.pendingBelowQuoteNotionalLimit)
                 && Objects.equals(this.recvWindow, orderListPlaceOtocoRequest.recvWindow);
     }
 
@@ -1445,6 +1542,9 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
                 pendingBelowPegPriceType,
                 pendingBelowPegOffsetType,
                 pendingBelowPegOffsetValue,
+                workingQuoteNotionalLimit,
+                pendingAboveQuoteNotionalLimit,
+                pendingBelowQuoteNotionalLimit,
                 recvWindow);
     }
 
@@ -1548,6 +1648,15 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
                 .append("\n");
         sb.append("		pendingBelowPegOffsetValue: ")
                 .append(toIndentedString(pendingBelowPegOffsetValue))
+                .append("\n");
+        sb.append("		workingQuoteNotionalLimit: ")
+                .append(toIndentedString(workingQuoteNotionalLimit))
+                .append("\n");
+        sb.append("		pendingAboveQuoteNotionalLimit: ")
+                .append(toIndentedString(pendingAboveQuoteNotionalLimit))
+                .append("\n");
+        sb.append("		pendingBelowQuoteNotionalLimit: ")
+                .append(toIndentedString(pendingBelowQuoteNotionalLimit))
                 .append("\n");
         sb.append("		recvWindow: ").append(toIndentedString(recvWindow)).append("\n");
         sb.append("}");
@@ -1791,6 +1900,26 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
                     pendingBelowPegOffsetValueValue.toString();
             valMap.put("pendingBelowPegOffsetValue", pendingBelowPegOffsetValueValueAsString);
         }
+        Double workingQuoteNotionalLimitValue = getWorkingQuoteNotionalLimit();
+        if (workingQuoteNotionalLimitValue != null) {
+            String workingQuoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(workingQuoteNotionalLimitValue);
+            valMap.put("workingQuoteNotionalLimit", workingQuoteNotionalLimitValueAsString);
+        }
+        Double pendingAboveQuoteNotionalLimitValue = getPendingAboveQuoteNotionalLimit();
+        if (pendingAboveQuoteNotionalLimitValue != null) {
+            String pendingAboveQuoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(pendingAboveQuoteNotionalLimitValue);
+            valMap.put(
+                    "pendingAboveQuoteNotionalLimit", pendingAboveQuoteNotionalLimitValueAsString);
+        }
+        Double pendingBelowQuoteNotionalLimitValue = getPendingBelowQuoteNotionalLimit();
+        if (pendingBelowQuoteNotionalLimitValue != null) {
+            String pendingBelowQuoteNotionalLimitValueAsString =
+                    DecimalFormatter.getFormatter().format(pendingBelowQuoteNotionalLimitValue);
+            valMap.put(
+                    "pendingBelowQuoteNotionalLimit", pendingBelowQuoteNotionalLimitValueAsString);
+        }
         Double recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
             String recvWindowValueAsString =
@@ -1980,6 +2109,18 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
         if (pendingBelowPegOffsetValueValue != null) {
             valMap.put("pendingBelowPegOffsetValue", pendingBelowPegOffsetValueValue);
         }
+        Object workingQuoteNotionalLimitValue = getWorkingQuoteNotionalLimit();
+        if (workingQuoteNotionalLimitValue != null) {
+            valMap.put("workingQuoteNotionalLimit", workingQuoteNotionalLimitValue);
+        }
+        Object pendingAboveQuoteNotionalLimitValue = getPendingAboveQuoteNotionalLimit();
+        if (pendingAboveQuoteNotionalLimitValue != null) {
+            valMap.put("pendingAboveQuoteNotionalLimit", pendingAboveQuoteNotionalLimitValue);
+        }
+        Object pendingBelowQuoteNotionalLimitValue = getPendingBelowQuoteNotionalLimit();
+        if (pendingBelowQuoteNotionalLimitValue != null) {
+            valMap.put("pendingBelowQuoteNotionalLimit", pendingBelowQuoteNotionalLimitValue);
+        }
         Object recvWindowValue = getRecvWindow();
         if (recvWindowValue != null) {
             valMap.put("recvWindow", recvWindowValue);
@@ -2053,6 +2194,9 @@ public class OrderListPlaceOtocoRequest extends BaseDTO {
         openapiFields.add("pendingBelowPegPriceType");
         openapiFields.add("pendingBelowPegOffsetType");
         openapiFields.add("pendingBelowPegOffsetValue");
+        openapiFields.add("workingQuoteNotionalLimit");
+        openapiFields.add("pendingAboveQuoteNotionalLimit");
+        openapiFields.add("pendingBelowQuoteNotionalLimit");
         openapiFields.add("recvWindow");
 
         // a set of required properties/fields (JSON key names)

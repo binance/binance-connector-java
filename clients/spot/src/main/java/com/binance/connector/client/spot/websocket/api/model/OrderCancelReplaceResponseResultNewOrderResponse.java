@@ -39,9 +39,7 @@ import org.hibernate.validator.constraints.*;
  * \&quot;newOrderRespType\&quot;. Some fields are optional and are included only for orders that
  * set them.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderCancelReplaceResponseResultNewOrderResponse extends BaseDTO {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 

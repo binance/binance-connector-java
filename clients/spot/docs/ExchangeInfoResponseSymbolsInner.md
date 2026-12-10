@@ -26,6 +26,8 @@
 |**cancelReplaceAllowed** | **Boolean** |  |  [optional] |
 |**amendAllowed** | **Boolean** |  |  [optional] |
 |**pegInstructionsAllowed** | **Boolean** |  |  [optional] |
+|**marketQuoteNotionalLimitAllowed** | **Boolean** |  |  [optional] |
+|**limitQuoteNotionalLimitAllowed** | **Boolean** |  |  [optional] |
 |**isSpotTradingAllowed** | **Boolean** |  |  [optional] |
 |**isMarginTradingAllowed** | **Boolean** |  |  [optional] |
 |**filters** | [**List&lt;SymbolFilters&gt;**](SymbolFilters.md) | Symbol filters are explained on the \&quot;Filters\&quot; page: All symbol filters are optional. |  [optional] |

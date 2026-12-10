@@ -42,9 +42,7 @@ import org.hibernate.validator.constraints.*;
  * If both cancel and placement succeed, you get the following response with
  * &#x60;\&quot;status\&quot;: 200&#x60;:
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class OrderCancelReplaceResponse extends BaseDTO {
     public static final String SERIALIZED_NAME_ID = "id";
 

@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** Discount commission when paying in BNB */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountCommissionResponseDiscount {
     public static final String SERIALIZED_NAME_ENABLED_FOR_ACCOUNT = "enabledForAccount";
 
@@ -129,7 +127,8 @@ public class AccountCommissionResponseDiscount {
     }
 
     /**
-     * Standard commission is reduced by this rate when paying commission in BNB.
+     * Multiplier applied to the standard commission when paying commission in BNB (e.g. 0.75 &#x3D;
+     * 75% of the standard commission is charged).
      *
      * @return discount
      */

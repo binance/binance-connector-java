@@ -54,6 +54,8 @@
 |**pl** | **String** | Prevented Execution Quantity |  [optional] |
 |**pL** | **String** | Prevented Execution Price |  [optional] |
 |**pY** | **String** | Prevented Execution Quote Qty |  [optional] |
+|**qq** | **String** | Quote Notional Limit. Appears only if the order was placed with a quote notional limit. |  [optional] |
+|**eV** | **String** | Effective Self Trade Prevention Mode. Appears on prevented-match reports when the applied STP mode differs from the order&#39;s &#x60;selfTradePreventionMode&#x60;. Values: &#x60;EXPIRE_MAKER&#x60;, &#x60;EXPIRE_BOTH&#x60;, &#x60;DECREMENT&#x60;. |  [optional] |
 |**bLowerCase** | **String** | Match Type |  [optional] |
 |**kLowerCase** | **String** | Working Floor |  [optional] |
 |**uS** | **Boolean** | UsedSor |  [optional] |

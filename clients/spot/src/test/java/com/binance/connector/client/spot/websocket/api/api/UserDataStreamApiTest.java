@@ -19,10 +19,7 @@ import com.binance.connector.client.common.websocket.adapter.ConnectionWrapper;
 import com.binance.connector.client.common.websocket.configuration.WebSocketClientConfiguration;
 import com.binance.connector.client.common.websocket.dtos.BaseRequestDTO;
 import com.binance.connector.client.common.websocket.dtos.RequestWrapperDTO;
-import com.binance.connector.client.spot.websocket.api.model.UserDataStreamEventsResponse;
-import com.binance.connector.client.spot.websocket.api.model.UserDataStreamSubscribeResponse;
-import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeRequest;
-import com.binance.connector.client.spot.websocket.api.model.UserDataStreamUnsubscribeResponse;
+import com.binance.connector.client.spot.websocket.api.model.*;
 import org.eclipse.jetty.websocket.api.RemoteEndpoint;
 import org.eclipse.jetty.websocket.api.Session;
 import org.eclipse.jetty.websocket.client.WebSocketClient;
@@ -91,7 +88,7 @@ public class UserDataStreamApiTest {
      */
     @Test
     public void userDataStreamSubscribeTest() throws ApiException, URISyntaxException, IOException {
-        StreamResponse<UserDataStreamSubscribeResponse, UserDataStreamEventsResponse> userDataStreamSubscribe = api.userDataStreamSubscribe();
+        StreamResponse<UserDataStreamSubscribeResponse, UserDataStreamEventsResponse> userDataStreamSubscribe = api.userDataStreamSubscribe(new UserDataStreamSubscribeRequest());
         ArgumentCaptor<RequestWrapperDTO<BaseRequestDTO, UserDataStreamSubscribeResponse>>
                 callArgumentCaptor = ArgumentCaptor.forClass(RequestWrapperDTO.class);
         Mockito.verify(connectionSpy).innerSend(callArgumentCaptor.capture());

@@ -31,32 +31,31 @@ import java.util.HashSet;
 import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
-/** If a reference price is set: */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
-public class ReferencePriceResponse1 {
+/** DeleteOpenOrdersResponseInnerOrdersInner */
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
+public class DeleteOpenOrdersResponseInnerOrdersInner {
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
     @SerializedName(SERIALIZED_NAME_SYMBOL)
     @jakarta.annotation.Nullable
     private String symbol;
 
-    public static final String SERIALIZED_NAME_REFERENCE_PRICE = "referencePrice";
+    public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
 
-    @SerializedName(SERIALIZED_NAME_REFERENCE_PRICE)
+    @SerializedName(SERIALIZED_NAME_ORDER_ID)
     @jakarta.annotation.Nullable
-    private String referencePrice;
+    private Long orderId;
 
-    public static final String SERIALIZED_NAME_TIMESTAMP = "timestamp";
+    public static final String SERIALIZED_NAME_CLIENT_ORDER_ID = "clientOrderId";
 
-    @SerializedName(SERIALIZED_NAME_TIMESTAMP)
+    @SerializedName(SERIALIZED_NAME_CLIENT_ORDER_ID)
     @jakarta.annotation.Nullable
-    private Long timestamp;
+    private String clientOrderId;
 
-    public ReferencePriceResponse1() {}
+    public DeleteOpenOrdersResponseInnerOrdersInner() {}
 
-    public ReferencePriceResponse1 symbol(@jakarta.annotation.Nullable String symbol) {
+    public DeleteOpenOrdersResponseInnerOrdersInner symbol(
+            @jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
         return this;
     }
@@ -75,43 +74,44 @@ public class ReferencePriceResponse1 {
         this.symbol = symbol;
     }
 
-    public ReferencePriceResponse1 referencePrice(
-            @jakarta.annotation.Nullable String referencePrice) {
-        this.referencePrice = referencePrice;
+    public DeleteOpenOrdersResponseInnerOrdersInner orderId(
+            @jakarta.annotation.Nullable Long orderId) {
+        this.orderId = orderId;
         return this;
     }
 
     /**
-     * Reference price. Can be &#x60;null&#x60; if no reference price is set.
+     * Get orderId
      *
-     * @return referencePrice
+     * @return orderId
      */
     @jakarta.annotation.Nullable
-    public String getReferencePrice() {
-        return referencePrice;
+    public Long getOrderId() {
+        return orderId;
     }
 
-    public void setReferencePrice(@jakarta.annotation.Nullable String referencePrice) {
-        this.referencePrice = referencePrice;
+    public void setOrderId(@jakarta.annotation.Nullable Long orderId) {
+        this.orderId = orderId;
     }
 
-    public ReferencePriceResponse1 timestamp(@jakarta.annotation.Nullable Long timestamp) {
-        this.timestamp = timestamp;
+    public DeleteOpenOrdersResponseInnerOrdersInner clientOrderId(
+            @jakarta.annotation.Nullable String clientOrderId) {
+        this.clientOrderId = clientOrderId;
         return this;
     }
 
     /**
-     * Timestamp when reference price was valid.
+     * Get clientOrderId
      *
-     * @return timestamp
+     * @return clientOrderId
      */
     @jakarta.annotation.Nullable
-    public Long getTimestamp() {
-        return timestamp;
+    public String getClientOrderId() {
+        return clientOrderId;
     }
 
-    public void setTimestamp(@jakarta.annotation.Nullable Long timestamp) {
-        this.timestamp = timestamp;
+    public void setClientOrderId(@jakarta.annotation.Nullable String clientOrderId) {
+        this.clientOrderId = clientOrderId;
     }
 
     @Override
@@ -122,24 +122,26 @@ public class ReferencePriceResponse1 {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        ReferencePriceResponse1 referencePriceResponse1 = (ReferencePriceResponse1) o;
-        return Objects.equals(this.symbol, referencePriceResponse1.symbol)
-                && Objects.equals(this.referencePrice, referencePriceResponse1.referencePrice)
-                && Objects.equals(this.timestamp, referencePriceResponse1.timestamp);
+        DeleteOpenOrdersResponseInnerOrdersInner deleteOpenOrdersResponseInnerOrdersInner =
+                (DeleteOpenOrdersResponseInnerOrdersInner) o;
+        return Objects.equals(this.symbol, deleteOpenOrdersResponseInnerOrdersInner.symbol)
+                && Objects.equals(this.orderId, deleteOpenOrdersResponseInnerOrdersInner.orderId)
+                && Objects.equals(
+                        this.clientOrderId, deleteOpenOrdersResponseInnerOrdersInner.clientOrderId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(symbol, referencePrice, timestamp);
+        return Objects.hash(symbol, orderId, clientOrderId);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("class ReferencePriceResponse1 {\n");
+        sb.append("class DeleteOpenOrdersResponseInnerOrdersInner {\n");
         sb.append("		symbol: ").append(toIndentedString(symbol)).append("\n");
-        sb.append("		referencePrice: ").append(toIndentedString(referencePrice)).append("\n");
-        sb.append("		timestamp: ").append(toIndentedString(timestamp)).append("\n");
+        sb.append("		orderId: ").append(toIndentedString(orderId)).append("\n");
+        sb.append("		clientOrderId: ").append(toIndentedString(clientOrderId)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -151,14 +153,14 @@ public class ReferencePriceResponse1 {
         String symbolValueAsString = "";
         symbolValueAsString = symbolValue.toString();
         sb.append("symbol=").append(urlEncode(symbolValueAsString)).append("");
-        Object referencePriceValue = getReferencePrice();
-        String referencePriceValueAsString = "";
-        referencePriceValueAsString = referencePriceValue.toString();
-        sb.append("referencePrice=").append(urlEncode(referencePriceValueAsString)).append("");
-        Object timestampValue = getTimestamp();
-        String timestampValueAsString = "";
-        timestampValueAsString = timestampValue.toString();
-        sb.append("timestamp=").append(urlEncode(timestampValueAsString)).append("");
+        Object orderIdValue = getOrderId();
+        String orderIdValueAsString = "";
+        orderIdValueAsString = orderIdValue.toString();
+        sb.append("orderId=").append(urlEncode(orderIdValueAsString)).append("");
+        Object clientOrderIdValue = getClientOrderId();
+        String clientOrderIdValueAsString = "";
+        clientOrderIdValueAsString = clientOrderIdValue.toString();
+        sb.append("clientOrderId=").append(urlEncode(clientOrderIdValueAsString)).append("");
         return sb.toString();
     }
 
@@ -188,8 +190,8 @@ public class ReferencePriceResponse1 {
         // a set of all properties/fields (JSON key names)
         openapiFields = new HashSet<String>();
         openapiFields.add("symbol");
-        openapiFields.add("referencePrice");
-        openapiFields.add("timestamp");
+        openapiFields.add("orderId");
+        openapiFields.add("clientOrderId");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();
@@ -199,17 +201,20 @@ public class ReferencePriceResponse1 {
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
-     * @throws IOException if the JSON Element is invalid with respect to ReferencePriceResponse1
+     * @throws IOException if the JSON Element is invalid with respect to
+     *     DeleteOpenOrdersResponseInnerOrdersInner
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         if (jsonElement == null) {
-            if (!ReferencePriceResponse1.openapiRequiredFields
+            if (!DeleteOpenOrdersResponseInnerOrdersInner.openapiRequiredFields
                     .isEmpty()) { // has required fields but JSON element is null
                 throw new IllegalArgumentException(
                         String.format(
-                                "The required field(s) %s in ReferencePriceResponse1 is not found"
-                                        + " in the empty JSON string",
-                                ReferencePriceResponse1.openapiRequiredFields.toString()));
+                                "The required field(s) %s in"
+                                    + " DeleteOpenOrdersResponseInnerOrdersInner is not found in"
+                                    + " the empty JSON string",
+                                DeleteOpenOrdersResponseInnerOrdersInner.openapiRequiredFields
+                                        .toString()));
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -221,13 +226,13 @@ public class ReferencePriceResponse1 {
                                     + " but got `%s`",
                             jsonObj.get("symbol").toString()));
         }
-        if ((jsonObj.get("referencePrice") != null && !jsonObj.get("referencePrice").isJsonNull())
-                && !jsonObj.get("referencePrice").isJsonPrimitive()) {
+        if ((jsonObj.get("clientOrderId") != null && !jsonObj.get("clientOrderId").isJsonNull())
+                && !jsonObj.get("clientOrderId").isJsonPrimitive()) {
             throw new IllegalArgumentException(
                     String.format(
-                            "Expected the field `referencePrice` to be a primitive type in the JSON"
+                            "Expected the field `clientOrderId` to be a primitive type in the JSON"
                                     + " string but got `%s`",
-                            jsonObj.get("referencePrice").toString()));
+                            jsonObj.get("clientOrderId").toString()));
         }
     }
 
@@ -235,25 +240,29 @@ public class ReferencePriceResponse1 {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!ReferencePriceResponse1.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'ReferencePriceResponse1' and its
-                // subtypes
+            if (!DeleteOpenOrdersResponseInnerOrdersInner.class.isAssignableFrom(
+                    type.getRawType())) {
+                return null; // this class only serializes
+                // 'DeleteOpenOrdersResponseInnerOrdersInner' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<ReferencePriceResponse1> thisAdapter =
-                    gson.getDelegateAdapter(this, TypeToken.get(ReferencePriceResponse1.class));
+            final TypeAdapter<DeleteOpenOrdersResponseInnerOrdersInner> thisAdapter =
+                    gson.getDelegateAdapter(
+                            this, TypeToken.get(DeleteOpenOrdersResponseInnerOrdersInner.class));
 
             return (TypeAdapter<T>)
-                    new TypeAdapter<ReferencePriceResponse1>() {
+                    new TypeAdapter<DeleteOpenOrdersResponseInnerOrdersInner>() {
                         @Override
-                        public void write(JsonWriter out, ReferencePriceResponse1 value)
+                        public void write(
+                                JsonWriter out, DeleteOpenOrdersResponseInnerOrdersInner value)
                                 throws IOException {
                             JsonElement obj = thisAdapter.toJsonTree(value).getAsJsonObject();
                             elementAdapter.write(out, obj);
                         }
 
                         @Override
-                        public ReferencePriceResponse1 read(JsonReader in) throws IOException {
+                        public DeleteOpenOrdersResponseInnerOrdersInner read(JsonReader in)
+                                throws IOException {
                             JsonElement jsonElement = elementAdapter.read(in);
                             // validateJsonElement(jsonElement);
                             return thisAdapter.fromJsonTree(jsonElement);
@@ -263,18 +272,20 @@ public class ReferencePriceResponse1 {
     }
 
     /**
-     * Create an instance of ReferencePriceResponse1 given an JSON string
+     * Create an instance of DeleteOpenOrdersResponseInnerOrdersInner given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of ReferencePriceResponse1
-     * @throws IOException if the JSON string is invalid with respect to ReferencePriceResponse1
+     * @return An instance of DeleteOpenOrdersResponseInnerOrdersInner
+     * @throws IOException if the JSON string is invalid with respect to
+     *     DeleteOpenOrdersResponseInnerOrdersInner
      */
-    public static ReferencePriceResponse1 fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, ReferencePriceResponse1.class);
+    public static DeleteOpenOrdersResponseInnerOrdersInner fromJson(String jsonString)
+            throws IOException {
+        return JSON.getGson().fromJson(jsonString, DeleteOpenOrdersResponseInnerOrdersInner.class);
     }
 
     /**
-     * Convert an instance of ReferencePriceResponse1 to an JSON string
+     * Convert an instance of DeleteOpenOrdersResponseInnerOrdersInner to an JSON string
      *
      * @return JSON string
      */

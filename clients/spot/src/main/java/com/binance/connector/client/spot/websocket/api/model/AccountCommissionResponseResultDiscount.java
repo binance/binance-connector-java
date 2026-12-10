@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** Discount on standard commissions when paying in BNB. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountCommissionResponseResultDiscount extends BaseDTO {
     public static final String SERIALIZED_NAME_ENABLED_FOR_ACCOUNT = "enabledForAccount";
 
@@ -132,7 +130,8 @@ public class AccountCommissionResponseResultDiscount extends BaseDTO {
     }
 
     /**
-     * Standard commission is reduced by this rate when paying commission in BNB.
+     * Multiplier applied to the standard commission when paying commission in BNB (e.g. 0.75 &#x3D;
+     * 75% of the standard commission is charged).
      *
      * @return discount
      */

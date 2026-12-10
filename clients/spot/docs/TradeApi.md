@@ -461,7 +461,7 @@ No authorization required
 
 OPO (TRADE)
 
-Place an OPO.  * OPOs add 2 orders to the EXCHANGE_MAX_NUM_ORDERS filter and MAX_NUM_ORDERS filter.  Weight(IP): 1  Unfilled Order Count: 2  Security Type: TRADE  Notes: **Data Source:** Matching Engine  Response Notes: **Note:** The payload above does not show all fields that can appear. Please refer to Conditional fields in Order Responses.
+Place an OPO.  * The working order must be &#x60;LIMIT&#x60; or &#x60;LIMIT_MAKER&#x60;. * OPOs add 2 orders to the EXCHANGE_MAX_NUM_ORDERS filter and MAX_NUM_ORDERS filter.  Weight(IP): 1  Unfilled Order Count: 2  Security Type: TRADE  Notes: **Data Source:** Matching Engine  Response Notes: **Note:** The payload above does not show all fields that can appear. Please refer to Conditional fields in Order Responses.
 
 ### Example
 ```java
@@ -523,7 +523,7 @@ No authorization required
 
 OPOCO (TRADE)
 
-Place an OPOCO.  Weight(IP): 1  Unfilled Order Count: 3  Security Type: TRADE  Notes: **Data Source:** Matching Engine  Response Notes: **Note:** The payload above does not show all fields that can appear. Please refer to Conditional fields in Order Responses.
+Place an OPOCO.  * The working order must be &#x60;LIMIT&#x60; or &#x60;LIMIT_MAKER&#x60;.  Weight(IP): 1  Unfilled Order Count: 3  Security Type: TRADE  Notes: **Data Source:** Matching Engine  Response Notes: **Note:** The payload above does not show all fields that can appear. Please refer to Conditional fields in Order Responses.
 
 ### Example
 ```java

@@ -1,5 +1,396 @@
 # Changelog
 
+## 12.0.0 - 2026-12-10
+
+### Changed (111)
+
+#### REST API
+
+- Added parameter `aboveQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOco()` (`POST /api/v3/orderList/oco`)
+- Added parameter `belowQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOco()` (`POST /api/v3/orderList/oco`)
+- Added parameter `pendingAboveQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOtoco()` (`POST /api/v3/orderList/otoco`)
+- Added parameter `pendingBelowQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOtoco()` (`POST /api/v3/orderList/otoco`)
+- Added parameter `pendingQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOto()` (`POST /api/v3/orderList/oto`)
+- Added parameter `quoteNotionalLimit`
+  - affected methods:
+    - `newOrder()` (`POST /api/v3/order`)
+    - `orderCancelReplace()` (`POST /api/v3/order/cancelReplace`)
+    - `orderTest()` (`POST /api/v3/order/test`)
+- Added parameter `workingQuoteNotionalLimit`
+  - affected methods:
+    - `orderListOpo()` (`POST /api/v3/orderList/opo`)
+    - `orderListOpoco()` (`POST /api/v3/orderList/opoco`)
+    - `orderListOto()` (`POST /api/v3/orderList/oto`)
+    - `orderListOtoco()` (`POST /api/v3/orderList/otoco`)
+- Modified parameter `aboveIcebergQty`:
+  - type `integer` → `number`
+  - format `int64` → `float`
+  - affected methods:
+    - `orderListOco()` (`POST /api/v3/orderList/oco`)
+- Modified parameter `belowIcebergQty`:
+  - type `integer` → `number`
+  - format `int64` → `float`
+  - affected methods:
+    - `orderListOco()` (`POST /api/v3/orderList/oco`)
+- Modified parameter `symbolStatus`:
+  - enum added: `CANCEL_ONLY`
+  - affected methods:
+    - `depth()` (`GET /api/v3/depth`)
+    - `exchangeInfo()` (`GET /api/v3/exchangeInfo`)
+    - `executionRules()` (`GET /api/v3/executionRules`)
+    - `referencePriceCalculation()` (`GET /api/v3/referencePrice/calculation`)
+    - `ticker()` (`GET /api/v3/ticker`)
+    - `ticker24hr()` (`GET /api/v3/ticker/24hr`)
+    - `tickerBookTicker()` (`GET /api/v3/ticker/bookTicker`)
+    - `tickerPrice()` (`GET /api/v3/ticker/price`)
+    - `tickerTradingDay()` (`GET /api/v3/ticker/tradingDay`)
+- Modified response for `exchangeInfo()` (`GET /api/v3/exchangeInfo`):
+  - `symbols`.items: property `limitQuoteNotionalLimitAllowed` added
+  - `symbols`.items: property `marketQuoteNotionalLimitAllowed` added
+  - `symbols`.items: item property `limitQuoteNotionalLimitAllowed` added
+  - `symbols`.items: item property `marketQuoteNotionalLimitAllowed` added
+
+- Modified response for `deleteOpenOrders()` (`DELETE /api/v3/openOrders`):
+  - items: property `contingencyType` added
+  - items: property `expiryReason` added
+  - items: property `icebergQty` added
+  - items: property `listClientOrderId` added
+  - items: property `listOrderStatus` added
+  - items: property `listStatusType` added
+  - items: property `orderReports` added
+  - items: property `orders` added
+  - items: property `pegOffsetType` added
+  - items: property `pegOffsetValue` added
+  - items: property `pegPriceType` added
+  - items: property `peggedPrice` added
+  - items: property `preventedMatchId` added
+  - items: property `preventedQuantity` added
+  - items: property `stopPrice` added
+  - items: property `strategyId` added
+  - items: property `strategyType` added
+  - items: property `trailingDelta` added
+  - items: property `trailingTime` added
+  - items: property `transactionTime` added
+  - items: property `usedSor` added
+  - items: property `workingFloor` added
+  - items: item property `contingencyType` added
+  - items: item property `expiryReason` added
+  - items: item property `icebergQty` added
+  - items: item property `listClientOrderId` added
+  - items: item property `listOrderStatus` added
+  - items: item property `listStatusType` added
+  - items: item property `orderReports` added
+  - items: item property `orders` added
+  - items: item property `pegOffsetType` added
+  - items: item property `pegOffsetValue` added
+  - items: item property `pegPriceType` added
+  - items: item property `peggedPrice` added
+  - items: item property `preventedMatchId` added
+  - items: item property `preventedQuantity` added
+  - items: item property `stopPrice` added
+  - items: item property `strategyId` added
+  - items: item property `strategyType` added
+  - items: item property `trailingDelta` added
+  - items: item property `trailingTime` added
+  - items: item property `transactionTime` added
+  - items: item property `usedSor` added
+  - items: item property `workingFloor` added
+
+- Modified response for `newOrder()` (`POST /api/v3/order`):
+  - property `expiryReason` added
+  - property `icebergQty` added
+  - property `pegOffsetType` added
+  - property `pegOffsetValue` added
+  - property `pegPriceType` added
+  - property `peggedPrice` added
+  - property `preventedMatchId` added
+  - property `preventedQuantity` added
+  - property `stopPrice` added
+  - property `strategyId` added
+  - property `strategyType` added
+  - property `trailingDelta` added
+  - property `trailingTime` added
+  - property `usedSor` added
+  - property `workingFloor` added
+
+- Modified response for `referencePrice()` (`GET /api/v3/referencePrice`):
+  - property `referencePrice` added
+  - property `symbol` added
+  - property `timestamp` added
+  - oneOf removed 2 schema(s)
+
+- Modified response for `sorOrder()` (`POST /api/v3/sor/order`):
+  - property `expiryReason` added
+  - property `icebergQty` added
+  - property `pegOffsetType` added
+  - property `pegOffsetValue` added
+  - property `pegPriceType` added
+  - property `peggedPrice` added
+  - property `preventedMatchId` added
+  - property `preventedQuantity` added
+  - property `stopPrice` added
+  - property `strategyId` added
+  - property `strategyType` added
+  - property `trailingDelta` added
+  - property `trailingTime` added
+
+- Added response field `expiryReason`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `icebergQty`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `pegOffsetType`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `pegOffsetValue`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `pegPriceType`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `peggedPrice`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `preventedMatchId`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `preventedQuantity`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `stopPrice`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `strategyId`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `strategyType`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `trailingDelta`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `trailingTime`
+  - affected events:
+    - `newOrderResponse`
+    - `sorOrderResponse`
+- Added response field `usedSor`
+  - affected events:
+    - `newOrderResponse`
+- Added response field `workingFloor`
+  - affected events:
+    - `newOrderResponse`
+- Added response field `referencePrice`
+  - affected events:
+    - `referencePriceResponse`
+- Added response field `symbol`
+  - affected events:
+    - `referencePriceResponse`
+- Added response field `timestamp`
+  - affected events:
+    - `referencePriceResponse`
+- Modified response field `symbols`:
+  - items: property `limitQuoteNotionalLimitAllowed` added
+  - items: property `marketQuoteNotionalLimitAllowed` added
+  - items: item property `limitQuoteNotionalLimitAllowed` added
+  - items: item property `marketQuoteNotionalLimitAllowed` added
+  - affected events:
+    - `exchangeInfoResponse`
+- Removed response schema `referencePriceResponse1`
+- Removed response schema `referencePriceResponse2`
+- Modified response schema `deleteOpenOrdersResponse`:
+  - items: property `contingencyType` added
+  - items: property `expiryReason` added
+  - items: property `icebergQty` added
+  - items: property `listClientOrderId` added
+  - items: property `listOrderStatus` added
+  - items: property `listStatusType` added
+  - items: property `orderReports` added
+  - items: property `orders` added
+  - items: property `pegOffsetType` added
+  - items: property `pegOffsetValue` added
+  - items: property `pegPriceType` added
+  - items: property `peggedPrice` added
+  - items: property `preventedMatchId` added
+  - items: property `preventedQuantity` added
+  - items: property `stopPrice` added
+  - items: property `strategyId` added
+  - items: property `strategyType` added
+  - items: property `trailingDelta` added
+  - items: property `trailingTime` added
+  - items: property `transactionTime` added
+  - items: property `usedSor` added
+  - items: property `workingFloor` added
+  - items: item property `contingencyType` added
+  - items: item property `expiryReason` added
+  - items: item property `icebergQty` added
+  - items: item property `listClientOrderId` added
+  - items: item property `listOrderStatus` added
+  - items: item property `listStatusType` added
+  - items: item property `orderReports` added
+  - items: item property `orders` added
+  - items: item property `pegOffsetType` added
+  - items: item property `pegOffsetValue` added
+  - items: item property `pegPriceType` added
+  - items: item property `peggedPrice` added
+  - items: item property `preventedMatchId` added
+  - items: item property `preventedQuantity` added
+  - items: item property `stopPrice` added
+  - items: item property `strategyId` added
+  - items: item property `strategyType` added
+  - items: item property `trailingDelta` added
+  - items: item property `trailingTime` added
+  - items: item property `transactionTime` added
+  - items: item property `usedSor` added
+  - items: item property `workingFloor` added
+
+#### WebSocket API
+
+- Added parameter `aboveQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOco()` (`orderList.place.oco` method)
+- Added parameter `belowQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOco()` (`orderList.place.oco` method)
+- Added parameter `filter`
+  - affected methods:
+    - `userDataStreamSubscribe()` (`userDataStream.subscribe` method)
+    - `userDataStreamSubscribeSignature()` (`userDataStream.subscribe.signature` method)
+- Added parameter `pendingAboveQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOtoco()` (`orderList.place.otoco` method)
+- Added parameter `pendingBelowQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOtoco()` (`orderList.place.otoco` method)
+- Added parameter `pendingQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOto()` (`orderList.place.oto` method)
+- Added parameter `quoteNotionalLimit`
+  - affected methods:
+    - `orderCancelReplace()` (`order.cancelReplace` method)
+    - `orderPlace()` (`order.place` method)
+    - `orderTest()` (`order.test` method)
+- Added parameter `workingQuoteNotionalLimit`
+  - affected methods:
+    - `orderListPlaceOpo()` (`orderList.place.opo` method)
+    - `orderListPlaceOpoco()` (`orderList.place.opoco` method)
+    - `orderListPlaceOto()` (`orderList.place.oto` method)
+    - `orderListPlaceOtoco()` (`orderList.place.otoco` method)
+- Modified parameter `aboveIcebergQty`:
+  - type `integer` → `number`
+  - format `int64` → `float`
+  - affected methods:
+    - `orderListPlaceOco()` (`orderList.place.oco` method)
+- Modified parameter `belowIcebergQty`:
+  - type `integer` → `number`
+  - format `int64` → `float`
+  - affected methods:
+    - `orderListPlaceOco()` (`orderList.place.oco` method)
+- Modified parameter `symbolStatus`:
+  - enum added: `CANCEL_ONLY`
+  - affected methods:
+    - `depth()` (`depth` method)
+    - `exchangeInfo()` (`exchangeInfo` method)
+    - `executionRules()` (`executionRules` method)
+    - `referencePriceCalculation()` (`referencePrice.calculation` method)
+    - `ticker()` (`ticker` method)
+    - `ticker24hr()` (`ticker.24hr` method)
+    - `tickerBook()` (`ticker.book` method)
+    - `tickerPrice()` (`ticker.price` method)
+    - `tickerTradingDay()` (`ticker.tradingDay` method)
+- Modified response for `exchangeInfo()` (`exchangeInfo` method):
+  - `symbols`.items: property `limitQuoteNotionalLimitAllowed` added
+  - `symbols`.items: property `marketQuoteNotionalLimitAllowed` added
+  - `symbols`.items: item property `limitQuoteNotionalLimitAllowed` added
+  - `symbols`.items: item property `marketQuoteNotionalLimitAllowed` added
+
+- Modified response for `klines()` (`klines` method):
+  - `result`.items: minItems `12` → `0`
+  - `result`.items: maxItems `12` → `null`
+
+- Modified response for `referencePrice()` (`referencePrice` method):
+  - property `id` added
+  - property `rateLimits` added
+  - property `result` added
+  - property `status` added
+  - oneOf removed 2 schema(s)
+
+- Modified response for `uiKlines()` (`uiKlines` method):
+  - `result`.items: minItems `12` → `0`
+  - `result`.items: maxItems `12` → `null`
+
+- Added response field `Qq`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `executionReport`
+- Added response field `eV`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `executionReport`
+- Added response field `id`
+  - affected events:
+    - `referencePriceResponse`
+- Added response field `rateLimits`
+  - affected events:
+    - `referencePriceResponse`
+- Added response field `result`
+  - affected events:
+    - `referencePriceResponse`
+- Added response field `status`
+  - affected events:
+    - `referencePriceResponse`
+- Modified response field `symbols`:
+  - items: property `limitQuoteNotionalLimitAllowed` added
+  - items: property `marketQuoteNotionalLimitAllowed` added
+  - items: item property `limitQuoteNotionalLimitAllowed` added
+  - items: item property `marketQuoteNotionalLimitAllowed` added
+  - affected events:
+    - `exchangeInfoResponse`
+- Modified response field `result`:
+  - items: minItems `12` → `0`
+  - items: maxItems `12` → `null`
+  - affected events:
+    - `klinesResponse`
+    - `uiKlinesResponse`
+- Added response schema `klinesItem`
+- Added response schema `uiKlinesItem`
+- Removed response schema `referencePriceResponse1`
+- Removed response schema `referencePriceResponse2`
+- Marked `orderListPlace()` (`orderList.place` method) as deprecated.
+
+#### WebSocket Streams
+
+- Added response field `Qq`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `executionReport`
+- Added response field `eV`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `executionReport`
+
 ## 11.0.2 - 2026-10-01
 
 - Update parent pom to 1.1.4

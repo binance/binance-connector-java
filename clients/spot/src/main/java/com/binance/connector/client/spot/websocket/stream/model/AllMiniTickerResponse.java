@@ -33,9 +33,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** AllMiniTickerResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AllMiniTickerResponse extends ArrayList<AllMiniTickerResponseInner> {
     public AllMiniTickerResponse() {}
 

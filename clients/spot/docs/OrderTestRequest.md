@@ -27,6 +27,7 @@
 |**pegPriceType** | **PegPriceType** |  |  [optional] |
 |**pegOffsetValue** | **Integer** | Price level for pegging (max: 100). See Pegged Orders |  [optional] |
 |**pegOffsetType** | **PegOffsetType** |  |  [optional] |
+|**quoteNotionalLimit** | **Double** | For orders on the BUY side only. Maximum quote-asset notional the order may consume. See Quote Notional Limit. |  [optional] |
 |**recvWindow** | **Double** | Supports up to three decimal places of precision (e.g., 6000.346) so that microseconds may be specified. |  [optional] |
 
 

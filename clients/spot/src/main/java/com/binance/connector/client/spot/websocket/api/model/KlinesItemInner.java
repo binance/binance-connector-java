@@ -31,20 +31,16 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.hibernate.validator.constraints.*;
 
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
-public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
-    private static final Logger log =
-            Logger.getLogger(KlinesResponseResultInnerInner.class.getName());
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
+public class KlinesItemInner extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(KlinesItemInner.class.getName());
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!KlinesResponseResultInnerInner.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'KlinesResponseResultInnerInner' and its
-                // subtypes
+            if (!KlinesItemInner.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'KlinesItemInner' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<Long> adapterLong =
@@ -53,9 +49,9 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
                     gson.getDelegateAdapter(this, TypeToken.get(String.class));
 
             return (TypeAdapter<T>)
-                    new TypeAdapter<KlinesResponseResultInnerInner>() {
+                    new TypeAdapter<KlinesItemInner>() {
                         @Override
-                        public void write(JsonWriter out, KlinesResponseResultInnerInner value)
+                        public void write(JsonWriter out, KlinesItemInner value)
                                 throws IOException {
                             if (value == null || value.getActualInstance() == null) {
                                 elementAdapter.write(out, null);
@@ -86,8 +82,7 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
                         }
 
                         @Override
-                        public KlinesResponseResultInnerInner read(JsonReader in)
-                                throws IOException {
+                        public KlinesItemInner read(JsonReader in) throws IOException {
                             Object deserialized = null;
                             JsonElement jsonElement = elementAdapter.read(in);
 
@@ -142,16 +137,14 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
                             }
 
                             if (match == 1) {
-                                KlinesResponseResultInnerInner ret =
-                                        new KlinesResponseResultInnerInner();
+                                KlinesItemInner ret = new KlinesItemInner();
                                 ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                                 return ret;
                             }
 
                             throw new IOException(
                                     String.format(
-                                            "Failed deserialization for"
-                                                    + " KlinesResponseResultInnerInner: %d classes"
+                                            "Failed deserialization for KlinesItemInner: %d classes"
                                                     + " match result, expected 1. Detailed failure"
                                                     + " message for oneOf schemas: %s. JSON: %s",
                                             match, errorMessages, jsonElement.toString()));
@@ -163,11 +156,11 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
     // store a list of schema names defined in oneOf
     public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
 
-    public KlinesResponseResultInnerInner() {
+    public KlinesItemInner() {
         super("oneOf", Boolean.FALSE);
     }
 
-    public KlinesResponseResultInnerInner(Object o) {
+    public KlinesItemInner(Object o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
@@ -179,7 +172,7 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
 
     @Override
     public Map<String, Class<?>> getSchemas() {
-        return KlinesResponseResultInnerInner.schemas;
+        return KlinesItemInner.schemas;
     }
 
     /**
@@ -240,8 +233,7 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
-     * @throws IOException if the JSON Element is invalid with respect to
-     *     KlinesResponseResultInnerInner
+     * @throws IOException if the JSON Element is invalid with respect to KlinesItemInner
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate oneOf schemas one by one
@@ -280,28 +272,26 @@ public class KlinesResponseResultInnerInner extends AbstractOpenApiSchema {
         if (validCount != 1) {
             throw new IOException(
                     String.format(
-                            "The JSON string is invalid for KlinesResponseResultInnerInner with"
-                                    + " oneOf schemas: Long, String. %d class(es) match the result,"
-                                    + " expected 1. Detailed failure message for oneOf schemas: %s."
-                                    + " JSON: %s",
+                            "The JSON string is invalid for KlinesItemInner with oneOf schemas:"
+                                    + " Long, String. %d class(es) match the result, expected 1."
+                                    + " Detailed failure message for oneOf schemas: %s. JSON: %s",
                             validCount, errorMessages, jsonElement.toString()));
         }
     }
 
     /**
-     * Create an instance of KlinesResponseResultInnerInner given an JSON string
+     * Create an instance of KlinesItemInner given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of KlinesResponseResultInnerInner
-     * @throws IOException if the JSON string is invalid with respect to
-     *     KlinesResponseResultInnerInner
+     * @return An instance of KlinesItemInner
+     * @throws IOException if the JSON string is invalid with respect to KlinesItemInner
      */
-    public static KlinesResponseResultInnerInner fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, KlinesResponseResultInnerInner.class);
+    public static KlinesItemInner fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, KlinesItemInner.class);
     }
 
     /**
-     * Convert an instance of KlinesResponseResultInnerInner to an JSON string
+     * Convert an instance of KlinesItemInner to an JSON string
      *
      * @return JSON string
      */

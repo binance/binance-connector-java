@@ -151,7 +151,7 @@ No authorization required
 
 Order book
 
-Get current order book.  Note that this request returns limited market depth.  If you need to continuously monitor order book updates, please consider using WebSocket Streams:   * &#x60;&lt;symbol&gt;@depth&lt;levels&gt;&#x60;   * &#x60;&lt;symbol&gt;@depth&#x60;  You can use &#x60;depth&#x60; request together with &#x60;&lt;symbol&gt;@depth&#x60; streams to maintain a local order book.  Weight: Adjusted based on the limit:  |Limit|Request Weight ------|------- 1-100|  5 101-500| 25 501-1000| 50 1001-5000| 250  Security Type: NONE  Notes: **Data Source:** Memory
+Get current order book.  Note that this request returns limited market depth.  If you need to continuously monitor order book updates, please consider using WebSocket Streams:   * &#x60;&lt;symbol&gt;@depth&lt;levels&gt;&#x60;   * &#x60;&lt;symbol&gt;@depth&#x60;  You can use &#x60;depth&#x60; request together with &#x60;&lt;symbol&gt;@depth&#x60; streams to maintain a local order book.  Weight: Adjusted based on the limit:  |Limit|Request Weight ------|------- 1-100|  5 101-500| 25 501-1000| 50 1001-5000| 250 5001-7500| 500  Security Type: NONE  Notes: **Data Source:** Memory
 
 ### Example
 ```java

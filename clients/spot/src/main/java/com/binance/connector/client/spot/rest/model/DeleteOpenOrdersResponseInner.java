@@ -14,6 +14,7 @@ package com.binance.connector.client.spot.rest.model;
 
 import com.binance.connector.client.spot.rest.JSON;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
@@ -22,25 +23,76 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** DeleteOpenOrdersResponseInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DeleteOpenOrdersResponseInner {
+    public static final String SERIALIZED_NAME_ORDER_LIST_ID = "orderListId";
+
+    @SerializedName(SERIALIZED_NAME_ORDER_LIST_ID)
+    @jakarta.annotation.Nullable
+    private Long orderListId;
+
+    public static final String SERIALIZED_NAME_CONTINGENCY_TYPE = "contingencyType";
+
+    @SerializedName(SERIALIZED_NAME_CONTINGENCY_TYPE)
+    @jakarta.annotation.Nullable
+    private String contingencyType;
+
+    public static final String SERIALIZED_NAME_LIST_STATUS_TYPE = "listStatusType";
+
+    @SerializedName(SERIALIZED_NAME_LIST_STATUS_TYPE)
+    @jakarta.annotation.Nullable
+    private String listStatusType;
+
+    public static final String SERIALIZED_NAME_LIST_ORDER_STATUS = "listOrderStatus";
+
+    @SerializedName(SERIALIZED_NAME_LIST_ORDER_STATUS)
+    @jakarta.annotation.Nullable
+    private String listOrderStatus;
+
+    public static final String SERIALIZED_NAME_LIST_CLIENT_ORDER_ID = "listClientOrderId";
+
+    @SerializedName(SERIALIZED_NAME_LIST_CLIENT_ORDER_ID)
+    @jakarta.annotation.Nullable
+    private String listClientOrderId;
+
+    public static final String SERIALIZED_NAME_TRANSACTION_TIME = "transactionTime";
+
+    @SerializedName(SERIALIZED_NAME_TRANSACTION_TIME)
+    @jakarta.annotation.Nullable
+    private Long transactionTime;
+
     public static final String SERIALIZED_NAME_SYMBOL = "symbol";
 
     @SerializedName(SERIALIZED_NAME_SYMBOL)
     @jakarta.annotation.Nullable
     private String symbol;
+
+    public static final String SERIALIZED_NAME_ORDERS = "orders";
+
+    @SerializedName(SERIALIZED_NAME_ORDERS)
+    @jakarta.annotation.Nullable
+    private List<@Valid DeleteOpenOrdersResponseInnerOrdersInner> orders;
+
+    public static final String SERIALIZED_NAME_ORDER_REPORTS = "orderReports";
+
+    @SerializedName(SERIALIZED_NAME_ORDER_REPORTS)
+    @jakarta.annotation.Nullable
+    private List<@Valid DeleteOpenOrdersResponseInnerOrderReportsInner> orderReports;
 
     public static final String SERIALIZED_NAME_ORIG_CLIENT_ORDER_ID = "origClientOrderId";
 
@@ -53,12 +105,6 @@ public class DeleteOpenOrdersResponseInner {
     @SerializedName(SERIALIZED_NAME_ORDER_ID)
     @jakarta.annotation.Nullable
     private Long orderId;
-
-    public static final String SERIALIZED_NAME_ORDER_LIST_ID = "orderListId";
-
-    @SerializedName(SERIALIZED_NAME_ORDER_LIST_ID)
-    @jakarta.annotation.Nullable
-    private Long orderListId;
 
     public static final String SERIALIZED_NAME_CLIENT_ORDER_ID = "clientOrderId";
 
@@ -126,6 +172,42 @@ public class DeleteOpenOrdersResponseInner {
     @jakarta.annotation.Nullable
     private String side;
 
+    public static final String SERIALIZED_NAME_STOP_PRICE = "stopPrice";
+
+    @SerializedName(SERIALIZED_NAME_STOP_PRICE)
+    @jakarta.annotation.Nullable
+    private String stopPrice;
+
+    public static final String SERIALIZED_NAME_TRAILING_DELTA = "trailingDelta";
+
+    @SerializedName(SERIALIZED_NAME_TRAILING_DELTA)
+    @jakarta.annotation.Nullable
+    private Long trailingDelta;
+
+    public static final String SERIALIZED_NAME_TRAILING_TIME = "trailingTime";
+
+    @SerializedName(SERIALIZED_NAME_TRAILING_TIME)
+    @jakarta.annotation.Nullable
+    private Long trailingTime;
+
+    public static final String SERIALIZED_NAME_ICEBERG_QTY = "icebergQty";
+
+    @SerializedName(SERIALIZED_NAME_ICEBERG_QTY)
+    @jakarta.annotation.Nullable
+    private String icebergQty;
+
+    public static final String SERIALIZED_NAME_STRATEGY_ID = "strategyId";
+
+    @SerializedName(SERIALIZED_NAME_STRATEGY_ID)
+    @jakarta.annotation.Nullable
+    private Long strategyId;
+
+    public static final String SERIALIZED_NAME_STRATEGY_TYPE = "strategyType";
+
+    @SerializedName(SERIALIZED_NAME_STRATEGY_TYPE)
+    @jakarta.annotation.Nullable
+    private Long strategyType;
+
     public static final String SERIALIZED_NAME_SELF_TRADE_PREVENTION_MODE =
             "selfTradePreventionMode";
 
@@ -133,7 +215,181 @@ public class DeleteOpenOrdersResponseInner {
     @jakarta.annotation.Nullable
     private String selfTradePreventionMode;
 
+    public static final String SERIALIZED_NAME_PREVENTED_MATCH_ID = "preventedMatchId";
+
+    @SerializedName(SERIALIZED_NAME_PREVENTED_MATCH_ID)
+    @jakarta.annotation.Nullable
+    private Long preventedMatchId;
+
+    public static final String SERIALIZED_NAME_PREVENTED_QUANTITY = "preventedQuantity";
+
+    @SerializedName(SERIALIZED_NAME_PREVENTED_QUANTITY)
+    @jakarta.annotation.Nullable
+    private String preventedQuantity;
+
+    public static final String SERIALIZED_NAME_USED_SOR = "usedSor";
+
+    @SerializedName(SERIALIZED_NAME_USED_SOR)
+    @jakarta.annotation.Nullable
+    private Boolean usedSor;
+
+    public static final String SERIALIZED_NAME_WORKING_FLOOR = "workingFloor";
+
+    @SerializedName(SERIALIZED_NAME_WORKING_FLOOR)
+    @jakarta.annotation.Nullable
+    private String workingFloor;
+
+    public static final String SERIALIZED_NAME_PEG_PRICE_TYPE = "pegPriceType";
+
+    @SerializedName(SERIALIZED_NAME_PEG_PRICE_TYPE)
+    @jakarta.annotation.Nullable
+    private String pegPriceType;
+
+    public static final String SERIALIZED_NAME_PEG_OFFSET_TYPE = "pegOffsetType";
+
+    @SerializedName(SERIALIZED_NAME_PEG_OFFSET_TYPE)
+    @jakarta.annotation.Nullable
+    private String pegOffsetType;
+
+    public static final String SERIALIZED_NAME_PEG_OFFSET_VALUE = "pegOffsetValue";
+
+    @SerializedName(SERIALIZED_NAME_PEG_OFFSET_VALUE)
+    @jakarta.annotation.Nullable
+    private Long pegOffsetValue;
+
+    public static final String SERIALIZED_NAME_PEGGED_PRICE = "peggedPrice";
+
+    @SerializedName(SERIALIZED_NAME_PEGGED_PRICE)
+    @jakarta.annotation.Nullable
+    private String peggedPrice;
+
+    public static final String SERIALIZED_NAME_EXPIRY_REASON = "expiryReason";
+
+    @SerializedName(SERIALIZED_NAME_EXPIRY_REASON)
+    @jakarta.annotation.Nullable
+    private String expiryReason;
+
     public DeleteOpenOrdersResponseInner() {}
+
+    public DeleteOpenOrdersResponseInner orderListId(
+            @jakarta.annotation.Nullable Long orderListId) {
+        this.orderListId = orderListId;
+        return this;
+    }
+
+    /**
+     * Get orderListId
+     *
+     * @return orderListId
+     */
+    @jakarta.annotation.Nullable
+    public Long getOrderListId() {
+        return orderListId;
+    }
+
+    public void setOrderListId(@jakarta.annotation.Nullable Long orderListId) {
+        this.orderListId = orderListId;
+    }
+
+    public DeleteOpenOrdersResponseInner contingencyType(
+            @jakarta.annotation.Nullable String contingencyType) {
+        this.contingencyType = contingencyType;
+        return this;
+    }
+
+    /**
+     * Get contingencyType
+     *
+     * @return contingencyType
+     */
+    @jakarta.annotation.Nullable
+    public String getContingencyType() {
+        return contingencyType;
+    }
+
+    public void setContingencyType(@jakarta.annotation.Nullable String contingencyType) {
+        this.contingencyType = contingencyType;
+    }
+
+    public DeleteOpenOrdersResponseInner listStatusType(
+            @jakarta.annotation.Nullable String listStatusType) {
+        this.listStatusType = listStatusType;
+        return this;
+    }
+
+    /**
+     * Get listStatusType
+     *
+     * @return listStatusType
+     */
+    @jakarta.annotation.Nullable
+    public String getListStatusType() {
+        return listStatusType;
+    }
+
+    public void setListStatusType(@jakarta.annotation.Nullable String listStatusType) {
+        this.listStatusType = listStatusType;
+    }
+
+    public DeleteOpenOrdersResponseInner listOrderStatus(
+            @jakarta.annotation.Nullable String listOrderStatus) {
+        this.listOrderStatus = listOrderStatus;
+        return this;
+    }
+
+    /**
+     * Get listOrderStatus
+     *
+     * @return listOrderStatus
+     */
+    @jakarta.annotation.Nullable
+    public String getListOrderStatus() {
+        return listOrderStatus;
+    }
+
+    public void setListOrderStatus(@jakarta.annotation.Nullable String listOrderStatus) {
+        this.listOrderStatus = listOrderStatus;
+    }
+
+    public DeleteOpenOrdersResponseInner listClientOrderId(
+            @jakarta.annotation.Nullable String listClientOrderId) {
+        this.listClientOrderId = listClientOrderId;
+        return this;
+    }
+
+    /**
+     * Get listClientOrderId
+     *
+     * @return listClientOrderId
+     */
+    @jakarta.annotation.Nullable
+    public String getListClientOrderId() {
+        return listClientOrderId;
+    }
+
+    public void setListClientOrderId(@jakarta.annotation.Nullable String listClientOrderId) {
+        this.listClientOrderId = listClientOrderId;
+    }
+
+    public DeleteOpenOrdersResponseInner transactionTime(
+            @jakarta.annotation.Nullable Long transactionTime) {
+        this.transactionTime = transactionTime;
+        return this;
+    }
+
+    /**
+     * Get transactionTime
+     *
+     * @return transactionTime
+     */
+    @jakarta.annotation.Nullable
+    public Long getTransactionTime() {
+        return transactionTime;
+    }
+
+    public void setTransactionTime(@jakarta.annotation.Nullable Long transactionTime) {
+        this.transactionTime = transactionTime;
+    }
 
     public DeleteOpenOrdersResponseInner symbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -152,6 +408,72 @@ public class DeleteOpenOrdersResponseInner {
 
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
+    }
+
+    public DeleteOpenOrdersResponseInner orders(
+            @jakarta.annotation.Nullable
+                    List<@Valid DeleteOpenOrdersResponseInnerOrdersInner> orders) {
+        this.orders = orders;
+        return this;
+    }
+
+    public DeleteOpenOrdersResponseInner addOrdersItem(
+            DeleteOpenOrdersResponseInnerOrdersInner ordersItem) {
+        if (this.orders == null) {
+            this.orders = new ArrayList<>();
+        }
+        this.orders.add(ordersItem);
+        return this;
+    }
+
+    /**
+     * Get orders
+     *
+     * @return orders
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public List<@Valid DeleteOpenOrdersResponseInnerOrdersInner> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(
+            @jakarta.annotation.Nullable
+                    List<@Valid DeleteOpenOrdersResponseInnerOrdersInner> orders) {
+        this.orders = orders;
+    }
+
+    public DeleteOpenOrdersResponseInner orderReports(
+            @jakarta.annotation.Nullable
+                    List<@Valid DeleteOpenOrdersResponseInnerOrderReportsInner> orderReports) {
+        this.orderReports = orderReports;
+        return this;
+    }
+
+    public DeleteOpenOrdersResponseInner addOrderReportsItem(
+            DeleteOpenOrdersResponseInnerOrderReportsInner orderReportsItem) {
+        if (this.orderReports == null) {
+            this.orderReports = new ArrayList<>();
+        }
+        this.orderReports.add(orderReportsItem);
+        return this;
+    }
+
+    /**
+     * Get orderReports
+     *
+     * @return orderReports
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public List<@Valid DeleteOpenOrdersResponseInnerOrderReportsInner> getOrderReports() {
+        return orderReports;
+    }
+
+    public void setOrderReports(
+            @jakarta.annotation.Nullable
+                    List<@Valid DeleteOpenOrdersResponseInnerOrderReportsInner> orderReports) {
+        this.orderReports = orderReports;
     }
 
     public DeleteOpenOrdersResponseInner origClientOrderId(
@@ -191,26 +513,6 @@ public class DeleteOpenOrdersResponseInner {
 
     public void setOrderId(@jakarta.annotation.Nullable Long orderId) {
         this.orderId = orderId;
-    }
-
-    public DeleteOpenOrdersResponseInner orderListId(
-            @jakarta.annotation.Nullable Long orderListId) {
-        this.orderListId = orderListId;
-        return this;
-    }
-
-    /**
-     * Get orderListId
-     *
-     * @return orderListId
-     */
-    @jakarta.annotation.Nullable
-    public Long getOrderListId() {
-        return orderListId;
-    }
-
-    public void setOrderListId(@jakarta.annotation.Nullable Long orderListId) {
-        this.orderListId = orderListId;
     }
 
     public DeleteOpenOrdersResponseInner clientOrderId(
@@ -428,6 +730,124 @@ public class DeleteOpenOrdersResponseInner {
         this.side = side;
     }
 
+    public DeleteOpenOrdersResponseInner stopPrice(@jakarta.annotation.Nullable String stopPrice) {
+        this.stopPrice = stopPrice;
+        return this;
+    }
+
+    /**
+     * Appears for STOP_LOSS, TAKE_PROFIT, STOP_LOSS_LIMIT, and TAKE_PROFIT_LIMIT orders.
+     *
+     * @return stopPrice
+     */
+    @jakarta.annotation.Nullable
+    public String getStopPrice() {
+        return stopPrice;
+    }
+
+    public void setStopPrice(@jakarta.annotation.Nullable String stopPrice) {
+        this.stopPrice = stopPrice;
+    }
+
+    public DeleteOpenOrdersResponseInner trailingDelta(
+            @jakarta.annotation.Nullable Long trailingDelta) {
+        this.trailingDelta = trailingDelta;
+        return this;
+    }
+
+    /**
+     * Delta price change required before order activation.
+     *
+     * @return trailingDelta
+     */
+    @jakarta.annotation.Nullable
+    public Long getTrailingDelta() {
+        return trailingDelta;
+    }
+
+    public void setTrailingDelta(@jakarta.annotation.Nullable Long trailingDelta) {
+        this.trailingDelta = trailingDelta;
+    }
+
+    public DeleteOpenOrdersResponseInner trailingTime(
+            @jakarta.annotation.Nullable Long trailingTime) {
+        this.trailingTime = trailingTime;
+        return this;
+    }
+
+    /**
+     * Time when the trailing order is now active and tracking price changes.
+     *
+     * @return trailingTime
+     */
+    @jakarta.annotation.Nullable
+    public Long getTrailingTime() {
+        return trailingTime;
+    }
+
+    public void setTrailingTime(@jakarta.annotation.Nullable Long trailingTime) {
+        this.trailingTime = trailingTime;
+    }
+
+    public DeleteOpenOrdersResponseInner icebergQty(
+            @jakarta.annotation.Nullable String icebergQty) {
+        this.icebergQty = icebergQty;
+        return this;
+    }
+
+    /**
+     * Appears only if the parameter icebergQty was sent in the request.
+     *
+     * @return icebergQty
+     */
+    @jakarta.annotation.Nullable
+    public String getIcebergQty() {
+        return icebergQty;
+    }
+
+    public void setIcebergQty(@jakarta.annotation.Nullable String icebergQty) {
+        this.icebergQty = icebergQty;
+    }
+
+    public DeleteOpenOrdersResponseInner strategyId(@jakarta.annotation.Nullable Long strategyId) {
+        this.strategyId = strategyId;
+        return this;
+    }
+
+    /**
+     * Appears only if the strategyId parameter was provided upon order placement.
+     *
+     * @return strategyId
+     */
+    @jakarta.annotation.Nullable
+    public Long getStrategyId() {
+        return strategyId;
+    }
+
+    public void setStrategyId(@jakarta.annotation.Nullable Long strategyId) {
+        this.strategyId = strategyId;
+    }
+
+    public DeleteOpenOrdersResponseInner strategyType(
+            @jakarta.annotation.Nullable Long strategyType) {
+        this.strategyType = strategyType;
+        return this;
+    }
+
+    /**
+     * Appears only if the strategyType parameter was provided upon order placement.
+     *
+     * @return strategyType
+     */
+    @jakarta.annotation.Nullable
+    public Long getStrategyType() {
+        return strategyType;
+    }
+
+    public void setStrategyType(@jakarta.annotation.Nullable Long strategyType) {
+        this.strategyType = strategyType;
+    }
+
     public DeleteOpenOrdersResponseInner selfTradePreventionMode(
             @jakarta.annotation.Nullable String selfTradePreventionMode) {
         this.selfTradePreventionMode = selfTradePreventionMode;
@@ -449,6 +869,185 @@ public class DeleteOpenOrdersResponseInner {
         this.selfTradePreventionMode = selfTradePreventionMode;
     }
 
+    public DeleteOpenOrdersResponseInner preventedMatchId(
+            @jakarta.annotation.Nullable Long preventedMatchId) {
+        this.preventedMatchId = preventedMatchId;
+        return this;
+    }
+
+    /**
+     * Appears only if the order expired due to STP.
+     *
+     * @return preventedMatchId
+     */
+    @jakarta.annotation.Nullable
+    public Long getPreventedMatchId() {
+        return preventedMatchId;
+    }
+
+    public void setPreventedMatchId(@jakarta.annotation.Nullable Long preventedMatchId) {
+        this.preventedMatchId = preventedMatchId;
+    }
+
+    public DeleteOpenOrdersResponseInner preventedQuantity(
+            @jakarta.annotation.Nullable String preventedQuantity) {
+        this.preventedQuantity = preventedQuantity;
+        return this;
+    }
+
+    /**
+     * Order quantity that expired due to STP.
+     *
+     * @return preventedQuantity
+     */
+    @jakarta.annotation.Nullable
+    public String getPreventedQuantity() {
+        return preventedQuantity;
+    }
+
+    public void setPreventedQuantity(@jakarta.annotation.Nullable String preventedQuantity) {
+        this.preventedQuantity = preventedQuantity;
+    }
+
+    public DeleteOpenOrdersResponseInner usedSor(@jakarta.annotation.Nullable Boolean usedSor) {
+        this.usedSor = usedSor;
+        return this;
+    }
+
+    /**
+     * Field that determines whether order used SOR.
+     *
+     * @return usedSor
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getUsedSor() {
+        return usedSor;
+    }
+
+    public void setUsedSor(@jakarta.annotation.Nullable Boolean usedSor) {
+        this.usedSor = usedSor;
+    }
+
+    public DeleteOpenOrdersResponseInner workingFloor(
+            @jakarta.annotation.Nullable String workingFloor) {
+        this.workingFloor = workingFloor;
+        return this;
+    }
+
+    /**
+     * Determines whether the order is being filled by the SOR or by the order book.
+     *
+     * @return workingFloor
+     */
+    @jakarta.annotation.Nullable
+    public String getWorkingFloor() {
+        return workingFloor;
+    }
+
+    public void setWorkingFloor(@jakarta.annotation.Nullable String workingFloor) {
+        this.workingFloor = workingFloor;
+    }
+
+    public DeleteOpenOrdersResponseInner pegPriceType(
+            @jakarta.annotation.Nullable String pegPriceType) {
+        this.pegPriceType = pegPriceType;
+        return this;
+    }
+
+    /**
+     * Price peg type. Only for pegged orders.
+     *
+     * @return pegPriceType
+     */
+    @jakarta.annotation.Nullable
+    public String getPegPriceType() {
+        return pegPriceType;
+    }
+
+    public void setPegPriceType(@jakarta.annotation.Nullable String pegPriceType) {
+        this.pegPriceType = pegPriceType;
+    }
+
+    public DeleteOpenOrdersResponseInner pegOffsetType(
+            @jakarta.annotation.Nullable String pegOffsetType) {
+        this.pegOffsetType = pegOffsetType;
+        return this;
+    }
+
+    /**
+     * Price peg offset type. Only for pegged orders, if requested.
+     *
+     * @return pegOffsetType
+     */
+    @jakarta.annotation.Nullable
+    public String getPegOffsetType() {
+        return pegOffsetType;
+    }
+
+    public void setPegOffsetType(@jakarta.annotation.Nullable String pegOffsetType) {
+        this.pegOffsetType = pegOffsetType;
+    }
+
+    public DeleteOpenOrdersResponseInner pegOffsetValue(
+            @jakarta.annotation.Nullable Long pegOffsetValue) {
+        this.pegOffsetValue = pegOffsetValue;
+        return this;
+    }
+
+    /**
+     * Price peg offset value. Only for pegged orders, if requested.
+     *
+     * @return pegOffsetValue
+     */
+    @jakarta.annotation.Nullable
+    public Long getPegOffsetValue() {
+        return pegOffsetValue;
+    }
+
+    public void setPegOffsetValue(@jakarta.annotation.Nullable Long pegOffsetValue) {
+        this.pegOffsetValue = pegOffsetValue;
+    }
+
+    public DeleteOpenOrdersResponseInner peggedPrice(
+            @jakarta.annotation.Nullable String peggedPrice) {
+        this.peggedPrice = peggedPrice;
+        return this;
+    }
+
+    /**
+     * Current price order is pegged at. Only for pegged orders, once determined.
+     *
+     * @return peggedPrice
+     */
+    @jakarta.annotation.Nullable
+    public String getPeggedPrice() {
+        return peggedPrice;
+    }
+
+    public void setPeggedPrice(@jakarta.annotation.Nullable String peggedPrice) {
+        this.peggedPrice = peggedPrice;
+    }
+
+    public DeleteOpenOrdersResponseInner expiryReason(
+            @jakarta.annotation.Nullable String expiryReason) {
+        this.expiryReason = expiryReason;
+        return this;
+    }
+
+    /**
+     * Cause of the order&#39;s expiration. Appears when an order has expired.
+     *
+     * @return expiryReason
+     */
+    @jakarta.annotation.Nullable
+    public String getExpiryReason() {
+        return expiryReason;
+    }
+
+    public void setExpiryReason(@jakarta.annotation.Nullable String expiryReason) {
+        this.expiryReason = expiryReason;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -459,11 +1058,22 @@ public class DeleteOpenOrdersResponseInner {
         }
         DeleteOpenOrdersResponseInner deleteOpenOrdersResponseInner =
                 (DeleteOpenOrdersResponseInner) o;
-        return Objects.equals(this.symbol, deleteOpenOrdersResponseInner.symbol)
+        return Objects.equals(this.orderListId, deleteOpenOrdersResponseInner.orderListId)
+                && Objects.equals(
+                        this.contingencyType, deleteOpenOrdersResponseInner.contingencyType)
+                && Objects.equals(this.listStatusType, deleteOpenOrdersResponseInner.listStatusType)
+                && Objects.equals(
+                        this.listOrderStatus, deleteOpenOrdersResponseInner.listOrderStatus)
+                && Objects.equals(
+                        this.listClientOrderId, deleteOpenOrdersResponseInner.listClientOrderId)
+                && Objects.equals(
+                        this.transactionTime, deleteOpenOrdersResponseInner.transactionTime)
+                && Objects.equals(this.symbol, deleteOpenOrdersResponseInner.symbol)
+                && Objects.equals(this.orders, deleteOpenOrdersResponseInner.orders)
+                && Objects.equals(this.orderReports, deleteOpenOrdersResponseInner.orderReports)
                 && Objects.equals(
                         this.origClientOrderId, deleteOpenOrdersResponseInner.origClientOrderId)
                 && Objects.equals(this.orderId, deleteOpenOrdersResponseInner.orderId)
-                && Objects.equals(this.orderListId, deleteOpenOrdersResponseInner.orderListId)
                 && Objects.equals(this.clientOrderId, deleteOpenOrdersResponseInner.clientOrderId)
                 && Objects.equals(this.transactTime, deleteOpenOrdersResponseInner.transactTime)
                 && Objects.equals(this.price, deleteOpenOrdersResponseInner.price)
@@ -477,18 +1087,42 @@ public class DeleteOpenOrdersResponseInner {
                 && Objects.equals(this.timeInForce, deleteOpenOrdersResponseInner.timeInForce)
                 && Objects.equals(this.type, deleteOpenOrdersResponseInner.type)
                 && Objects.equals(this.side, deleteOpenOrdersResponseInner.side)
+                && Objects.equals(this.stopPrice, deleteOpenOrdersResponseInner.stopPrice)
+                && Objects.equals(this.trailingDelta, deleteOpenOrdersResponseInner.trailingDelta)
+                && Objects.equals(this.trailingTime, deleteOpenOrdersResponseInner.trailingTime)
+                && Objects.equals(this.icebergQty, deleteOpenOrdersResponseInner.icebergQty)
+                && Objects.equals(this.strategyId, deleteOpenOrdersResponseInner.strategyId)
+                && Objects.equals(this.strategyType, deleteOpenOrdersResponseInner.strategyType)
                 && Objects.equals(
                         this.selfTradePreventionMode,
-                        deleteOpenOrdersResponseInner.selfTradePreventionMode);
+                        deleteOpenOrdersResponseInner.selfTradePreventionMode)
+                && Objects.equals(
+                        this.preventedMatchId, deleteOpenOrdersResponseInner.preventedMatchId)
+                && Objects.equals(
+                        this.preventedQuantity, deleteOpenOrdersResponseInner.preventedQuantity)
+                && Objects.equals(this.usedSor, deleteOpenOrdersResponseInner.usedSor)
+                && Objects.equals(this.workingFloor, deleteOpenOrdersResponseInner.workingFloor)
+                && Objects.equals(this.pegPriceType, deleteOpenOrdersResponseInner.pegPriceType)
+                && Objects.equals(this.pegOffsetType, deleteOpenOrdersResponseInner.pegOffsetType)
+                && Objects.equals(this.pegOffsetValue, deleteOpenOrdersResponseInner.pegOffsetValue)
+                && Objects.equals(this.peggedPrice, deleteOpenOrdersResponseInner.peggedPrice)
+                && Objects.equals(this.expiryReason, deleteOpenOrdersResponseInner.expiryReason);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
+                orderListId,
+                contingencyType,
+                listStatusType,
+                listOrderStatus,
+                listClientOrderId,
+                transactionTime,
                 symbol,
+                orders,
+                orderReports,
                 origClientOrderId,
                 orderId,
-                orderListId,
                 clientOrderId,
                 transactTime,
                 price,
@@ -500,17 +1134,39 @@ public class DeleteOpenOrdersResponseInner {
                 timeInForce,
                 type,
                 side,
-                selfTradePreventionMode);
+                stopPrice,
+                trailingDelta,
+                trailingTime,
+                icebergQty,
+                strategyId,
+                strategyType,
+                selfTradePreventionMode,
+                preventedMatchId,
+                preventedQuantity,
+                usedSor,
+                workingFloor,
+                pegPriceType,
+                pegOffsetType,
+                pegOffsetValue,
+                peggedPrice,
+                expiryReason);
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class DeleteOpenOrdersResponseInner {\n");
+        sb.append("		orderListId: ").append(toIndentedString(orderListId)).append("\n");
+        sb.append("		contingencyType: ").append(toIndentedString(contingencyType)).append("\n");
+        sb.append("		listStatusType: ").append(toIndentedString(listStatusType)).append("\n");
+        sb.append("		listOrderStatus: ").append(toIndentedString(listOrderStatus)).append("\n");
+        sb.append("		listClientOrderId: ").append(toIndentedString(listClientOrderId)).append("\n");
+        sb.append("		transactionTime: ").append(toIndentedString(transactionTime)).append("\n");
         sb.append("		symbol: ").append(toIndentedString(symbol)).append("\n");
+        sb.append("		orders: ").append(toIndentedString(orders)).append("\n");
+        sb.append("		orderReports: ").append(toIndentedString(orderReports)).append("\n");
         sb.append("		origClientOrderId: ").append(toIndentedString(origClientOrderId)).append("\n");
         sb.append("		orderId: ").append(toIndentedString(orderId)).append("\n");
-        sb.append("		orderListId: ").append(toIndentedString(orderListId)).append("\n");
         sb.append("		clientOrderId: ").append(toIndentedString(clientOrderId)).append("\n");
         sb.append("		transactTime: ").append(toIndentedString(transactTime)).append("\n");
         sb.append("		price: ").append(toIndentedString(price)).append("\n");
@@ -524,9 +1180,24 @@ public class DeleteOpenOrdersResponseInner {
         sb.append("		timeInForce: ").append(toIndentedString(timeInForce)).append("\n");
         sb.append("		type: ").append(toIndentedString(type)).append("\n");
         sb.append("		side: ").append(toIndentedString(side)).append("\n");
+        sb.append("		stopPrice: ").append(toIndentedString(stopPrice)).append("\n");
+        sb.append("		trailingDelta: ").append(toIndentedString(trailingDelta)).append("\n");
+        sb.append("		trailingTime: ").append(toIndentedString(trailingTime)).append("\n");
+        sb.append("		icebergQty: ").append(toIndentedString(icebergQty)).append("\n");
+        sb.append("		strategyId: ").append(toIndentedString(strategyId)).append("\n");
+        sb.append("		strategyType: ").append(toIndentedString(strategyType)).append("\n");
         sb.append("		selfTradePreventionMode: ")
                 .append(toIndentedString(selfTradePreventionMode))
                 .append("\n");
+        sb.append("		preventedMatchId: ").append(toIndentedString(preventedMatchId)).append("\n");
+        sb.append("		preventedQuantity: ").append(toIndentedString(preventedQuantity)).append("\n");
+        sb.append("		usedSor: ").append(toIndentedString(usedSor)).append("\n");
+        sb.append("		workingFloor: ").append(toIndentedString(workingFloor)).append("\n");
+        sb.append("		pegPriceType: ").append(toIndentedString(pegPriceType)).append("\n");
+        sb.append("		pegOffsetType: ").append(toIndentedString(pegOffsetType)).append("\n");
+        sb.append("		pegOffsetValue: ").append(toIndentedString(pegOffsetValue)).append("\n");
+        sb.append("		peggedPrice: ").append(toIndentedString(peggedPrice)).append("\n");
+        sb.append("		expiryReason: ").append(toIndentedString(expiryReason)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -534,10 +1205,50 @@ public class DeleteOpenOrdersResponseInner {
     public String toUrlQueryString() {
         StringBuilder sb = new StringBuilder();
 
+        Object orderListIdValue = getOrderListId();
+        String orderListIdValueAsString = "";
+        orderListIdValueAsString = orderListIdValue.toString();
+        sb.append("orderListId=").append(urlEncode(orderListIdValueAsString)).append("");
+        Object contingencyTypeValue = getContingencyType();
+        String contingencyTypeValueAsString = "";
+        contingencyTypeValueAsString = contingencyTypeValue.toString();
+        sb.append("contingencyType=").append(urlEncode(contingencyTypeValueAsString)).append("");
+        Object listStatusTypeValue = getListStatusType();
+        String listStatusTypeValueAsString = "";
+        listStatusTypeValueAsString = listStatusTypeValue.toString();
+        sb.append("listStatusType=").append(urlEncode(listStatusTypeValueAsString)).append("");
+        Object listOrderStatusValue = getListOrderStatus();
+        String listOrderStatusValueAsString = "";
+        listOrderStatusValueAsString = listOrderStatusValue.toString();
+        sb.append("listOrderStatus=").append(urlEncode(listOrderStatusValueAsString)).append("");
+        Object listClientOrderIdValue = getListClientOrderId();
+        String listClientOrderIdValueAsString = "";
+        listClientOrderIdValueAsString = listClientOrderIdValue.toString();
+        sb.append("listClientOrderId=")
+                .append(urlEncode(listClientOrderIdValueAsString))
+                .append("");
+        Object transactionTimeValue = getTransactionTime();
+        String transactionTimeValueAsString = "";
+        transactionTimeValueAsString = transactionTimeValue.toString();
+        sb.append("transactionTime=").append(urlEncode(transactionTimeValueAsString)).append("");
         Object symbolValue = getSymbol();
         String symbolValueAsString = "";
         symbolValueAsString = symbolValue.toString();
         sb.append("symbol=").append(urlEncode(symbolValueAsString)).append("");
+        Object ordersValue = getOrders();
+        String ordersValueAsString = "";
+        ordersValueAsString =
+                (String)
+                        ((Collection) ordersValue)
+                                .stream().map(Object::toString).collect(Collectors.joining(","));
+        sb.append("orders=").append(urlEncode(ordersValueAsString)).append("");
+        Object orderReportsValue = getOrderReports();
+        String orderReportsValueAsString = "";
+        orderReportsValueAsString =
+                (String)
+                        ((Collection) orderReportsValue)
+                                .stream().map(Object::toString).collect(Collectors.joining(","));
+        sb.append("orderReports=").append(urlEncode(orderReportsValueAsString)).append("");
         Object origClientOrderIdValue = getOrigClientOrderId();
         String origClientOrderIdValueAsString = "";
         origClientOrderIdValueAsString = origClientOrderIdValue.toString();
@@ -548,10 +1259,6 @@ public class DeleteOpenOrdersResponseInner {
         String orderIdValueAsString = "";
         orderIdValueAsString = orderIdValue.toString();
         sb.append("orderId=").append(urlEncode(orderIdValueAsString)).append("");
-        Object orderListIdValue = getOrderListId();
-        String orderListIdValueAsString = "";
-        orderListIdValueAsString = orderListIdValue.toString();
-        sb.append("orderListId=").append(urlEncode(orderListIdValueAsString)).append("");
         Object clientOrderIdValue = getClientOrderId();
         String clientOrderIdValueAsString = "";
         clientOrderIdValueAsString = clientOrderIdValue.toString();
@@ -600,12 +1307,74 @@ public class DeleteOpenOrdersResponseInner {
         String sideValueAsString = "";
         sideValueAsString = sideValue.toString();
         sb.append("side=").append(urlEncode(sideValueAsString)).append("");
+        Object stopPriceValue = getStopPrice();
+        String stopPriceValueAsString = "";
+        stopPriceValueAsString = stopPriceValue.toString();
+        sb.append("stopPrice=").append(urlEncode(stopPriceValueAsString)).append("");
+        Object trailingDeltaValue = getTrailingDelta();
+        String trailingDeltaValueAsString = "";
+        trailingDeltaValueAsString = trailingDeltaValue.toString();
+        sb.append("trailingDelta=").append(urlEncode(trailingDeltaValueAsString)).append("");
+        Object trailingTimeValue = getTrailingTime();
+        String trailingTimeValueAsString = "";
+        trailingTimeValueAsString = trailingTimeValue.toString();
+        sb.append("trailingTime=").append(urlEncode(trailingTimeValueAsString)).append("");
+        Object icebergQtyValue = getIcebergQty();
+        String icebergQtyValueAsString = "";
+        icebergQtyValueAsString = icebergQtyValue.toString();
+        sb.append("icebergQty=").append(urlEncode(icebergQtyValueAsString)).append("");
+        Object strategyIdValue = getStrategyId();
+        String strategyIdValueAsString = "";
+        strategyIdValueAsString = strategyIdValue.toString();
+        sb.append("strategyId=").append(urlEncode(strategyIdValueAsString)).append("");
+        Object strategyTypeValue = getStrategyType();
+        String strategyTypeValueAsString = "";
+        strategyTypeValueAsString = strategyTypeValue.toString();
+        sb.append("strategyType=").append(urlEncode(strategyTypeValueAsString)).append("");
         Object selfTradePreventionModeValue = getSelfTradePreventionMode();
         String selfTradePreventionModeValueAsString = "";
         selfTradePreventionModeValueAsString = selfTradePreventionModeValue.toString();
         sb.append("selfTradePreventionMode=")
                 .append(urlEncode(selfTradePreventionModeValueAsString))
                 .append("");
+        Object preventedMatchIdValue = getPreventedMatchId();
+        String preventedMatchIdValueAsString = "";
+        preventedMatchIdValueAsString = preventedMatchIdValue.toString();
+        sb.append("preventedMatchId=").append(urlEncode(preventedMatchIdValueAsString)).append("");
+        Object preventedQuantityValue = getPreventedQuantity();
+        String preventedQuantityValueAsString = "";
+        preventedQuantityValueAsString = preventedQuantityValue.toString();
+        sb.append("preventedQuantity=")
+                .append(urlEncode(preventedQuantityValueAsString))
+                .append("");
+        Object usedSorValue = getUsedSor();
+        String usedSorValueAsString = "";
+        usedSorValueAsString = usedSorValue.toString();
+        sb.append("usedSor=").append(urlEncode(usedSorValueAsString)).append("");
+        Object workingFloorValue = getWorkingFloor();
+        String workingFloorValueAsString = "";
+        workingFloorValueAsString = workingFloorValue.toString();
+        sb.append("workingFloor=").append(urlEncode(workingFloorValueAsString)).append("");
+        Object pegPriceTypeValue = getPegPriceType();
+        String pegPriceTypeValueAsString = "";
+        pegPriceTypeValueAsString = pegPriceTypeValue.toString();
+        sb.append("pegPriceType=").append(urlEncode(pegPriceTypeValueAsString)).append("");
+        Object pegOffsetTypeValue = getPegOffsetType();
+        String pegOffsetTypeValueAsString = "";
+        pegOffsetTypeValueAsString = pegOffsetTypeValue.toString();
+        sb.append("pegOffsetType=").append(urlEncode(pegOffsetTypeValueAsString)).append("");
+        Object pegOffsetValueValue = getPegOffsetValue();
+        String pegOffsetValueValueAsString = "";
+        pegOffsetValueValueAsString = pegOffsetValueValue.toString();
+        sb.append("pegOffsetValue=").append(urlEncode(pegOffsetValueValueAsString)).append("");
+        Object peggedPriceValue = getPeggedPrice();
+        String peggedPriceValueAsString = "";
+        peggedPriceValueAsString = peggedPriceValue.toString();
+        sb.append("peggedPrice=").append(urlEncode(peggedPriceValueAsString)).append("");
+        Object expiryReasonValue = getExpiryReason();
+        String expiryReasonValueAsString = "";
+        expiryReasonValueAsString = expiryReasonValue.toString();
+        sb.append("expiryReason=").append(urlEncode(expiryReasonValueAsString)).append("");
         return sb.toString();
     }
 
@@ -634,10 +1403,17 @@ public class DeleteOpenOrdersResponseInner {
     static {
         // a set of all properties/fields (JSON key names)
         openapiFields = new HashSet<String>();
+        openapiFields.add("orderListId");
+        openapiFields.add("contingencyType");
+        openapiFields.add("listStatusType");
+        openapiFields.add("listOrderStatus");
+        openapiFields.add("listClientOrderId");
+        openapiFields.add("transactionTime");
         openapiFields.add("symbol");
+        openapiFields.add("orders");
+        openapiFields.add("orderReports");
         openapiFields.add("origClientOrderId");
         openapiFields.add("orderId");
-        openapiFields.add("orderListId");
         openapiFields.add("clientOrderId");
         openapiFields.add("transactTime");
         openapiFields.add("price");
@@ -649,7 +1425,22 @@ public class DeleteOpenOrdersResponseInner {
         openapiFields.add("timeInForce");
         openapiFields.add("type");
         openapiFields.add("side");
+        openapiFields.add("stopPrice");
+        openapiFields.add("trailingDelta");
+        openapiFields.add("trailingTime");
+        openapiFields.add("icebergQty");
+        openapiFields.add("strategyId");
+        openapiFields.add("strategyType");
         openapiFields.add("selfTradePreventionMode");
+        openapiFields.add("preventedMatchId");
+        openapiFields.add("preventedQuantity");
+        openapiFields.add("usedSor");
+        openapiFields.add("workingFloor");
+        openapiFields.add("pegPriceType");
+        openapiFields.add("pegOffsetType");
+        openapiFields.add("pegOffsetValue");
+        openapiFields.add("peggedPrice");
+        openapiFields.add("expiryReason");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();
@@ -674,6 +1465,39 @@ public class DeleteOpenOrdersResponseInner {
             }
         }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+        if ((jsonObj.get("contingencyType") != null && !jsonObj.get("contingencyType").isJsonNull())
+                && !jsonObj.get("contingencyType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `contingencyType` to be a primitive type in the"
+                                    + " JSON string but got `%s`",
+                            jsonObj.get("contingencyType").toString()));
+        }
+        if ((jsonObj.get("listStatusType") != null && !jsonObj.get("listStatusType").isJsonNull())
+                && !jsonObj.get("listStatusType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `listStatusType` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("listStatusType").toString()));
+        }
+        if ((jsonObj.get("listOrderStatus") != null && !jsonObj.get("listOrderStatus").isJsonNull())
+                && !jsonObj.get("listOrderStatus").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `listOrderStatus` to be a primitive type in the"
+                                    + " JSON string but got `%s`",
+                            jsonObj.get("listOrderStatus").toString()));
+        }
+        if ((jsonObj.get("listClientOrderId") != null
+                        && !jsonObj.get("listClientOrderId").isJsonNull())
+                && !jsonObj.get("listClientOrderId").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `listClientOrderId` to be a primitive type in the"
+                                    + " JSON string but got `%s`",
+                            jsonObj.get("listClientOrderId").toString()));
+        }
         if ((jsonObj.get("symbol") != null && !jsonObj.get("symbol").isJsonNull())
                 && !jsonObj.get("symbol").isJsonPrimitive()) {
             throw new IllegalArgumentException(
@@ -681,6 +1505,46 @@ public class DeleteOpenOrdersResponseInner {
                             "Expected the field `symbol` to be a primitive type in the JSON string"
                                     + " but got `%s`",
                             jsonObj.get("symbol").toString()));
+        }
+        if (jsonObj.get("orders") != null && !jsonObj.get("orders").isJsonNull()) {
+            JsonArray jsonArrayorders = jsonObj.getAsJsonArray("orders");
+            if (jsonArrayorders != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("orders").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    "Expected the field `orders` to be an array in the JSON string"
+                                            + " but got `%s`",
+                                    jsonObj.get("orders").toString()));
+                }
+
+                // validate the optional field `orders` (array)
+                for (int i = 0; i < jsonArrayorders.size(); i++) {
+                    DeleteOpenOrdersResponseInnerOrdersInner.validateJsonElement(
+                            jsonArrayorders.get(i));
+                }
+                ;
+            }
+        }
+        if (jsonObj.get("orderReports") != null && !jsonObj.get("orderReports").isJsonNull()) {
+            JsonArray jsonArrayorderReports = jsonObj.getAsJsonArray("orderReports");
+            if (jsonArrayorderReports != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("orderReports").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    "Expected the field `orderReports` to be an array in the JSON"
+                                            + " string but got `%s`",
+                                    jsonObj.get("orderReports").toString()));
+                }
+
+                // validate the optional field `orderReports` (array)
+                for (int i = 0; i < jsonArrayorderReports.size(); i++) {
+                    DeleteOpenOrdersResponseInnerOrderReportsInner.validateJsonElement(
+                            jsonArrayorderReports.get(i));
+                }
+                ;
+            }
         }
         if ((jsonObj.get("origClientOrderId") != null
                         && !jsonObj.get("origClientOrderId").isJsonNull())
@@ -773,6 +1637,22 @@ public class DeleteOpenOrdersResponseInner {
                                     + " but got `%s`",
                             jsonObj.get("side").toString()));
         }
+        if ((jsonObj.get("stopPrice") != null && !jsonObj.get("stopPrice").isJsonNull())
+                && !jsonObj.get("stopPrice").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `stopPrice` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("stopPrice").toString()));
+        }
+        if ((jsonObj.get("icebergQty") != null && !jsonObj.get("icebergQty").isJsonNull())
+                && !jsonObj.get("icebergQty").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `icebergQty` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("icebergQty").toString()));
+        }
         if ((jsonObj.get("selfTradePreventionMode") != null
                         && !jsonObj.get("selfTradePreventionMode").isJsonNull())
                 && !jsonObj.get("selfTradePreventionMode").isJsonPrimitive()) {
@@ -781,6 +1661,55 @@ public class DeleteOpenOrdersResponseInner {
                             "Expected the field `selfTradePreventionMode` to be a primitive type in"
                                     + " the JSON string but got `%s`",
                             jsonObj.get("selfTradePreventionMode").toString()));
+        }
+        if ((jsonObj.get("preventedQuantity") != null
+                        && !jsonObj.get("preventedQuantity").isJsonNull())
+                && !jsonObj.get("preventedQuantity").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `preventedQuantity` to be a primitive type in the"
+                                    + " JSON string but got `%s`",
+                            jsonObj.get("preventedQuantity").toString()));
+        }
+        if ((jsonObj.get("workingFloor") != null && !jsonObj.get("workingFloor").isJsonNull())
+                && !jsonObj.get("workingFloor").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `workingFloor` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("workingFloor").toString()));
+        }
+        if ((jsonObj.get("pegPriceType") != null && !jsonObj.get("pegPriceType").isJsonNull())
+                && !jsonObj.get("pegPriceType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `pegPriceType` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("pegPriceType").toString()));
+        }
+        if ((jsonObj.get("pegOffsetType") != null && !jsonObj.get("pegOffsetType").isJsonNull())
+                && !jsonObj.get("pegOffsetType").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `pegOffsetType` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("pegOffsetType").toString()));
+        }
+        if ((jsonObj.get("peggedPrice") != null && !jsonObj.get("peggedPrice").isJsonNull())
+                && !jsonObj.get("peggedPrice").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `peggedPrice` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("peggedPrice").toString()));
+        }
+        if ((jsonObj.get("expiryReason") != null && !jsonObj.get("expiryReason").isJsonNull())
+                && !jsonObj.get("expiryReason").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `expiryReason` to be a primitive type in the JSON"
+                                    + " string but got `%s`",
+                            jsonObj.get("expiryReason").toString()));
         }
     }
 
