@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** QueryBorrowRepayRecordsInMarginAccountResponseRowsInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class QueryBorrowRepayRecordsInMarginAccountResponseRowsInner {
     public static final String SERIALIZED_NAME_TYPE = "type";
 

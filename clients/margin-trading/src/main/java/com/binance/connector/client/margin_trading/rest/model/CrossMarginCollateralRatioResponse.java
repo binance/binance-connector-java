@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** CrossMarginCollateralRatioResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CrossMarginCollateralRatioResponse
         extends ArrayList<CrossMarginCollateralRatioResponseInner> {
     public CrossMarginCollateralRatioResponse() {}

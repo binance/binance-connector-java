@@ -20,7 +20,6 @@ import com.binance.connector.client.common.SystemUtil;
 import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.exception.ConstraintViolationException;
 import com.binance.connector.client.margin_trading.rest.model.KeepaliveUserDataStreamRequest;
-import com.binance.connector.client.margin_trading.rest.model.KeepaliveUserDataStreamV2Request;
 import com.binance.connector.client.margin_trading.rest.model.StartUserDataStreamResponse;
 import com.binance.connector.client.margin_trading.rest.model.StartUserDataStreamV2Response;
 import com.google.gson.reflect.TypeToken;
@@ -46,7 +45,7 @@ public class UserDataStreamApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-margin-trading/8.0.1 (Java/%s; %s; %s)",
+                    "binance-margin-trading/8.1.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -309,8 +308,12 @@ public class UserDataStreamApi {
     }
 
     /**
-     * Close User Data Stream V2 (USER_STREAM) Close out a user data stream. Weight(IP): 1 Security
-     * Type: USER_STREAM
+     * Close User Data Stream V2 (USER_STREAM) Close out a user data stream. **Note:** After this
+     * request, you will receive another WebSocket message: &#x60;&#x60;&#x60;json {
+     * \&quot;e\&quot;: \&quot;eventStreamTerminated\&quot;, \&quot;E\&quot;: 1793646860552 }
+     * &#x60;&#x60;&#x60; - &#x60;e&#x60; (string): event type. Example:
+     * &#x60;eventStreamTerminated&#x60; - &#x60;E&#x60; (integer): current timestamp. Example:
+     * &#x60;1793646860552&#x60; Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -473,7 +476,6 @@ public class UserDataStreamApi {
     /**
      * Build call for keepaliveUserDataStreamV2
      *
-     * @param keepaliveUserDataStreamV2Request (required)
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
      * @http.response.details
@@ -487,8 +489,7 @@ public class UserDataStreamApi {
      *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2">Keepalive
      *     User Data Stream V2 (USER_STREAM) Documentation</a>
      */
-    private okhttp3.Call keepaliveUserDataStreamV2Call(
-            KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request) throws ApiException {
+    private okhttp3.Call keepaliveUserDataStreamV2Call() throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {};
@@ -512,10 +513,6 @@ public class UserDataStreamApi {
         Map<String, String> localVarHeaderParams = new HashMap<String, String>();
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        if (keepaliveUserDataStreamV2Request.getListenKey() != null) {
-            localVarFormParams.put("listenKey", keepaliveUserDataStreamV2Request.getListenKey());
-        }
 
         final String[] localVarAccepts = {"application/json"};
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
@@ -548,8 +545,7 @@ public class UserDataStreamApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call keepaliveUserDataStreamV2ValidateBeforeCall(
-            KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request) throws ApiException {
+    private okhttp3.Call keepaliveUserDataStreamV2ValidateBeforeCall() throws ApiException {
         try {
             Validator validator =
                     Validation.byDefaultProvider()
@@ -559,17 +555,13 @@ public class UserDataStreamApi {
                             .getValidator();
             ExecutableValidator executableValidator = validator.forExecutables();
 
-            Object[] parameterValues = {keepaliveUserDataStreamV2Request};
-            Method method =
-                    this.getClass()
-                            .getMethod(
-                                    "keepaliveUserDataStreamV2",
-                                    KeepaliveUserDataStreamV2Request.class);
+            Object[] parameterValues = {};
+            Method method = this.getClass().getMethod("keepaliveUserDataStreamV2");
             Set<ConstraintViolation<UserDataStreamApi>> violations =
                     executableValidator.validateParameters(this, method, parameterValues);
 
             if (violations.size() == 0) {
-                return keepaliveUserDataStreamV2Call(keepaliveUserDataStreamV2Request);
+                return keepaliveUserDataStreamV2Call();
             } else {
                 throw new ConstraintViolationException((Set) violations);
             }
@@ -583,10 +575,10 @@ public class UserDataStreamApi {
     }
 
     /**
-     * Keepalive User Data Stream V2 (USER_STREAM) Keepalive a user data stream to prevent a time
-     * out. Weight(IP): 1 Security Type: USER_STREAM
+     * Keepalive User Data Stream V2 (USER_STREAM) Keep alive a user data stream to prevent a
+     * timeout. Each successful request extends the listen key validity for 1 hour. Weight(IP): 1
+     * Security Type: USER_STREAM
      *
-     * @param keepaliveUserDataStreamV2Request (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -601,11 +593,8 @@ public class UserDataStreamApi {
      *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2">Keepalive
      *     User Data Stream V2 (USER_STREAM) Documentation</a>
      */
-    public ApiResponse<Void> keepaliveUserDataStreamV2(
-            @Valid @NotNull KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request)
-            throws ApiException {
-        okhttp3.Call localVarCall =
-                keepaliveUserDataStreamV2ValidateBeforeCall(keepaliveUserDataStreamV2Request);
+    public ApiResponse<Void> keepaliveUserDataStreamV2() throws ApiException {
+        okhttp3.Call localVarCall = keepaliveUserDataStreamV2ValidateBeforeCall();
         return localVarApiClient.execute(localVarCall);
     }
 

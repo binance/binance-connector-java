@@ -28,6 +28,7 @@ import com.binance.connector.client.margin_trading.rest.model.GetBnbBurnStatusRe
 import com.binance.connector.client.margin_trading.rest.model.GetSummaryOfMarginAccountResponse;
 import com.binance.connector.client.margin_trading.rest.model.OrderType;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossIsolatedMarginCapitalFlowResponse;
+import com.binance.connector.client.margin_trading.rest.model.QueryCrossIsolatedMarginCapitalFlowV2Response;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossMarginAccountDetailsResponse;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossMarginFeeDataResponse;
 import com.binance.connector.client.margin_trading.rest.model.QueryEnabledIsolatedMarginAccountLimitResponse;
@@ -56,7 +57,7 @@ public class AccountApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-margin-trading/8.0.1 (Java/%s; %s; %s)",
+                    "binance-margin-trading/8.1.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -974,17 +975,18 @@ public class AccountApi {
     }
 
     /**
-     * Query Cross Isolated Margin Capital Flow (USER_DATA) Query Cross Isolated Margin Capital Flow
-     * Weight(IP): 100 Security Type: USER_DATA Notes: - Only supports querying the data of the last
-     * 90 days - The time between startTime and endTime cannot be longer than 7 days. - If both
-     * startTime and endTime are omitted, the most recent 7 days are queried (endTime defaults to
-     * the current time, and startTime to the current time minus 7 days). - If startTime is provided
-     * without endTime, endTime defaults to startTime plus 7 days. - If endTime is provided without
-     * startTime, startTime defaults to endTime minus 7 days. - If fromId is set, the data with id
-     * &gt; fromId within the queried time range will be returned. Otherwise the latest data within
-     * that range will be returned. fromId does not extend the time range; to retrieve older
-     * records, move startTime and endTime backwards in windows of up to 7 days. - To query isolated
-     * data, Symbol needs to be entered.
+     * Query Cross Isolated Margin Capital Flow (USER_DATA) Query Cross Isolated Margin Capital
+     * Flow. This endpoint will be deprecated at a later date (date TBD). Please migrate to
+     * &#x60;GET /sapi/v2/margin/capital-flow&#x60;. Weight(IP): 100 Security Type: USER_DATA Notes:
+     * - Only supports querying the data of the last 90 days - The time between startTime and
+     * endTime cannot be longer than 7 days. - If both startTime and endTime are omitted, the most
+     * recent 7 days are queried (endTime defaults to the current time, and startTime to the current
+     * time minus 7 days). - If startTime is provided without endTime, endTime defaults to startTime
+     * plus 7 days. - If endTime is provided without startTime, startTime defaults to endTime minus
+     * 7 days. - If fromId is set, the data with id &gt; fromId within the queried time range will
+     * be returned. Otherwise the latest data within that range will be returned. fromId does not
+     * extend the time range; to retrieve older records, move startTime and endTime backwards in
+     * windows of up to 7 days. - To query isolated data, Symbol needs to be entered.
      *
      * @param asset (optional)
      * @param symbol Mandatory for Isolated data (optional)
@@ -1024,6 +1026,236 @@ public class AccountApi {
                         asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
         java.lang.reflect.Type localVarReturnType =
                 new TypeToken<QueryCrossIsolatedMarginCapitalFlowResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Build call for queryCrossIsolatedMarginCapitalFlowV2
+     *
+     * @param asset (optional)
+     * @param symbol Mandatory for Isolated data (optional)
+     * @param type (optional)
+     * @param startTime (optional)
+     * @param endTime (optional)
+     * @param fromId (optional)
+     * @param limit (optional)
+     * @param recvWindow (optional)
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cross Isolated Margin Capital Flow </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2">Query
+     *     Cross Isolated Margin Capital Flow V2 (USER_DATA) Documentation</a>
+     */
+    private okhttp3.Call queryCrossIsolatedMarginCapitalFlowV2Call(
+            String asset,
+            String symbol,
+            OrderType type,
+            Long startTime,
+            Long endTime,
+            Long fromId,
+            Long limit,
+            Long recvWindow)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/sapi/v2/margin/capital-flow";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asset", asset));
+        }
+
+        if (symbol != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("symbol", symbol));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (startTime != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("startTime", startTime));
+        }
+
+        if (endTime != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("endTime", endTime));
+        }
+
+        if (fromId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromId", fromId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (recvWindow != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("recvWindow", recvWindow));
+        }
+
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/x-www-form-urlencoded"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (!localVarFormParams.isEmpty() && localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+        Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceSignature");
+        if (HAS_TIME_UNIT) {
+            localVarAuthNames.add("timeUnit");
+        }
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "GET",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                localVarPostBody,
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call queryCrossIsolatedMarginCapitalFlowV2ValidateBeforeCall(
+            String asset,
+            String symbol,
+            OrderType type,
+            Long startTime,
+            Long endTime,
+            Long fromId,
+            Long limit,
+            Long recvWindow)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+            ExecutableValidator executableValidator = validator.forExecutables();
+
+            Object[] parameterValues = {
+                asset, symbol, type, startTime, endTime, fromId, limit, recvWindow
+            };
+            Method method =
+                    this.getClass()
+                            .getMethod(
+                                    "queryCrossIsolatedMarginCapitalFlowV2",
+                                    String.class,
+                                    String.class,
+                                    OrderType.class,
+                                    Long.class,
+                                    Long.class,
+                                    Long.class,
+                                    Long.class,
+                                    Long.class);
+            Set<ConstraintViolation<AccountApi>> violations =
+                    executableValidator.validateParameters(this, method, parameterValues);
+
+            if (violations.size() == 0) {
+                return queryCrossIsolatedMarginCapitalFlowV2Call(
+                        asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
+            } else {
+                throw new ConstraintViolationException((Set) violations);
+            }
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
+
+    /**
+     * Query Cross Isolated Margin Capital Flow V2 (USER_DATA) Query Cross Isolated Margin Capital
+     * Flow. The response is sorted by &#x60;id&#x60; in descending order. &#x60;v1&#x60; will be
+     * deprecated at a later date (date TBD); please migrate to &#x60;v2&#x60;. Weight(IP): 100
+     * Security Type: USER_DATA Notes: - Only supports querying the data of the last 90 days - The
+     * time between startTime and endTime cannot be longer than 7 days. - If both startTime and
+     * endTime are omitted, the most recent 7 days are queried (endTime defaults to the current
+     * time, and startTime to the current time minus 7 days). - If startTime is provided without
+     * endTime, endTime defaults to startTime plus 7 days. - If endTime is provided without
+     * startTime, startTime defaults to endTime minus 7 days. - If fromId is set, the data with id
+     * &lt; fromId within the queried time range will be returned, sorted by id in descending order.
+     * Otherwise the latest data within that range will be returned. fromId does not extend the time
+     * range; to retrieve older records, move startTime and endTime backwards in windows of up to 7
+     * days. - To query isolated data, Symbol needs to be entered. - The response is sorted by
+     * &#x60;id&#x60; in descending order.
+     *
+     * @param asset (optional)
+     * @param symbol Mandatory for Isolated data (optional)
+     * @param type (optional)
+     * @param startTime (optional)
+     * @param endTime (optional)
+     * @param fromId (optional)
+     * @param limit (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;QueryCrossIsolatedMarginCapitalFlowV2Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cross Isolated Margin Capital Flow </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2">Query
+     *     Cross Isolated Margin Capital Flow V2 (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<QueryCrossIsolatedMarginCapitalFlowV2Response>
+            queryCrossIsolatedMarginCapitalFlowV2(
+                    String asset,
+                    String symbol,
+                    OrderType type,
+                    Long startTime,
+                    Long endTime,
+                    Long fromId,
+                    @Max(1000L) Long limit,
+                    @Max(60000L) Long recvWindow)
+                    throws ApiException {
+        okhttp3.Call localVarCall =
+                queryCrossIsolatedMarginCapitalFlowV2ValidateBeforeCall(
+                        asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
+        java.lang.reflect.Type localVarReturnType =
+                new TypeToken<QueryCrossIsolatedMarginCapitalFlowV2Response>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 

@@ -27,7 +27,12 @@ public class CloseUserDataStreamV2Example {
     /**
      * Close User Data Stream V2 (USER_STREAM)
      *
-     * <p>Close out a user data stream. Weight(IP): 1 Security Type: USER_STREAM
+     * <p>Close out a user data stream. **Note:** After this request, you will receive another
+     * WebSocket message: &#x60;&#x60;&#x60;json { \&quot;e\&quot;:
+     * \&quot;eventStreamTerminated\&quot;, \&quot;E\&quot;: 1793646860552 } &#x60;&#x60;&#x60; -
+     * &#x60;e&#x60; (string): event type. Example: &#x60;eventStreamTerminated&#x60; -
+     * &#x60;E&#x60; (integer): current timestamp. Example: &#x60;1793646860552&#x60; Weight(IP): 1
+     * Security Type: USER_STREAM
      *
      * @throws ApiException if the Api call fails
      */

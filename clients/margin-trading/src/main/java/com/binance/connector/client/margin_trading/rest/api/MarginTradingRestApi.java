@@ -33,7 +33,6 @@ import com.binance.connector.client.margin_trading.rest.model.GetSmallLiabilityE
 import com.binance.connector.client.margin_trading.rest.model.GetSummaryOfMarginAccountResponse;
 import com.binance.connector.client.margin_trading.rest.model.IsIsolated;
 import com.binance.connector.client.margin_trading.rest.model.KeepaliveUserDataStreamRequest;
-import com.binance.connector.client.margin_trading.rest.model.KeepaliveUserDataStreamV2Request;
 import com.binance.connector.client.margin_trading.rest.model.LiquidationLoanRepayRequest;
 import com.binance.connector.client.margin_trading.rest.model.LiquidationLoanRepayResponse;
 import com.binance.connector.client.margin_trading.rest.model.MarginAccountBorrowRepayRequest;
@@ -54,6 +53,7 @@ import com.binance.connector.client.margin_trading.rest.model.MarginManualLiquid
 import com.binance.connector.client.margin_trading.rest.model.OrderType;
 import com.binance.connector.client.margin_trading.rest.model.QueryBorrowRepayRecordsInMarginAccountResponse;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossIsolatedMarginCapitalFlowResponse;
+import com.binance.connector.client.margin_trading.rest.model.QueryCrossIsolatedMarginCapitalFlowV2Response;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossMarginAccountDetailsResponse;
 import com.binance.connector.client.margin_trading.rest.model.QueryCrossMarginFeeDataResponse;
 import com.binance.connector.client.margin_trading.rest.model.QueryCurrentMarginOrderCountUsageResponse;
@@ -234,17 +234,18 @@ public class MarginTradingRestApi {
     }
 
     /**
-     * Query Cross Isolated Margin Capital Flow (USER_DATA) Query Cross Isolated Margin Capital Flow
-     * Weight(IP): 100 Security Type: USER_DATA Notes: - Only supports querying the data of the last
-     * 90 days - The time between startTime and endTime cannot be longer than 7 days. - If both
-     * startTime and endTime are omitted, the most recent 7 days are queried (endTime defaults to
-     * the current time, and startTime to the current time minus 7 days). - If startTime is provided
-     * without endTime, endTime defaults to startTime plus 7 days. - If endTime is provided without
-     * startTime, startTime defaults to endTime minus 7 days. - If fromId is set, the data with id
-     * &gt; fromId within the queried time range will be returned. Otherwise the latest data within
-     * that range will be returned. fromId does not extend the time range; to retrieve older
-     * records, move startTime and endTime backwards in windows of up to 7 days. - To query isolated
-     * data, Symbol needs to be entered.
+     * Query Cross Isolated Margin Capital Flow (USER_DATA) Query Cross Isolated Margin Capital
+     * Flow. This endpoint will be deprecated at a later date (date TBD). Please migrate to
+     * &#x60;GET /sapi/v2/margin/capital-flow&#x60;. Weight(IP): 100 Security Type: USER_DATA Notes:
+     * - Only supports querying the data of the last 90 days - The time between startTime and
+     * endTime cannot be longer than 7 days. - If both startTime and endTime are omitted, the most
+     * recent 7 days are queried (endTime defaults to the current time, and startTime to the current
+     * time minus 7 days). - If startTime is provided without endTime, endTime defaults to startTime
+     * plus 7 days. - If endTime is provided without startTime, startTime defaults to endTime minus
+     * 7 days. - If fromId is set, the data with id &gt; fromId within the queried time range will
+     * be returned. Otherwise the latest data within that range will be returned. fromId does not
+     * extend the time range; to retrieve older records, move startTime and endTime backwards in
+     * windows of up to 7 days. - To query isolated data, Symbol needs to be entered.
      *
      * @param asset (optional)
      * @param symbol Mandatory for Isolated data (optional)
@@ -280,6 +281,59 @@ public class MarginTradingRestApi {
                     Long recvWindow)
                     throws ApiException {
         return accountApi.queryCrossIsolatedMarginCapitalFlow(
+                asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
+    }
+
+    /**
+     * Query Cross Isolated Margin Capital Flow V2 (USER_DATA) Query Cross Isolated Margin Capital
+     * Flow. The response is sorted by &#x60;id&#x60; in descending order. &#x60;v1&#x60; will be
+     * deprecated at a later date (date TBD); please migrate to &#x60;v2&#x60;. Weight(IP): 100
+     * Security Type: USER_DATA Notes: - Only supports querying the data of the last 90 days - The
+     * time between startTime and endTime cannot be longer than 7 days. - If both startTime and
+     * endTime are omitted, the most recent 7 days are queried (endTime defaults to the current
+     * time, and startTime to the current time minus 7 days). - If startTime is provided without
+     * endTime, endTime defaults to startTime plus 7 days. - If endTime is provided without
+     * startTime, startTime defaults to endTime minus 7 days. - If fromId is set, the data with id
+     * &lt; fromId within the queried time range will be returned, sorted by id in descending order.
+     * Otherwise the latest data within that range will be returned. fromId does not extend the time
+     * range; to retrieve older records, move startTime and endTime backwards in windows of up to 7
+     * days. - To query isolated data, Symbol needs to be entered. - The response is sorted by
+     * &#x60;id&#x60; in descending order.
+     *
+     * @param asset (optional)
+     * @param symbol Mandatory for Isolated data (optional)
+     * @param type (optional)
+     * @param startTime (optional)
+     * @param endTime (optional)
+     * @param fromId (optional)
+     * @param limit (optional)
+     * @param recvWindow (optional)
+     * @return ApiResponse&lt;QueryCrossIsolatedMarginCapitalFlowV2Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Cross Isolated Margin Capital Flow </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2">Query
+     *     Cross Isolated Margin Capital Flow V2 (USER_DATA) Documentation</a>
+     */
+    public ApiResponse<QueryCrossIsolatedMarginCapitalFlowV2Response>
+            queryCrossIsolatedMarginCapitalFlowV2(
+                    String asset,
+                    String symbol,
+                    OrderType type,
+                    Long startTime,
+                    Long endTime,
+                    Long fromId,
+                    Long limit,
+                    Long recvWindow)
+                    throws ApiException {
+        return accountApi.queryCrossIsolatedMarginCapitalFlowV2(
                 asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
     }
 
@@ -2068,8 +2122,12 @@ public class MarginTradingRestApi {
     }
 
     /**
-     * Close User Data Stream V2 (USER_STREAM) Close out a user data stream. Weight(IP): 1 Security
-     * Type: USER_STREAM
+     * Close User Data Stream V2 (USER_STREAM) Close out a user data stream. **Note:** After this
+     * request, you will receive another WebSocket message: &#x60;&#x60;&#x60;json {
+     * \&quot;e\&quot;: \&quot;eventStreamTerminated\&quot;, \&quot;E\&quot;: 1793646860552 }
+     * &#x60;&#x60;&#x60; - &#x60;e&#x60; (string): event type. Example:
+     * &#x60;eventStreamTerminated&#x60; - &#x60;E&#x60; (integer): current timestamp. Example:
+     * &#x60;1793646860552&#x60; Weight(IP): 1 Security Type: USER_STREAM
      *
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
@@ -2114,10 +2172,10 @@ public class MarginTradingRestApi {
     }
 
     /**
-     * Keepalive User Data Stream V2 (USER_STREAM) Keepalive a user data stream to prevent a time
-     * out. Weight(IP): 1 Security Type: USER_STREAM
+     * Keepalive User Data Stream V2 (USER_STREAM) Keep alive a user data stream to prevent a
+     * timeout. Each successful request extends the listen key validity for 1 hour. Weight(IP): 1
+     * Security Type: USER_STREAM
      *
-     * @param keepaliveUserDataStreamV2Request (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
      *     response body
@@ -2132,9 +2190,8 @@ public class MarginTradingRestApi {
      *     href="https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2">Keepalive
      *     User Data Stream V2 (USER_STREAM) Documentation</a>
      */
-    public void keepaliveUserDataStreamV2(
-            KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request) throws ApiException {
-        userDataStreamApi.keepaliveUserDataStreamV2(keepaliveUserDataStreamV2Request);
+    public void keepaliveUserDataStreamV2() throws ApiException {
+        userDataStreamApi.keepaliveUserDataStreamV2();
     }
 
     /**

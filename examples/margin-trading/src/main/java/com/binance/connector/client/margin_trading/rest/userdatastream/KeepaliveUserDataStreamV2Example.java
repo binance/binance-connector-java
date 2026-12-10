@@ -5,7 +5,6 @@ import com.binance.connector.client.common.configuration.ClientConfiguration;
 import com.binance.connector.client.common.configuration.SignatureConfiguration;
 import com.binance.connector.client.margin_trading.rest.MarginTradingRestApiUtil;
 import com.binance.connector.client.margin_trading.rest.api.MarginTradingRestApi;
-import com.binance.connector.client.margin_trading.rest.model.KeepaliveUserDataStreamV2Request;
 import java.io.IOException;
 
 /** API examples for UserDataStreamApi */
@@ -28,15 +27,12 @@ public class KeepaliveUserDataStreamV2Example {
     /**
      * Keepalive User Data Stream V2 (USER_STREAM)
      *
-     * <p>Keepalive a user data stream to prevent a time out. Weight(IP): 1 Security Type:
-     * USER_STREAM
+     * <p>Keep alive a user data stream to prevent a timeout. Each successful request extends the
+     * listen key validity for 1 hour. Weight(IP): 1 Security Type: USER_STREAM
      *
      * @throws ApiException if the Api call fails
      */
     public void keepaliveUserDataStreamV2Example() throws ApiException, IOException {
-        KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request =
-                new KeepaliveUserDataStreamV2Request();
-        keepaliveUserDataStreamV2Request.listenKey("");
-        getApi().keepaliveUserDataStreamV2(keepaliveUserDataStreamV2Request);
+        getApi().keepaliveUserDataStreamV2();
     }
 }

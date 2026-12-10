@@ -10,6 +10,7 @@ All URIs are relative to *https://api.binance.com*
 | [**getBnbBurnStatus**](AccountApi.md#getBnbBurnStatus) | **GET** /sapi/v1/bnbBurn | Get BNB Burn Status (USER_DATA) |
 | [**getSummaryOfMarginAccount**](AccountApi.md#getSummaryOfMarginAccount) | **GET** /sapi/v1/margin/tradeCoeff | Get Summary of Margin account (USER_DATA) |
 | [**queryCrossIsolatedMarginCapitalFlow**](AccountApi.md#queryCrossIsolatedMarginCapitalFlow) | **GET** /sapi/v1/margin/capital-flow | Query Cross Isolated Margin Capital Flow (USER_DATA) |
+| [**queryCrossIsolatedMarginCapitalFlowV2**](AccountApi.md#queryCrossIsolatedMarginCapitalFlowV2) | **GET** /sapi/v2/margin/capital-flow | Query Cross Isolated Margin Capital Flow V2 (USER_DATA) |
 | [**queryCrossMarginAccountDetails**](AccountApi.md#queryCrossMarginAccountDetails) | **GET** /sapi/v1/margin/account | Query Cross Margin Account Details (USER_DATA) |
 | [**queryCrossMarginFeeData**](AccountApi.md#queryCrossMarginFeeData) | **GET** /sapi/v1/margin/crossMarginData | Query Cross Margin Fee Data (USER_DATA) |
 | [**queryEnabledIsolatedMarginAccountLimit**](AccountApi.md#queryEnabledIsolatedMarginAccountLimit) | **GET** /sapi/v1/margin/isolated/accountLimit | Query Enabled Isolated Margin Account Limit (USER_DATA) |
@@ -335,7 +336,7 @@ No authorization required
 
 Query Cross Isolated Margin Capital Flow (USER_DATA)
 
-Query Cross Isolated Margin Capital Flow  Weight(IP): 100  Security Type: USER_DATA  Notes: - Only supports querying the data of the last 90 days  - The time between startTime and endTime cannot be longer than 7 days.  - If both startTime and endTime are omitted, the most recent 7 days are queried (endTime defaults to the current time, and startTime to the current time minus 7 days).  - If startTime is provided without endTime, endTime defaults to startTime plus 7 days.  - If endTime is provided without startTime, startTime defaults to endTime minus 7 days.  - If fromId is set, the data with id &gt; fromId within the queried time range will be returned. Otherwise the latest data within that range will be returned. fromId does not extend the time range; to retrieve older records, move startTime and endTime backwards in windows of up to 7 days.  - To query isolated data, Symbol needs to be entered.
+Query Cross Isolated Margin Capital Flow. This endpoint will be deprecated at a later date (date TBD). Please migrate to &#x60;GET /sapi/v2/margin/capital-flow&#x60;.  Weight(IP): 100  Security Type: USER_DATA  Notes: - Only supports querying the data of the last 90 days  - The time between startTime and endTime cannot be longer than 7 days.  - If both startTime and endTime are omitted, the most recent 7 days are queried (endTime defaults to the current time, and startTime to the current time minus 7 days).  - If startTime is provided without endTime, endTime defaults to startTime plus 7 days.  - If endTime is provided without startTime, startTime defaults to endTime minus 7 days.  - If fromId is set, the data with id &gt; fromId within the queried time range will be returned. Otherwise the latest data within that range will be returned. fromId does not extend the time range; to retrieve older records, move startTime and endTime backwards in windows of up to 7 days.  - To query isolated data, Symbol needs to be entered.
 
 ### Example
 ```java
@@ -390,6 +391,82 @@ public class Example {
 ### Return type
 
 [**QueryCrossIsolatedMarginCapitalFlowResponse**](QueryCrossIsolatedMarginCapitalFlowResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/x-www-form-urlencoded
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Cross Isolated Margin Capital Flow |  -  |
+
+<a id="queryCrossIsolatedMarginCapitalFlowV2"></a>
+# **queryCrossIsolatedMarginCapitalFlowV2**
+> QueryCrossIsolatedMarginCapitalFlowV2Response queryCrossIsolatedMarginCapitalFlowV2(asset, symbol, type, startTime, endTime, fromId, limit, recvWindow)
+
+Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
+
+Query Cross Isolated Margin Capital Flow. The response is sorted by &#x60;id&#x60; in descending order. &#x60;v1&#x60; will be deprecated at a later date (date TBD); please migrate to &#x60;v2&#x60;.  Weight(IP): 100  Security Type: USER_DATA  Notes: - Only supports querying the data of the last 90 days  - The time between startTime and endTime cannot be longer than 7 days.  - If both startTime and endTime are omitted, the most recent 7 days are queried (endTime defaults to the current time, and startTime to the current time minus 7 days).  - If startTime is provided without endTime, endTime defaults to startTime plus 7 days.  - If endTime is provided without startTime, startTime defaults to endTime minus 7 days.  - If fromId is set, the data with id &lt; fromId within the queried time range will be returned, sorted by id in descending order. Otherwise the latest data within that range will be returned. fromId does not extend the time range; to retrieve older records, move startTime and endTime backwards in windows of up to 7 days.  - To query isolated data, Symbol needs to be entered.  - The response is sorted by &#x60;id&#x60; in descending order.
+
+### Example
+```java
+// Import classes:
+import com.binance.connector.client.margin_trading.ApiClient;
+import com.binance.connector.client.margin_trading.ApiException;
+import com.binance.connector.client.margin_trading.Configuration;
+import com.binance.connector.client.margin_trading.models.*;
+import com.binance.connector.client.margin_trading.rest.api.AccountApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.binance.com");
+
+    AccountApi apiInstance = new AccountApi(defaultClient);
+    String asset = "USDT"; // String | 
+    String symbol = "BTCUSDT"; // String | Mandatory for Isolated data
+    OrderType type = OrderType.fromValue("TRANSFER"); // OrderType | 
+    Long startTime = 1623319461670L; // Long | 
+    Long endTime = 1641782889000L; // Long | 
+    Long fromId = 1L; // Long | 
+    Long limit = 500L; // Long | 
+    Long recvWindow = 5000L; // Long | 
+    try {
+      QueryCrossIsolatedMarginCapitalFlowV2Response result = apiInstance.queryCrossIsolatedMarginCapitalFlowV2(asset, symbol, type, startTime, endTime, fromId, limit, recvWindow);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AccountApi#queryCrossIsolatedMarginCapitalFlowV2");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **asset** | **String**|  | [optional] |
+| **symbol** | **String**| Mandatory for Isolated data | [optional] |
+| **type** | [**OrderType**](.md)|  | [optional] [enum: TRANSFER, BORROW, REPAY, BUY_INCOME, BUY_EXPENSE, SELL_INCOME, SELL_EXPENSE, TRADING_COMMISSION, BUY_LIQUIDATION, SELL_LIQUIDATION, REPAY_LIQUIDATION, OTHER_LIQUIDATION, LIQUIDATION_FEE, SMALL_BALANCE_CONVERT, COMMISSION_RETURN, SMALL_CONVERT, LIMIT, MARKET, STOP_LOSS, STOP_LOSS_LIMIT, TAKE_PROFIT, TAKE_PROFIT_LIMIT, LIMIT_MAKER, MARGIN, ISOLATED] |
+| **startTime** | **Long**|  | [optional] |
+| **endTime** | **Long**|  | [optional] |
+| **fromId** | **Long**|  | [optional] |
+| **limit** | **Long**|  | [optional] |
+| **recvWindow** | **Long**|  | [optional] |
+
+### Return type
+
+[**QueryCrossIsolatedMarginCapitalFlowV2Response**](QueryCrossIsolatedMarginCapitalFlowV2Response.md)
 
 ### Authorization
 

@@ -36,9 +36,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** GetLimitPricePairsResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetLimitPricePairsResponse {
     public static final String SERIALIZED_NAME_CROSS_MARGIN_SYMBOLS = "crossMarginSymbols";
 

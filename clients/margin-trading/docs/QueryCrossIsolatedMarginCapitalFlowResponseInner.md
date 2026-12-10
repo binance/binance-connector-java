@@ -14,7 +14,7 @@
 |**symbol** | **String** | symbol. |  [optional] |
 |**type** | **String** | type. |  [optional] |
 |**amount** | **String** | amount. |  [optional] |
-|**note** | **String** | note. |  [optional] |
+|**note** | **String** | Note. Only returned when applicable; absent otherwise. |  [optional] |
 
 
 

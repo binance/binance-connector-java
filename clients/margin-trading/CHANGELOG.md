@@ -1,5 +1,29 @@
 # Changelog
 
+## 8.1.0 - 2026-12-10
+
+### Added (1)
+
+#### REST API
+
+- `queryCrossIsolatedMarginCapitalFlowV2()` (`GET /sapi/v2/margin/capital-flow`)
+
+### Changed (4)
+
+#### REST API
+
+- Deleted parameter `listenKey`
+  - affected methods:
+    - `keepaliveUserDataStreamV2()` (`PUT /sapi/v2/margin/listen-key`)
+- Modified response for `marginAccountNewOrder()` (`POST /sapi/v1/margin/order`):
+  - `marginBuyBorrowAmount`: type `integer` → `string`
+
+- Modified response field `marginBuyBorrowAmount`:
+  - type `integer` → `string`
+  - affected events:
+    - `marginAccountNewOrderResponse`
+- Added response schema `queryCrossIsolatedMarginCapitalFlowV2Response`
+
 ## 8.0.0 - 2026-11-16
 
 ### Added (3)

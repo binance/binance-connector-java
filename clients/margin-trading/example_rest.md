@@ -10,7 +10,9 @@
 
 [GET /sapi/v1/margin/tradeCoeff](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#get-summary-of-margin-account) - getSummaryOfMarginAccount - [GetSummaryOfMarginAccountExample.java:36](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/account/GetSummaryOfMarginAccountExample.java#L36)
 
-[GET /sapi/v1/margin/capital-flow](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow) - queryCrossIsolatedMarginCapitalFlow - [QueryCrossIsolatedMarginCapitalFlowExample.java:46](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/account/QueryCrossIsolatedMarginCapitalFlowExample.java#L46)
+[GET /sapi/v1/margin/capital-flow](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow) - queryCrossIsolatedMarginCapitalFlow - [QueryCrossIsolatedMarginCapitalFlowExample.java:48](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/account/QueryCrossIsolatedMarginCapitalFlowExample.java#L48)
+
+[GET /sapi/v2/margin/capital-flow](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2) - queryCrossIsolatedMarginCapitalFlowV2 - [QueryCrossIsolatedMarginCapitalFlowV2Example.java:49](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/account/QueryCrossIsolatedMarginCapitalFlowV2Example.java#L49)
 
 [GET /sapi/v1/margin/account](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-margin-account-details) - queryCrossMarginAccountDetails - [QueryCrossMarginAccountDetailsExample.java:36](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/account/QueryCrossMarginAccountDetailsExample.java#L36)
 
@@ -138,11 +140,11 @@
 
 [DELETE /sapi/v1/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#close-user-data-stream) - closeUserDataStream - [CloseUserDataStreamExample.java:34](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/CloseUserDataStreamExample.java#L34)
 
-[DELETE /sapi/v2/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#close-user-data-stream-v2) - closeUserDataStreamV2 - [CloseUserDataStreamV2Example.java:34](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/CloseUserDataStreamV2Example.java#L34)
+[DELETE /sapi/v2/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#close-user-data-stream-v2) - closeUserDataStreamV2 - [CloseUserDataStreamV2Example.java:39](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/CloseUserDataStreamV2Example.java#L39)
 
 [PUT /sapi/v1/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream) - keepaliveUserDataStream - [KeepaliveUserDataStreamExample.java:36](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/KeepaliveUserDataStreamExample.java#L36)
 
-[PUT /sapi/v2/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2) - keepaliveUserDataStreamV2 - [KeepaliveUserDataStreamV2Example.java:36](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/KeepaliveUserDataStreamV2Example.java#L36)
+[PUT /sapi/v2/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2) - keepaliveUserDataStreamV2 - [KeepaliveUserDataStreamV2Example.java:35](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/KeepaliveUserDataStreamV2Example.java#L35)
 
 [POST /sapi/v1/margin/listen-key](https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#start-user-data-stream) - startUserDataStream - [StartUserDataStreamExample.java:36](/examples/margin-trading/src/main/java/com/binance/connector/client/margin_trading/rest/userdatastream/StartUserDataStreamExample.java#L36)
 

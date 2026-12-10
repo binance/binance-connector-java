@@ -75,7 +75,7 @@ No authorization required
 
 Close User Data Stream V2 (USER_STREAM)
 
-Close out a user data stream.  Weight(IP): 1  Security Type: USER_STREAM
+Close out a user data stream.  **Note:** After this request, you will receive another WebSocket message:  &#x60;&#x60;&#x60;json {   \&quot;e\&quot;: \&quot;eventStreamTerminated\&quot;,   \&quot;E\&quot;: 1793646860552 } &#x60;&#x60;&#x60;  - &#x60;e&#x60; (string): event type. Example: &#x60;eventStreamTerminated&#x60; - &#x60;E&#x60; (integer): current timestamp. Example: &#x60;1793646860552&#x60;  Weight(IP): 1  Security Type: USER_STREAM
 
 ### Example
 ```java
@@ -189,11 +189,11 @@ No authorization required
 
 <a id="keepaliveUserDataStreamV2"></a>
 # **keepaliveUserDataStreamV2**
-> keepaliveUserDataStreamV2(keepaliveUserDataStreamV2Request)
+> keepaliveUserDataStreamV2()
 
 Keepalive User Data Stream V2 (USER_STREAM)
 
-Keepalive a user data stream to prevent a time out.  Weight(IP): 1  Security Type: USER_STREAM
+Keep alive a user data stream to prevent a timeout. Each successful request extends the listen key validity for 1 hour.  Weight(IP): 1  Security Type: USER_STREAM
 
 ### Example
 ```java
@@ -210,9 +210,8 @@ public class Example {
     defaultClient.setBasePath("https://api.binance.com");
 
     UserDataStreamApi apiInstance = new UserDataStreamApi(defaultClient);
-    KeepaliveUserDataStreamV2Request keepaliveUserDataStreamV2Request = new KeepaliveUserDataStreamV2Request(); // KeepaliveUserDataStreamV2Request | 
     try {
-      apiInstance.keepaliveUserDataStreamV2(keepaliveUserDataStreamV2Request);
+      apiInstance.keepaliveUserDataStreamV2();
     } catch (ApiException e) {
       System.err.println("Exception when calling UserDataStreamApi#keepaliveUserDataStreamV2");
       System.err.println("Status code: " + e.getCode());
@@ -225,10 +224,7 @@ public class Example {
 ```
 
 ### Parameters
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **keepaliveUserDataStreamV2Request** | [**KeepaliveUserDataStreamV2Request**](KeepaliveUserDataStreamV2Request.md)|  | |
+This endpoint does not need any parameter.
 
 ### Return type
 
