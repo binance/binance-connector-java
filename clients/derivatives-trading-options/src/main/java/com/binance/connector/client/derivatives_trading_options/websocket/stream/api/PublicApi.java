@@ -47,7 +47,7 @@ import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator
 public class PublicApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-options/9.0.2 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-options/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private StreamConnectionInterface connection;
@@ -134,6 +134,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -222,6 +223,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -316,6 +318,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -412,6 +415,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -495,6 +499,7 @@ public class PublicApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);

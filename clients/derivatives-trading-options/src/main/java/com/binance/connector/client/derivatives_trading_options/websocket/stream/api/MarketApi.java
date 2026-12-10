@@ -47,7 +47,7 @@ import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator
 public class MarketApi {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-options/9.0.2 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-options/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private StreamConnectionInterface connection;
@@ -101,6 +101,11 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<IndexPriceStreamsResponse> indexPriceStreams()
+            throws ApiException {
+        return indexPriceStreams(new IndexPriceStreamsRequest());
+    }
+
     public StreamBlockingQueue<String> indexPriceStreamsRaw(
             IndexPriceStreamsRequest indexPriceStreamsRequest) throws ApiException {
         indexPriceStreamsValidateBeforeCall(indexPriceStreamsRequest);
@@ -123,9 +128,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> indexPriceStreamsRaw() throws ApiException {
+        return indexPriceStreamsRaw(new IndexPriceStreamsRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -213,6 +223,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -268,6 +279,10 @@ public class MarketApi {
         return new StreamBlockingQueueWrapper<>(queue, typeToken);
     }
 
+    public StreamBlockingQueueWrapper<NewSymbolInfoResponse> newSymbolInfo() throws ApiException {
+        return newSymbolInfo(new NewSymbolInfoRequest());
+    }
+
     public StreamBlockingQueue<String> newSymbolInfoRaw(NewSymbolInfoRequest newSymbolInfoRequest)
             throws ApiException {
         newSymbolInfoValidateBeforeCall(newSymbolInfoRequest);
@@ -290,9 +305,14 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
+    }
+
+    public StreamBlockingQueue<String> newSymbolInfoRaw() throws ApiException {
+        return newSymbolInfoRaw(new NewSymbolInfoRequest());
     }
 
     @SuppressWarnings("rawtypes")
@@ -320,7 +340,7 @@ public class MarketApi {
 
     /**
      * Open Interest Option open interest for specific underlying asset on specific expiration date.
-     * E.g.ethusdt@openInterest@221125 Update Speed: 60s
+     * E.g.ethusdt@optionOpenInterest@221125 Update Speed: 60s
      *
      * @param openInterestRequest (required)
      * @return OpenInterestResponse
@@ -351,7 +371,7 @@ public class MarketApi {
         openInterestValidateBeforeCall(openInterestRequest);
 
         String methodName =
-                "/<underlying>@openInterest@<expirationDate>"
+                "/<underlying>@optionOpenInterest@<expirationDate>"
                         .substring(1)
                         .replace(
                                 "<id>",
@@ -378,6 +398,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);
@@ -461,6 +482,7 @@ public class MarketApi {
                         .method("SUBSCRIBE")
                         .params(Collections.singleton(methodName))
                         .build();
+
         Map<String, StreamBlockingQueue<String>> queuesMap =
                 connection.subscribe(requestWrapperDTO);
         return queuesMap.get(methodName);

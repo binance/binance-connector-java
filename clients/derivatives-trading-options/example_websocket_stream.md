@@ -6,7 +6,7 @@
 
 [!optionSymbol](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/ws-streams/market#new-symbol-info) - newSymbolInfo - [NewSymbolInfoExample.java:31](/examples/derivatives-trading-options/src/main/java/com/binance/connector/client/derivatives_trading_options/websocket/stream/market/NewSymbolInfoExample.java#L31)
 
-[<underlying>@openInterest@<expirationDate>](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/ws-streams/market#open-interest) - openInterest - [OpenInterestExample.java:32](/examples/derivatives-trading-options/src/main/java/com/binance/connector/client/derivatives_trading_options/websocket/stream/market/OpenInterestExample.java#L32)
+[<underlying>@optionOpenInterest@<expirationDate>](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/ws-streams/market#open-interest) - openInterest - [OpenInterestExample.java:32](/examples/derivatives-trading-options/src/main/java/com/binance/connector/client/derivatives_trading_options/websocket/stream/market/OpenInterestExample.java#L32)
 
 [<underlying>@optionMarkPrice](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-options/api/ws-streams/market#option-mark-price) - optionMarkPrice - [OptionMarkPriceExample.java:32](/examples/derivatives-trading-options/src/main/java/com/binance/connector/client/derivatives_trading_options/websocket/stream/market/OptionMarkPriceExample.java#L32)
 

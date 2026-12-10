@@ -40,7 +40,7 @@ import java.util.Set;
 public class DerivativesTradingOptionsWebSocketStreams {
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-options/9.0.2 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-options/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
 
     private WebSocketClientConfiguration clientConfiguration;
@@ -109,6 +109,11 @@ public class DerivativesTradingOptionsWebSocketStreams {
         return publicApi;
     }
 
+    public StreamBlockingQueueWrapper<IndexPriceStreamsResponse> indexPriceStreams()
+            throws ApiException {
+        return marketApi.indexPriceStreams(new IndexPriceStreamsRequest());
+    }
+
     public StreamBlockingQueueWrapper<IndexPriceStreamsResponse> indexPriceStreams(
             IndexPriceStreamsRequest indexPriceStreamsRequest) throws ApiException {
         return getMarketApi().indexPriceStreams(indexPriceStreamsRequest);
@@ -117,6 +122,10 @@ public class DerivativesTradingOptionsWebSocketStreams {
     public StreamBlockingQueueWrapper<KlineCandlestickStreamsResponse> klineCandlestickStreams(
             KlineCandlestickStreamsRequest klineCandlestickStreamsRequest) throws ApiException {
         return getMarketApi().klineCandlestickStreams(klineCandlestickStreamsRequest);
+    }
+
+    public StreamBlockingQueueWrapper<NewSymbolInfoResponse> newSymbolInfo() throws ApiException {
+        return marketApi.newSymbolInfo(new NewSymbolInfoRequest());
     }
 
     public StreamBlockingQueueWrapper<NewSymbolInfoResponse> newSymbolInfo(

@@ -42,7 +42,7 @@ public class UserDataStreamsApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-derivatives-trading-options/9.0.2 (Java/%s; %s; %s)",
+                    "binance-derivatives-trading-options/10.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -133,6 +133,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -256,6 +257,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }
@@ -380,6 +382,7 @@ public class UserDataStreamsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
         Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceApiKeyOnly");
         if (HAS_TIME_UNIT) {
             localVarAuthNames.add("timeUnit");
         }

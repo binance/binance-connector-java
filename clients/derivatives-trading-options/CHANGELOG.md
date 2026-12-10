@@ -1,5 +1,33 @@
 # Changelog
 
+## 10.0.0 - 2026-12-10
+
+### Added (1)
+
+#### WebSocket Streams
+
+- `openInterest()` (`<underlying>@optionOpenInterest@<expirationDate>` stream)
+
+### Removed (1)
+
+#### WebSocket Streams
+
+- `openInterest()` (`<underlying>@openInterest@<expirationDate>` stream)
+
+## 9.0.3 - 2026-10-09
+
+### Changed (4)
+
+#### REST API
+
+- Modified response for `accountFundingFlow()` (`GET /eapi/v1/bill`):
+  - items: property `symbol` added
+  - items: item property `symbol` added
+
+- Modified response schema `accountFundingFlowResponse`:
+  - items: property `symbol` added
+  - items: item property `symbol` added
+
 ## 9.0.2 - 2026-10-01
 
 - Update parent pom to 1.1.4

@@ -7,7 +7,7 @@ All URIs are relative to *http://localhost*
 | [**indexPriceStreams**](MarketApi.md#indexPriceStreams) | **POST** /!index@arr | Index Price Streams |
 | [**klineCandlestickStreams**](MarketApi.md#klineCandlestickStreams) | **POST** /&lt;symbol&gt;@kline_&lt;interval&gt; | Kline/Candlestick Streams |
 | [**newSymbolInfo**](MarketApi.md#newSymbolInfo) | **POST** /!optionSymbol | New Symbol Info |
-| [**openInterest**](MarketApi.md#openInterest) | **POST** /&lt;underlying&gt;@openInterest@&lt;expirationDate&gt; | Open Interest |
+| [**openInterest**](MarketApi.md#openInterest) | **POST** /&lt;underlying&gt;@optionOpenInterest@&lt;expirationDate&gt; | Open Interest |
 | [**optionMarkPrice**](MarketApi.md#optionMarkPrice) | **POST** /&lt;underlying&gt;@optionMarkPrice | Option Mark Price |
 
 
@@ -203,7 +203,7 @@ No authorization required
 
 Open Interest
 
-Option open interest for specific underlying asset on specific expiration date. E.g.ethusdt@openInterest@221125  Update Speed: 60s
+Option open interest for specific underlying asset on specific expiration date. E.g.ethusdt@optionOpenInterest@221125  Update Speed: 60s
 
 ### Example
 ```java

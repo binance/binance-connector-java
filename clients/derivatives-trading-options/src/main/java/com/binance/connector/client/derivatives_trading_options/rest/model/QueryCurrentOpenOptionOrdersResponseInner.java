@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** QueryCurrentOpenOptionOrdersResponseInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class QueryCurrentOpenOptionOrdersResponseInner {
     public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
 
@@ -545,7 +543,7 @@ public class QueryCurrentOpenOptionOrdersResponseInner {
     }
 
     /**
-     * Get selfTradePreventionMode
+     * self trading prevention mode
      *
      * @return selfTradePreventionMode
      */

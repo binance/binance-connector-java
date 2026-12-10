@@ -727,9 +727,8 @@ public class DerivativesTradingOptionsRestApi {
      * parameters of the auto-cancel feature which cancels all open orders (both market maker
      * protection and non market maker protection order types) of the underlying symbol at the end
      * of the specified countdown time period if no heartbeat message is sent. After the countdown
-     * time period, all open orders will be cancelled and new orders will be rejected with error
-     * code -2010 until either a heartbeat message is sent or the auto-cancel feature is turned off
-     * by setting countdownTime to 0. Weight(IP): 1 Security Type: TRADE Notes: - This rest endpoint
+     * time period, all open orders will be cancelled. The auto-cancel feature can be turned off by
+     * setting countdownTime to 0. Weight(IP): 1 Security Type: TRADE Notes: - This rest endpoint
      * sets up the parameters to cancel your open orders in case of an outage or disconnection. -
      * Example usage: &gt; Call this endpoint with a countdownTime value of 10000 (10 seconds) to
      * turn on the auto-cancel feature. If the corresponding countdownCancelAllHeartBeat endpoint is

@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** PlaceMultipleOrdersResponseInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PlaceMultipleOrdersResponseInner {
     public static final String SERIALIZED_NAME_ORDER_ID = "orderId";
 
@@ -594,7 +592,7 @@ public class PlaceMultipleOrdersResponseInner {
     }
 
     /**
-     * Get selfTradePreventionMode
+     * self trading prevention mode
      *
      * @return selfTradePreventionMode
      */

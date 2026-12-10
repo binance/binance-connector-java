@@ -26,7 +26,7 @@
 |**optionSide** | **String** | option Side |  [optional] |
 |**quoteAsset** | **String** | quote Asset |  [optional] |
 |**mmp** | **Boolean** | mmp |  [optional] |
-|**selfTradePreventionMode** | **String** |  |  [optional] |
+|**selfTradePreventionMode** | **String** | self trading prevention mode |  [optional] |
 
 
 

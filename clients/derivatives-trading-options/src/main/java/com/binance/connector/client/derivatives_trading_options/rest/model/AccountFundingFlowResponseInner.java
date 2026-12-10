@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** AccountFundingFlowResponseInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AccountFundingFlowResponseInner {
     public static final String SERIALIZED_NAME_ID = "id";
 
@@ -53,6 +51,12 @@ public class AccountFundingFlowResponseInner {
     @SerializedName(SERIALIZED_NAME_AMOUNT)
     @jakarta.annotation.Nullable
     private String amount;
+
+    public static final String SERIALIZED_NAME_SYMBOL = "symbol";
+
+    @SerializedName(SERIALIZED_NAME_SYMBOL)
+    @jakarta.annotation.Nullable
+    private String symbol;
 
     public static final String SERIALIZED_NAME_TYPE = "type";
 
@@ -125,6 +129,28 @@ public class AccountFundingFlowResponseInner {
         this.amount = amount;
     }
 
+    public AccountFundingFlowResponseInner symbol(@jakarta.annotation.Nullable String symbol) {
+        this.symbol = symbol;
+        return this;
+    }
+
+    /**
+     * Option symbol the record relates to. Returned only for contract-related types (e.g.
+     * &#x60;CONTRACT&#x60;, &#x60;FEE&#x60;, &#x60;EXERCISE_PNL&#x60;, &#x60;EXERCISE_FEE&#x60;);
+     * omitted for other types such as &#x60;TRANSFER&#x60;. Older records may not include this
+     * field.
+     *
+     * @return symbol
+     */
+    @jakarta.annotation.Nullable
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public void setSymbol(@jakarta.annotation.Nullable String symbol) {
+        this.symbol = symbol;
+    }
+
     public AccountFundingFlowResponseInner type(@jakarta.annotation.Nullable String type) {
         this.type = type;
         return this;
@@ -177,13 +203,14 @@ public class AccountFundingFlowResponseInner {
         return Objects.equals(this.id, accountFundingFlowResponseInner.id)
                 && Objects.equals(this.asset, accountFundingFlowResponseInner.asset)
                 && Objects.equals(this.amount, accountFundingFlowResponseInner.amount)
+                && Objects.equals(this.symbol, accountFundingFlowResponseInner.symbol)
                 && Objects.equals(this.type, accountFundingFlowResponseInner.type)
                 && Objects.equals(this.createDate, accountFundingFlowResponseInner.createDate);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, asset, amount, type, createDate);
+        return Objects.hash(id, asset, amount, symbol, type, createDate);
     }
 
     @Override
@@ -193,6 +220,7 @@ public class AccountFundingFlowResponseInner {
         sb.append("		id: ").append(toIndentedString(id)).append("\n");
         sb.append("		asset: ").append(toIndentedString(asset)).append("\n");
         sb.append("		amount: ").append(toIndentedString(amount)).append("\n");
+        sb.append("		symbol: ").append(toIndentedString(symbol)).append("\n");
         sb.append("		type: ").append(toIndentedString(type)).append("\n");
         sb.append("		createDate: ").append(toIndentedString(createDate)).append("\n");
         sb.append("}");
@@ -214,6 +242,10 @@ public class AccountFundingFlowResponseInner {
         String amountValueAsString = "";
         amountValueAsString = amountValue.toString();
         sb.append("amount=").append(urlEncode(amountValueAsString)).append("");
+        Object symbolValue = getSymbol();
+        String symbolValueAsString = "";
+        symbolValueAsString = symbolValue.toString();
+        sb.append("symbol=").append(urlEncode(symbolValueAsString)).append("");
         Object typeValue = getType();
         String typeValueAsString = "";
         typeValueAsString = typeValue.toString();
@@ -253,6 +285,7 @@ public class AccountFundingFlowResponseInner {
         openapiFields.add("id");
         openapiFields.add("asset");
         openapiFields.add("amount");
+        openapiFields.add("symbol");
         openapiFields.add("type");
         openapiFields.add("createDate");
 
@@ -294,6 +327,14 @@ public class AccountFundingFlowResponseInner {
                             "Expected the field `amount` to be a primitive type in the JSON string"
                                     + " but got `%s`",
                             jsonObj.get("amount").toString()));
+        }
+        if ((jsonObj.get("symbol") != null && !jsonObj.get("symbol").isJsonNull())
+                && !jsonObj.get("symbol").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `symbol` to be a primitive type in the JSON string"
+                                    + " but got `%s`",
+                            jsonObj.get("symbol").toString()));
         }
         if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull())
                 && !jsonObj.get("type").isJsonPrimitive()) {
