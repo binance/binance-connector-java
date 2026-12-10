@@ -11,7 +11,7 @@
 |**loanAmount** | **String** |  |  [optional] |
 |**collateralCoin** | **String** |  |  [optional] |
 |**collateralAmount** | **String** |  |  [optional] |
-|**status** | **String** |  |  [optional] |
+|**status** | **String** | Succeeds, Failed, Processing |  [optional] |
 
 
 

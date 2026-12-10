@@ -12,7 +12,6 @@ import com.binance.connector.client.crypto_loan.rest.model.FlexibleLoanBorrowReq
 import com.binance.connector.client.crypto_loan.rest.model.FlexibleLoanBorrowResponse;
 import com.binance.connector.client.crypto_loan.rest.model.FlexibleLoanRepayRequest;
 import com.binance.connector.client.crypto_loan.rest.model.FlexibleLoanRepayResponse;
-import com.binance.connector.client.crypto_loan.rest.model.GetCryptoLoansIncomeHistoryResponse;
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanAssetsDataResponse;
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanBorrowHistoryResponse;
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanCollateralAssetsDataResponse;
@@ -21,15 +20,10 @@ import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanLiquid
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanLtvAdjustmentHistoryResponse;
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanOngoingOrdersResponse;
 import com.binance.connector.client.crypto_loan.rest.model.GetFlexibleLoanRepaymentHistoryResponse;
-import com.binance.connector.client.crypto_loan.rest.model.GetLoanBorrowHistoryResponse;
-import com.binance.connector.client.crypto_loan.rest.model.GetLoanLtvAdjustmentHistoryResponse;
-import com.binance.connector.client.crypto_loan.rest.model.GetLoanRepaymentHistoryResponse;
-import com.binance.connector.client.crypto_loan.rest.model.OrderType;
 
 public class CryptoLoanRestApi {
 
     private final FlexibleRateApi flexibleRateApi;
-    private final StableRateApi stableRateApi;
 
     public CryptoLoanRestApi(ClientConfiguration configuration) {
         this(CryptoLoanRestApiUtil.getDefaultClient(configuration));
@@ -37,7 +31,6 @@ public class CryptoLoanRestApi {
 
     public CryptoLoanRestApi(ApiClient apiClient) {
         this.flexibleRateApi = new FlexibleRateApi(apiClient);
-        this.stableRateApi = new StableRateApi(apiClient);
     }
 
     /**
@@ -172,11 +165,11 @@ public class CryptoLoanRestApi {
     }
 
     /**
-     * Get Flexible Loan Borrow History (USER_DATA) Get Flexible Loan Borrow History. It can be used
-     * to check history before 2024-02-27 08:00. Weight(IP): 400 Security Type: USER_DATA Notes: -
-     * If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the recent 90-day data is
-     * returned. - The max interval between &#x60;startTime&#x60; and &#x60;endTime&#x60; is 180
-     * days. - Rate limit: 5 requests per second per account.
+     * Get Flexible Loan Borrow History (USER_DATA) Get Flexible Loan Borrow History. Weight(IP):
+     * 400 Security Type: USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are
+     * not sent, the recent 90-day data is returned. - The max interval between
+     * &#x60;startTime&#x60; and &#x60;endTime&#x60; is 180 days. - Rate limit: 5 requests per
+     * second per account.
      *
      * @param loanCoin (optional)
      * @param collateralCoin (optional)
@@ -320,10 +313,10 @@ public class CryptoLoanRestApi {
 
     /**
      * Get Flexible Loan LTV Adjustment History (USER_DATA) Get Flexible Loan LTV Adjustment
-     * History. It can be used to check history before 2024-02-27 08:00. Weight(UID): 400 Security
-     * Type: USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the
-     * recent 90-day data is returned. - The max interval between &#x60;startTime&#x60; and
-     * &#x60;endTime&#x60; is 180 days. - Rate limit: 5 requests per second per account.
+     * History. Weight(UID): 400 Security Type: USER_DATA Notes: - If &#x60;startTime&#x60; and
+     * &#x60;endTime&#x60; are not sent, the recent 90-day data is returned. - The max interval
+     * between &#x60;startTime&#x60; and &#x60;endTime&#x60; is 180 days. - Rate limit: 5 requests
+     * per second per account.
      *
      * @param loanCoin (optional)
      * @param collateralCoin (optional)
@@ -391,11 +384,11 @@ public class CryptoLoanRestApi {
     }
 
     /**
-     * Get Flexible Loan Repayment History (USER_DATA) Get Flexible Loan Repayment History. It can
-     * be used to check history before 2024-02-27 08:00. Weight(IP): 400 Security Type: USER_DATA
-     * Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the recent 90-day
-     * data is returned. - The max interval between &#x60;startTime&#x60; and &#x60;endTime&#x60; is
-     * 180 days. - Rate limit: 5 requests per second per account.
+     * Get Flexible Loan Repayment History (USER_DATA) Get Flexible Loan Repayment History.
+     * Weight(IP): 400 Security Type: USER_DATA Notes: - If &#x60;startTime&#x60; and
+     * &#x60;endTime&#x60; are not sent, the recent 90-day data is returned. - The max interval
+     * between &#x60;startTime&#x60; and &#x60;endTime&#x60; is 180 days. - Rate limit: 5 requests
+     * per second per account.
      *
      * @param loanCoin (optional)
      * @param collateralCoin (optional)
@@ -429,164 +422,5 @@ public class CryptoLoanRestApi {
             throws ApiException {
         return flexibleRateApi.getFlexibleLoanRepaymentHistory(
                 loanCoin, collateralCoin, startTime, endTime, current, limit, recvWindow);
-    }
-
-    /**
-     * Get Crypto Loans Income History (USER_DATA) Get Crypto Loans Income History Weight(UID): 6000
-     * Security Type: USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are both
-     * omitted, the most recent 7 days of data are returned. - The maximum interval between
-     * &#x60;startTime&#x60; and &#x60;endTime&#x60; is 30 days.
-     *
-     * @param asset (optional)
-     * @param type All types will be returned by default. (optional)
-     * @param startTime (optional)
-     * @param endTime (optional)
-     * @param limit Number of records to return (optional)
-     * @param recvWindow Request validity window in milliseconds (optional)
-     * @return ApiResponse&lt;GetCryptoLoansIncomeHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
-     *     response body
-     * @http.response.details
-     *     <table border="1">
-     * <caption>Response Details</caption>
-     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> Get Crypto Loans Income History </td><td>  -  </td></tr>
-     * </table>
-     *
-     * @see <a
-     *     href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-crypto-loans-income-history">Get
-     *     Crypto Loans Income History (USER_DATA) Documentation</a>
-     */
-    public ApiResponse<GetCryptoLoansIncomeHistoryResponse> getCryptoLoansIncomeHistory(
-            String asset, OrderType type, Long startTime, Long endTime, Long limit, Long recvWindow)
-            throws ApiException {
-        return stableRateApi.getCryptoLoansIncomeHistory(
-                asset, type, startTime, endTime, limit, recvWindow);
-    }
-
-    /**
-     * Get Loan Borrow History (USER_DATA) Get Loan Borrow History Weight(IP): 400 Security Type:
-     * USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the recent
-     * 90-day data is returned. - The max interval between &#x60;startTime&#x60; and
-     * &#x60;endTime&#x60; is 180 days.
-     *
-     * @param orderId orderId in &#x60;POST /sapi/v1/loan/borrow&#x60; (optional)
-     * @param loanCoin (optional)
-     * @param collateralCoin (optional)
-     * @param startTime (optional)
-     * @param endTime (optional)
-     * @param current Current querying page (optional)
-     * @param limit Number of records to return (optional)
-     * @param recvWindow Request validity window in milliseconds (optional)
-     * @return ApiResponse&lt;GetLoanBorrowHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
-     *     response body
-     * @http.response.details
-     *     <table border="1">
-     * <caption>Response Details</caption>
-     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> Get Loan Borrow History </td><td>  -  </td></tr>
-     * </table>
-     *
-     * @see <a
-     *     href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-borrow-history">Get
-     *     Loan Borrow History (USER_DATA) Documentation</a>
-     */
-    public ApiResponse<GetLoanBorrowHistoryResponse> getLoanBorrowHistory(
-            Long orderId,
-            String loanCoin,
-            String collateralCoin,
-            Long startTime,
-            Long endTime,
-            Long current,
-            Long limit,
-            Long recvWindow)
-            throws ApiException {
-        return stableRateApi.getLoanBorrowHistory(
-                orderId, loanCoin, collateralCoin, startTime, endTime, current, limit, recvWindow);
-    }
-
-    /**
-     * Get Loan LTV Adjustment History (USER_DATA) Get Loan LTV Adjustment History Weight(IP): 400
-     * Security Type: USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not
-     * sent, the recent 90-day data is returned. - The max interval between &#x60;startTime&#x60;
-     * and &#x60;endTime&#x60; is 180 days.
-     *
-     * @param orderId orderId in &#x60;POST /sapi/v1/loan/borrow&#x60; (optional)
-     * @param loanCoin (optional)
-     * @param collateralCoin (optional)
-     * @param startTime (optional)
-     * @param endTime (optional)
-     * @param current Current querying page (optional)
-     * @param limit Number of records to return (optional)
-     * @param recvWindow Request validity window in milliseconds (optional)
-     * @return ApiResponse&lt;GetLoanLtvAdjustmentHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
-     *     response body
-     * @http.response.details
-     *     <table border="1">
-     * <caption>Response Details</caption>
-     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> Get Loan LTV Adjustment History </td><td>  -  </td></tr>
-     * </table>
-     *
-     * @see <a
-     *     href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-ltv-adjustment-history">Get
-     *     Loan LTV Adjustment History (USER_DATA) Documentation</a>
-     */
-    public ApiResponse<GetLoanLtvAdjustmentHistoryResponse> getLoanLtvAdjustmentHistory(
-            Long orderId,
-            String loanCoin,
-            String collateralCoin,
-            Long startTime,
-            Long endTime,
-            Long current,
-            Long limit,
-            Long recvWindow)
-            throws ApiException {
-        return stableRateApi.getLoanLtvAdjustmentHistory(
-                orderId, loanCoin, collateralCoin, startTime, endTime, current, limit, recvWindow);
-    }
-
-    /**
-     * Get Loan Repayment History (USER_DATA) Get Loan Repayment History Weight(IP): 400 Security
-     * Type: USER_DATA Notes: - If &#x60;startTime&#x60; and &#x60;endTime&#x60; are not sent, the
-     * recent 90-day data is returned. - The max interval between &#x60;startTime&#x60; and
-     * &#x60;endTime&#x60; is 180 days.
-     *
-     * @param orderId orderId in &#x60;POST /sapi/v1/loan/borrow&#x60; (optional)
-     * @param loanCoin (optional)
-     * @param collateralCoin (optional)
-     * @param startTime (optional)
-     * @param endTime (optional)
-     * @param current Current querying page (optional)
-     * @param limit Number of records to return (optional)
-     * @param recvWindow Request validity window in milliseconds (optional)
-     * @return ApiResponse&lt;GetLoanRepaymentHistoryResponse&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
-     *     response body
-     * @http.response.details
-     *     <table border="1">
-     * <caption>Response Details</caption>
-     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-     * <tr><td> 200 </td><td> Get Loan Repayment History </td><td>  -  </td></tr>
-     * </table>
-     *
-     * @see <a
-     *     href="https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-repayment-history">Get
-     *     Loan Repayment History (USER_DATA) Documentation</a>
-     */
-    public ApiResponse<GetLoanRepaymentHistoryResponse> getLoanRepaymentHistory(
-            Long orderId,
-            String loanCoin,
-            String collateralCoin,
-            Long startTime,
-            Long endTime,
-            Long current,
-            Long limit,
-            Long recvWindow)
-            throws ApiException {
-        return stableRateApi.getLoanRepaymentHistory(
-                orderId, loanCoin, collateralCoin, startTime, endTime, current, limit, recvWindow);
     }
 }

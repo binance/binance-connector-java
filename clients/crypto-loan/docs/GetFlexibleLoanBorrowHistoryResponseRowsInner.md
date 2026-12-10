@@ -12,7 +12,7 @@
 |**collateralCoin** | **String** |  |  [optional] |
 |**initialCollateralAmount** | **String** |  |  [optional] |
 |**borrowTime** | **Long** |  |  [optional] |
-|**status** | **String** |  |  [optional] |
+|**status** | **String** | SUCCESS, FAILED, PENDING |  [optional] |
 
 
 

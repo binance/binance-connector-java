@@ -131,12 +131,6 @@ public class JSON {
                         .CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.crypto_loan.rest.model
-                        .GetCryptoLoansIncomeHistoryResponse.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetCryptoLoansIncomeHistoryResponseInner.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
                         .GetFlexibleLoanAssetsDataResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(
                 new com.binance.connector.client.crypto_loan.rest.model
@@ -188,24 +182,6 @@ public class JSON {
                 new com.binance.connector.client.crypto_loan.rest.model
                         .GetFlexibleLoanRepaymentHistoryResponseRowsInner
                         .CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model.GetLoanBorrowHistoryResponse
-                        .CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetLoanBorrowHistoryResponseRowsInner.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetLoanLtvAdjustmentHistoryResponse.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetLoanLtvAdjustmentHistoryResponseRowsInner.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetLoanRepaymentHistoryResponse.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(
-                new com.binance.connector.client.crypto_loan.rest.model
-                        .GetLoanRepaymentHistoryResponseRowsInner.CustomTypeAdapterFactory());
         gson = gsonBuilder.create();
     }
 

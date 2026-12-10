@@ -10,7 +10,7 @@
 
 [GET /sapi/v2/loan/flexible/loanable/data](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-assets-data) - getFlexibleLoanAssetsData - [GetFlexibleLoanAssetsDataExample.java:38](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanAssetsDataExample.java#L38)
 
-[GET /sapi/v2/loan/flexible/borrow/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-borrow-history) - getFlexibleLoanBorrowHistory - [GetFlexibleLoanBorrowHistoryExample.java:40](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanBorrowHistoryExample.java#L40)
+[GET /sapi/v2/loan/flexible/borrow/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-borrow-history) - getFlexibleLoanBorrowHistory - [GetFlexibleLoanBorrowHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanBorrowHistoryExample.java#L39)
 
 [GET /sapi/v2/loan/flexible/collateral/data](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-collateral-assets-data) - getFlexibleLoanCollateralAssetsData - [GetFlexibleLoanCollateralAssetsDataExample.java:38](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanCollateralAssetsDataExample.java#L38)
 
@@ -18,19 +18,9 @@
 
 [GET /sapi/v2/loan/flexible/liquidation/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-liquidation-history) - getFlexibleLoanLiquidationHistory - [GetFlexibleLoanLiquidationHistoryExample.java:37](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanLiquidationHistoryExample.java#L37)
 
-[GET /sapi/v2/loan/flexible/ltv/adjustment/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-ltv-adjustment-history) - getFlexibleLoanLtvAdjustmentHistory - [GetFlexibleLoanLtvAdjustmentHistoryExample.java:40](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanLtvAdjustmentHistoryExample.java#L40)
+[GET /sapi/v2/loan/flexible/ltv/adjustment/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-ltv-adjustment-history) - getFlexibleLoanLtvAdjustmentHistory - [GetFlexibleLoanLtvAdjustmentHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanLtvAdjustmentHistoryExample.java#L39)
 
 [GET /sapi/v2/loan/flexible/ongoing/orders](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-ongoing-orders) - getFlexibleLoanOngoingOrders - [GetFlexibleLoanOngoingOrdersExample.java:37](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanOngoingOrdersExample.java#L37)
 
-[GET /sapi/v2/loan/flexible/repay/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-repayment-history) - getFlexibleLoanRepaymentHistory - [GetFlexibleLoanRepaymentHistoryExample.java:40](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanRepaymentHistoryExample.java#L40)
-
-## StableRate
-
-[GET /sapi/v1/loan/income](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-crypto-loans-income-history) - getCryptoLoansIncomeHistory - [GetCryptoLoansIncomeHistoryExample.java:40](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/stablerate/GetCryptoLoansIncomeHistoryExample.java#L40)
-
-[GET /sapi/v1/loan/borrow/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-borrow-history) - getLoanBorrowHistory - [GetLoanBorrowHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/stablerate/GetLoanBorrowHistoryExample.java#L39)
-
-[GET /sapi/v1/loan/ltv/adjustment/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-ltv-adjustment-history) - getLoanLtvAdjustmentHistory - [GetLoanLtvAdjustmentHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/stablerate/GetLoanLtvAdjustmentHistoryExample.java#L39)
-
-[GET /sapi/v1/loan/repay/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/stable-rate#get-loan-repayment-history) - getLoanRepaymentHistory - [GetLoanRepaymentHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/stablerate/GetLoanRepaymentHistoryExample.java#L39)
+[GET /sapi/v2/loan/flexible/repay/history](https://developers.binance.com/en/docs/catalog/investment-and-services-crypto-loan/api/rest-api/flexible-rate#get-flexible-loan-repayment-history) - getFlexibleLoanRepaymentHistory - [GetFlexibleLoanRepaymentHistoryExample.java:39](/examples/crypto-loan/src/main/java/com/binance/connector/client/crypto_loan/rest/flexiblerate/GetFlexibleLoanRepaymentHistoryExample.java#L39)
 

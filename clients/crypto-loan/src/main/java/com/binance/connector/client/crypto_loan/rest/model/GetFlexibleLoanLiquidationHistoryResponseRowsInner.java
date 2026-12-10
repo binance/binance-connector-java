@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** GetFlexibleLoanLiquidationHistoryResponseRowsInner */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
     public static final String SERIALIZED_NAME_LOAN_COIN = "loanCoin";
 
@@ -72,6 +70,12 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
     @SerializedName(SERIALIZED_NAME_LIQUIDATION_FEE)
     @jakarta.annotation.Nullable
     private String liquidationFee;
+
+    public static final String SERIALIZED_NAME_LIQUIDATION_FEE_COIN = "liquidationFeeCoin";
+
+    @SerializedName(SERIALIZED_NAME_LIQUIDATION_FEE_COIN)
+    @jakarta.annotation.Nullable
+    private String liquidationFeeCoin;
 
     public static final String SERIALIZED_NAME_LIQUIDATION_STARTING_PRICE =
             "liquidationStartingPrice";
@@ -217,6 +221,27 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
         this.liquidationFee = liquidationFee;
     }
 
+    public GetFlexibleLoanLiquidationHistoryResponseRowsInner liquidationFeeCoin(
+            @jakarta.annotation.Nullable String liquidationFeeCoin) {
+        this.liquidationFeeCoin = liquidationFeeCoin;
+        return this;
+    }
+
+    /**
+     * Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward;
+     * the collateral coin for earlier records.
+     *
+     * @return liquidationFeeCoin
+     */
+    @jakarta.annotation.Nullable
+    public String getLiquidationFeeCoin() {
+        return liquidationFeeCoin;
+    }
+
+    public void setLiquidationFeeCoin(@jakarta.annotation.Nullable String liquidationFeeCoin) {
+        this.liquidationFeeCoin = liquidationFeeCoin;
+    }
+
     public GetFlexibleLoanLiquidationHistoryResponseRowsInner liquidationStartingPrice(
             @jakarta.annotation.Nullable String liquidationStartingPrice) {
         this.liquidationStartingPrice = liquidationStartingPrice;
@@ -266,7 +291,7 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
     }
 
     /**
-     * Get status
+     * Liquidating
      *
      * @return status
      */
@@ -309,6 +334,9 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
                         this.liquidationFee,
                         getFlexibleLoanLiquidationHistoryResponseRowsInner.liquidationFee)
                 && Objects.equals(
+                        this.liquidationFeeCoin,
+                        getFlexibleLoanLiquidationHistoryResponseRowsInner.liquidationFeeCoin)
+                && Objects.equals(
                         this.liquidationStartingPrice,
                         getFlexibleLoanLiquidationHistoryResponseRowsInner.liquidationStartingPrice)
                 && Objects.equals(
@@ -327,6 +355,7 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
                 liquidationCollateralAmount,
                 returnCollateralAmount,
                 liquidationFee,
+                liquidationFeeCoin,
                 liquidationStartingPrice,
                 liquidationStartingTime,
                 status);
@@ -346,6 +375,9 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
                 .append(toIndentedString(returnCollateralAmount))
                 .append("\n");
         sb.append("		liquidationFee: ").append(toIndentedString(liquidationFee)).append("\n");
+        sb.append("		liquidationFeeCoin: ")
+                .append(toIndentedString(liquidationFeeCoin))
+                .append("\n");
         sb.append("		liquidationStartingPrice: ")
                 .append(toIndentedString(liquidationStartingPrice))
                 .append("\n");
@@ -388,6 +420,12 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
         String liquidationFeeValueAsString = "";
         liquidationFeeValueAsString = liquidationFeeValue.toString();
         sb.append("liquidationFee=").append(urlEncode(liquidationFeeValueAsString)).append("");
+        Object liquidationFeeCoinValue = getLiquidationFeeCoin();
+        String liquidationFeeCoinValueAsString = "";
+        liquidationFeeCoinValueAsString = liquidationFeeCoinValue.toString();
+        sb.append("liquidationFeeCoin=")
+                .append(urlEncode(liquidationFeeCoinValueAsString))
+                .append("");
         Object liquidationStartingPriceValue = getLiquidationStartingPrice();
         String liquidationStartingPriceValueAsString = "";
         liquidationStartingPriceValueAsString = liquidationStartingPriceValue.toString();
@@ -438,6 +476,7 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
         openapiFields.add("liquidationCollateralAmount");
         openapiFields.add("returnCollateralAmount");
         openapiFields.add("liquidationFee");
+        openapiFields.add("liquidationFeeCoin");
         openapiFields.add("liquidationStartingPrice");
         openapiFields.add("liquidationStartingTime");
         openapiFields.add("status");
@@ -517,6 +556,15 @@ public class GetFlexibleLoanLiquidationHistoryResponseRowsInner {
                             "Expected the field `liquidationFee` to be a primitive type in the JSON"
                                     + " string but got `%s`",
                             jsonObj.get("liquidationFee").toString()));
+        }
+        if ((jsonObj.get("liquidationFeeCoin") != null
+                        && !jsonObj.get("liquidationFeeCoin").isJsonNull())
+                && !jsonObj.get("liquidationFeeCoin").isJsonPrimitive()) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "Expected the field `liquidationFeeCoin` to be a primitive type in the"
+                                    + " JSON string but got `%s`",
+                            jsonObj.get("liquidationFeeCoin").toString()));
         }
         if ((jsonObj.get("liquidationStartingPrice") != null
                         && !jsonObj.get("liquidationStartingPrice").isJsonNull())

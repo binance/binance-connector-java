@@ -1,5 +1,30 @@
 # Changelog
 
+## 6.0.0 - 2026-12-10
+
+### Changed (6)
+
+- Modified response for `getFlexibleLoanLiquidationHistory()` (`GET /sapi/v2/loan/flexible/liquidation/history`):
+  - `rows`.items: property `liquidationFeeCoin` added
+  - `rows`.items: item property `liquidationFeeCoin` added
+
+- Modified response field `rows`:
+  - items: property `liquidationFeeCoin` added
+  - items: item property `liquidationFeeCoin` added
+  - affected events:
+    - `getFlexibleLoanLiquidationHistoryResponse`
+- Removed response schema `getCryptoLoansIncomeHistoryResponse`
+- Removed response schema `getLoanBorrowHistoryResponse`
+- Removed response schema `getLoanLtvAdjustmentHistoryResponse`
+- Removed response schema `getLoanRepaymentHistoryResponse`
+
+### Removed (4)
+
+- `getCryptoLoansIncomeHistory()` (`GET /sapi/v1/loan/income`)
+- `getLoanBorrowHistory()` (`GET /sapi/v1/loan/borrow/history`)
+- `getLoanLtvAdjustmentHistory()` (`GET /sapi/v1/loan/ltv/adjustment/history`)
+- `getLoanRepaymentHistory()` (`GET /sapi/v1/loan/repay/history`)
+
 ## 5.0.2 - 2026-10-01
 
 - Update parent pom to 1.1.4
