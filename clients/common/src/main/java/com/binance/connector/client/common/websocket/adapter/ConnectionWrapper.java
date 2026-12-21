@@ -191,7 +191,7 @@ public class ConnectionWrapper implements WebSocketListener, ConnectionInterface
         ClientUpgradeRequest clientUpgradeRequest = null;
         clientUpgradeRequest = new ClientUpgradeRequest();
         if (configuration.getCompression()) {
-            clientUpgradeRequest.addExtensions("permessage-deflate");
+            addExtensionsWithSdkClassLoader(clientUpgradeRequest, "permessage-deflate");
         }
         if (configuration.getSignatureConfiguration() != null && configuration.getSignatureConfiguration().getApiKey() != null) {
             clientUpgradeRequest.setHeader("X-MBX-APIKEY", configuration.getSignatureConfiguration().getApiKey());
@@ -535,6 +535,17 @@ public class ConnectionWrapper implements WebSocketListener, ConnectionInterface
     @Override
     public void setLogoutMethods(List<String> logoutMethods) {
         this.logoutMethods = logoutMethods;
+    }
+
+    private static void addExtensionsWithSdkClassLoader(
+            ClientUpgradeRequest clientUpgradeRequest, String... extensions) {
+        ClassLoader contextClassLoader = Thread.currentThread().getContextClassLoader();
+        Thread.currentThread().setContextClassLoader(ConnectionWrapper.class.getClassLoader());
+        try {
+            clientUpgradeRequest.addExtensions(extensions);
+        } finally {
+            Thread.currentThread().setContextClassLoader(contextClassLoader);
+        }
     }
 
     public URI getUri(String uri) throws URISyntaxException {
